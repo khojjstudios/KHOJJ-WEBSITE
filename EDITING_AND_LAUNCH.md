@@ -1,0 +1,58 @@
+# Editing and publishing Khojj
+
+Canonical repository: https://github.com/khojjstudios/KHOJJ-WEBSITE
+
+The production application is at the repository root. Edit that application;
+`archive/` preserves earlier experiments and is not a second production site.
+
+## Changes through this chat
+
+Describe the page, change and any new photographs or films to use. Codex can
+edit, preview, check and publish the change through this repository. Saving a
+local edit does not publish it: the approved change must reach `main` and pass
+Netlify's build.
+
+## Files to edit
+
+| Change | File |
+| --- | --- |
+| Project copy and public contact details | `src/lib/content.ts` |
+| Approved images, covers and videos | `src/lib/approved-media.ts` |
+| Project compositions | `src/components/refined/ProjectEssay.tsx` |
+| Homepage story | `src/components/refined/StudioNarrative.tsx` |
+| Intro eye and timing | `src/components/refined/EyeEntrance.tsx` |
+| About Khojj | `src/app/about/page.tsx` |
+| Talk to us | `src/app/contact/page.tsx` |
+| Research entries | `src/lib/inquiries.ts` |
+| Artist works / portraits | `src/lib/artist-work.ts`, `src/lib/collective-portraits.ts` |
+
+Add optimized photographs to `public/images/` and films to `public/videos/`.
+Keep camera masters separately. The site currently uses direct links to
+`fromkhojj@gmail.com` and Instagram; it has no submission form/backend.
+
+## Preview and publish
+
+1. Run `pnpm install --frozen-lockfile` after cloning or dependency changes.
+2. Run `pnpm dev --port 3100` for local editing.
+3. Run `pnpm lint` and `pnpm build:site` before publishing.
+4. Preview affected pages on desktop and phone, including motion on/off and films.
+5. Commit and push to `main`. Once the Netlify repository connection is active,
+   this starts a build automatically. Check its result before announcing a change.
+
+`pnpm start` previews `dist` at http://localhost:3300 after a build. Do not use
+`next start` with this static export. Do not manually upload the source folder
+as if it were the built website. Netlify's publish folder is `dist`.
+
+## Security and ownership
+
+Keep credentials in the host's private settings, never in Git or `public/`.
+No email API keys are needed for the current direct contact links. Do not enable
+a form just by adding email variables; a real backend must be implemented first.
+
+Squarespace holds domain registration; Cloudflare currently holds DNS/DNSSEC.
+Changing hosting does not require buying another domain or turning DNSSEC off.
+See `DEPLOYMENT.md` for the verified host and domain state.
+
+`REMAINING_WORK.md` lists unfinished content and deferred features. Earlier design
+notes are archived and may describe superseded layouts; current user-approved
+composition and concise copy take precedence.

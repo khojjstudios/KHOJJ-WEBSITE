@@ -1,0 +1,11 @@
+[build]
+  command = "pnpm build:site"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "11.25.0"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+[context.production]
+  command = "pnpm build:site"

@@ -1,0 +1,30 @@
+# Remaining work
+
+## Deployment and launch
+
+- [ ] Complete and verify GitHub → existing Netlify project connection.
+- [ ] Confirm a successful build from the exact `main` commit.
+- [ ] Verify desktop and mobile intro, motion switch, navigation and silent video autoplay.
+- [ ] Confirm `fromkhojj.com` and `www` reach the intended repository deployment with HTTPS.
+- [ ] Keep the Netlify badge off. Retire redundant hosting after domain propagation.
+- [ ] Account owners finish two-factor authentication where it is not enabled.
+
+## Content awaiting real material
+
+- [ ] Artist portraits and actual work submissions (`artistWorks` / portraits are empty).
+- [ ] Select an optional homepage photograph (`homepagePhotos` is empty).
+- [ ] Complete research notes and documentation, especially Ferments and Cacao husk plastics.
+- [ ] Confirm the web-use and redistribution permissions for the supplied font files.
+
+## Deliberately deferred
+
+- Ticketing, Artist Access and prices/discounts stay unpublished until integrated.
+- A content editor for changes without touching source is not implemented.
+- A backend, enquiry database and payment/account systems are not implemented.
+  Contact currently goes directly to Gmail or Instagram as requested.
+- Raw-master cloud backup is separate from this source/media repository.
+
+The approved Tideline composition, Broke Meals constraint story, Itty Cora
+book-to-living-experience direction, default-on motion and looped silent films
+are preserved. Avoid reintroducing menu/course lists, discount copy, credits,
+reference blocks or next-project links that jump between sections.

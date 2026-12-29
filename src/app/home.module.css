@@ -1,0 +1,704 @@
+.home {
+  background: var(--off);
+  color: var(--ink);
+}
+.hero {
+  background: var(--red);
+  color: var(--off);
+  position: relative;
+  padding: 112px 3vw 30px;
+  overflow: hidden;
+}
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  font: 12px/1.5 var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-top: 1px solid #ffffff65;
+  padding-top: 13px;
+}
+.wordmark {
+  font: 400 29vw/0.95 var(--heavy);
+  letter-spacing: -0.055em;
+  padding-top: 25px;
+  position: relative;
+  white-space: nowrap;
+  width: max-content;
+}
+.heroAsterisk {
+  font: 400 0.35em/1 var(--sans);
+  position: absolute;
+  top: 10%;
+  right: -0.8em;
+  transform: rotate(-8deg);
+  color: var(--ink);
+}
+.heroBody {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  position: relative;
+  gap: 4vw;
+  align-items: center;
+  margin-top: -1vw;
+  padding: 25px 0 55px;
+}
+.heroBody h2 {
+  font: 400 clamp(55px, 7.4vw, 125px) / 0.9 var(--display);
+  letter-spacing: -0.045em;
+  position: relative;
+  z-index: 2;
+}
+.heroBody h2 > span {
+  color: var(--ink);
+}
+.cultureWindow {
+  position: relative;
+  aspect-ratio: 1.45;
+  background: var(--ink);
+  overflow: hidden;
+  transform: rotate(-3deg);
+  margin: 12px 0 25px;
+}
+.filmCaption {
+  position: absolute;
+  left: 18px;
+  bottom: 17px;
+  color: white;
+  font: 12px/1.5 var(--mono);
+  z-index: 2;
+  pointer-events: none;
+}
+.heroNote {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  grid-column: 1;
+  max-width: 460px;
+  margin-top: 22px;
+}
+.heroNote > p {
+  font: 17px/1.55 var(--sans);
+  max-width: 320px;
+  color: #fff;
+}
+.tinyEye {
+  width: 39px;
+  height: 64px;
+  background: currentColor;
+  mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+.scrollLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #fff6;
+  padding-top: 16px;
+  font: 12px/1.5 var(--sans);
+  font-weight: 600;
+}
+.scrollLink > span {
+  font-size: 27px;
+}
+.practice {
+  background: var(--ink);
+  color: var(--off);
+  padding: 37px 3vw 70px;
+  position: relative;
+}
+.sectionLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: baseline;
+  font: 12px/1.6 var(--mono);
+  text-transform: uppercase;
+}
+.sectionLabel > a {
+  min-height: 35px;
+}
+.practice h2 {
+  font: 400 clamp(86px, 12.7vw, 220px) / 0.94 var(--heavy);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  margin-top: 90px;
+  max-width: 1550px;
+}
+.practice h2 > span {
+  color: var(--red);
+}
+.practiceIntro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.8fr;
+  align-items: start;
+  gap: 5vw;
+  margin: 50px 0 75px 24%;
+}
+.practiceIntro p {
+  font: 17px/1.65 var(--sans);
+  max-width: 390px;
+}
+.practiceIntro p:nth-child(2) {
+  color: #b6b4ac;
+}
+.arrowLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 16px;
+  font: 12px/1.5 var(--sans);
+  font-weight: 600;
+}
+.arrowLink > span {
+  font-size: 25px;
+  transition: transform 0.3s;
+}
+.arrowLink:hover > span {
+  transform: translate(4px, -4px);
+}
+.practiceGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #fff5;
+}
+.practiceGrid > a {
+  padding: 25px 25px 10px 0;
+  position: relative;
+  transition: color 0.3s;
+}
+.practiceGrid > a + a {
+  padding-left: 25px;
+  border-left: 1px solid #fff5;
+}
+.number {
+  font: 12px/1.5 var(--mono);
+  color: #aaa69b;
+}
+.practiceGrid h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 400 clamp(32px, 3.5vw, 60px) / 1 var(--display);
+  letter-spacing: -0.03em;
+  margin-top: 28px;
+}
+.practiceGrid h3 > span {
+  font: 24px var(--sans);
+}
+.practiceGrid p {
+  font: 16px/1.65 var(--sans);
+  color: #aaa69b;
+  max-width: 260px;
+  margin-top: 22px;
+}
+.practiceGrid > a:hover {
+  color: var(--red);
+}
+.work {
+  padding: 40px 3vw 90px;
+  scroll-margin-top: 80px;
+}
+.workHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin: 60px 0 55px;
+}
+.workHead h2 {
+  font: 400 clamp(80px, 12.3vw, 205px) / 0.94 var(--heavy);
+  letter-spacing: -0.04em;
+}
+.workHead h2 > span {
+  color: var(--red);
+}
+.workHead > p {
+  font: 20px/1.25 var(--display);
+  text-align: right;
+  max-width: 200px;
+  padding-bottom: 15px;
+}
+.people {
+  background: var(--red);
+  color: var(--off);
+  padding: 35px 3vw 65px;
+}
+.peopleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  margin-top: 55px;
+}
+.people h2 {
+  font: 400 clamp(80px, 12vw, 205px) / 0.94 var(--heavy);
+  letter-spacing: -0.04em;
+}
+.peopleGrid p {
+  font: 17px/1.6 var(--sans);
+  max-width: 360px;
+  margin: 30px 0;
+}
+.peopleGrid .arrowLink {
+  max-width: 360px;
+}
+.peopleImage {
+  position: relative;
+  aspect-ratio: 0.95;
+  transform: rotate(3deg);
+  margin: 0 15px 15px 0;
+  background: #111;
+  overflow: hidden;
+}
+.peopleImage img {
+  object-fit: cover;
+  object-position: 45% 50%;
+  filter: grayscale(1);
+}
+.peopleImage > span {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  font: 12px/1.5 var(--mono);
+  padding: 7px 10px;
+  background: var(--ink);
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  border-top: 1px solid #fff7;
+  margin-top: 55px;
+  padding-top: 20px;
+}
+.names > a {
+  font: 400 clamp(23px, 2.7vw, 43px) / 1.4 var(--display);
+  letter-spacing: -0.02em;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.names > a > span {
+  font: 17px var(--sans);
+}
+@media (min-width: 1800px) {
+  .hero,
+  .practice,
+  .work,
+  .people {
+    padding-inline: max(3vw, calc((100vw - 1700px) / 2));
+  }
+  .wordmark {
+    font-size: 520px;
+  }
+}
+@media (max-width: 1000px) {
+  .hero {
+    padding-top: 100px;
+  }
+  .heroNote {
+    gap: 20px;
+  }
+  .heroNote > p {
+    font-size: 16px;
+  }
+  .heroBody {
+    padding-bottom: 30px;
+  }
+  .practiceIntro {
+    grid-template-columns: 1fr 1fr;
+    margin-left: 25%;
+    gap: 25px;
+  }
+  .practiceIntro .arrowLink {
+    grid-column: 1/-1;
+    max-width: 270px;
+  }
+  .practiceGrid h3 {
+    font-size: 36px;
+  }
+  .practiceGrid p {
+    font-size: 12px;
+  }
+  .practiceGrid > a {
+    padding-right: 18px;
+  }
+  .practiceGrid > a + a {
+    padding-left: 18px;
+  }
+}
+@media (max-width: 750px) {
+  .hero {
+    padding: 96px 20px 22px;
+  }
+  .masthead {
+    font-size: 12px;
+    gap: 20px;
+    padding-top: 12px;
+  }
+  .masthead > p:last-child {
+    text-align: right;
+    max-width: 100px;
+  }
+  .wordmark {
+    font-size: 28.2vw;
+    padding-top: 20px;
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+  }
+  .heroAsterisk {
+    top: 12%;
+    right: -0.85em;
+    font-size: 0.32em;
+  }
+  .heroBody {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 10px;
+    padding: 0 0 30px;
+  }
+  .heroBody h2 {
+    font-size: 19vw;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .heroBody h2 > span > br {
+    display: initial;
+  }
+  .cultureWindow {
+    width: 82%;
+    justify-self: end;
+    margin: 0;
+    aspect-ratio: 1.08;
+    z-index: 1;
+    transform: rotate(-4deg);
+  }
+  .filmCaption {
+    font-size: 12px;
+    left: 13px;
+    bottom: 13px;
+  }
+  .heroNote {
+    grid-column: auto;
+    max-width: 330px;
+    margin-top: 5px;
+    gap: 26px;
+  }
+  .heroNote > p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .tinyEye {
+    width: 27px;
+    height: 45px;
+    margin-top: 1px;
+  }
+  .scrollLink {
+    font-size: 12px;
+    padding-top: 14px;
+  }
+  .scrollLink > span {
+    font-size: 23px;
+  }
+  .practice {
+    padding: 27px 20px 45px;
+  }
+  .sectionLabel {
+    font-size: 12px;
+    gap: 22px;
+    line-height: 1.6;
+  }
+  .sectionLabel > span:last-child {
+    max-width: 160px;
+    text-align: right;
+  }
+  .practice h2 {
+    font-size: 18.4vw;
+    line-height: 1.02;
+    margin-top: 65px;
+    letter-spacing: -0.035em;
+  }
+  .practiceIntro {
+    display: block;
+    margin: 32px 0 40px 18%;
+  }
+  .practiceIntro p {
+    font-size: 17px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    max-width: 300px;
+  }
+  .practiceIntro .arrowLink {
+    margin-top: 27px;
+    max-width: 100%;
+  }
+  .arrowLink {
+    font-size: 12px;
+    gap: 20px;
+    padding-bottom: 14px;
+  }
+  .arrowLink > span {
+    font-size: 23px;
+  }
+  .practiceGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .practiceGrid > a {
+    padding: 20px 18px 25px 0;
+  }
+  .practiceGrid > a + a {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .practiceGrid > a:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid #fff5;
+  }
+  .practiceGrid > a:nth-child(n + 3) {
+    border-top: 1px solid #fff5;
+  }
+  .number {
+    font-size: 12px;
+  }
+  .practiceGrid h3 {
+    font-size: 34px;
+    margin-top: 18px;
+  }
+  .practiceGrid h3 > span {
+    font-size: 18px;
+  }
+  .practiceGrid p {
+    font-size: 12px;
+    line-height: 1.65;
+    margin-top: 17px;
+  }
+  .work {
+    padding: 28px 20px 50px;
+    scroll-margin-top: 70px;
+  }
+  .workHead {
+    margin: 35px 0 35px;
+    display: block;
+  }
+  .workHead h2 {
+    font-size: 18.5vw;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .workHead > p {
+    text-align: left;
+    font: 17px/1.6 var(--sans);
+    max-width: 250px;
+    padding: 0;
+    margin-top: 20px;
+  }
+  .workHead > p > br {
+    display: none;
+  }
+  .people {
+    padding: 28px 20px 45px;
+  }
+  .peopleGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 35px;
+  }
+  .people h2 {
+    font-size: 23vw;
+    line-height: 1.01;
+    letter-spacing: -0.04em;
+  }
+  .peopleGrid p {
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 25px 0;
+  }
+  .peopleImage {
+    aspect-ratio: 1.1;
+    width: 91%;
+    justify-self: end;
+    transform: rotate(3deg);
+    margin: 0 8px 0 0;
+  }
+  .peopleImage > span {
+    font-size: 12px;
+    bottom: 13px;
+    left: 13px;
+  }
+  .names {
+    margin-top: 40px;
+    gap: 0 23px;
+    padding-top: 16px;
+  }
+  .names > a {
+    font-size: 27px;
+    line-height: 1.65;
+    gap: 12px;
+  }
+  .names > a > span {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrowLink > span,
+  .practiceGrid > a {
+    transition: none;
+  }
+}
+
+/* Direct crops and a clear masthead keep the composition closer to print. */
+.wordmark {
+  font-size: 39vw;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.cultureWindow,
+.peopleImage {
+  transform: none;
+}
+.heroBody {
+  margin-top: 0;
+}
+.heroBody h2 {
+  font-size: clamp(55px, 6.8vw, 114px);
+}
+@media (min-width: 1100px) {
+  .wordmark {
+    font-size: 35vw;
+  }
+  .heroBody {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .heroNote {
+    margin-top: -90px;
+    align-self: end;
+  }
+}
+@media (max-width: 750px) {
+  .wordmark {
+    font-size: 39vw;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .heroBody {
+    gap: 27px;
+    margin-top: 15px;
+  }
+  .heroBody h2 {
+    font-size: 19vw;
+    line-height: 0.95;
+  }
+  .heroNote {
+    margin-top: 2px;
+  }
+  .cultureWindow {
+    margin: 0;
+    width: 82%;
+    aspect-ratio: 1.15;
+  }
+  .heroBody h2 > span > br {
+    display: initial;
+  }
+  .peopleImage {
+    transform: none;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.peopleGrid {
+  grid-template-columns: 1fr;
+  max-width: 1150px;
+}
+.peopleGrid > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8vw;
+  align-items: center;
+}
+.peopleGrid h2 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.peopleGrid p,
+.peopleGrid .arrowLink {
+  grid-column: 2;
+}
+.cultureWindow {
+  position: relative;
+  aspect-ratio: 1.45;
+  background: #e4e6dc;
+  overflow: hidden;
+  margin: 12px 0 25px;
+}
+.heroNote {
+  align-self: center;
+}
+@media (max-width: 750px) {
+  .peopleGrid > div {
+    display: block;
+  }
+  .cultureWindow {
+    width: 82%;
+    justify-self: end;
+    aspect-ratio: 1.15;
+    margin: 0;
+  }
+  .peopleGrid p {
+    max-width: 100%;
+  }
+  .peopleGrid .arrowLink {
+    max-width: 100%;
+  }
+}
+
+.heroBody h2 > span {
+  color: var(--brand-secondary-ink);
+}
+.heroNote > p {
+  font-size: 18px;
+}
+.masthead,
+.sectionLabel,
+.scrollLink {
+  font-size: 12px;
+}
+.names > a {
+  font-size: clamp(28px, 3vw, 48px);
+}
+@media (max-width: 750px) {
+  .heroNote > p {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .sectionLabel {
+    font-size: 12px;
+  }
+  .sectionLabel > span:last-child {
+    max-width: 165px;
+  }
+  .heroNote {
+    gap: 22px;
+  }
+  .masthead {
+    font-size: 12px;
+  }
+  .masthead > p:last-child {
+    max-width: 145px;
+  }
+  .scrollLink {
+    font-size: 12px;
+  }
+  .peopleGrid p {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .names > a {
+    font-size: 30px;
+  }
+}

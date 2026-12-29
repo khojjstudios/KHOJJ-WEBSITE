@@ -1,0 +1,79 @@
+/* The bill: a long thermal-paper receipt, torn top and bottom, a little crumpled. */
+.wrap {
+  position: relative; width: 100%; max-width: var(--rw, 460px);
+  rotate: var(--tilt, 0deg);
+  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.32)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.2));
+}
+
+.paper {
+  --tear: 14px;
+  position: relative; display: block;
+  padding: calc(var(--tear) + clamp(26px, 3vw, 40px)) clamp(22px, 2.6vw, 38px) calc(var(--tear) + clamp(26px, 3vw, 36px));
+  color: #1f1d1a;
+  background-color: #fbfaf5;
+  background-image:
+    linear-gradient(176deg, transparent 0 22%, rgba(0, 0, 0, 0.035) 22.2%, transparent 26%),
+    linear-gradient(184deg, transparent 0 57%, rgba(255, 255, 255, 0.7) 57.2%, rgba(0, 0, 0, 0.04) 57.6%, transparent 63%),
+    linear-gradient(172deg, transparent 0 81%, rgba(0, 0, 0, 0.03) 81.3%, transparent 86%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.025), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.03));
+  font: 400 13px/1.55 var(--mono); letter-spacing: 0.04em; text-transform: uppercase;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tear) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tear) 51% repeat-x;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tear) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tear) 51% repeat-x;
+}
+
+/* it prints out, line by line, when it scrolls into view */
+/* (the reveal is watched on .wrap: a fully clipped element never counts as "in view") */
+:global(.js) .wrap[data-reveal] .paper {
+  transform: translateY(-22px);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 2.6s steps(22, end) 0.2s, transform 2.6s var(--ease) 0.2s;
+}
+:global(.js) .wrap[data-reveal]:global(.in) .paper { clip-path: inset(0 0 0 0); transform: none; }
+
+.head { text-align: center; padding-bottom: 16px; border-bottom: 1px dashed rgba(31, 29, 26, 0.45); }
+.eye { height: 34px; color: #1f1d1a; }
+.shop { margin-top: 8px; font: 400 clamp(36px, 3.2vw, 48px)/0.9 var(--font-sign, var(--display)); letter-spacing: 0.04em; text-transform: uppercase; }
+.sub { margin-top: 10px; font-size: 11px; letter-spacing: 0.1em; opacity: 0.8; }
+
+.meta { padding: 14px 0; border-bottom: 1px dashed rgba(31, 29, 26, 0.45); display: grid; gap: 2px; }
+.meta div { display: flex; justify-content: space-between; gap: 16px; }
+.meta dt { opacity: 0.7; }
+.meta dd { text-align: right; }
+
+.sec { padding: 14px 0 4px; }
+.secHead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 500; letter-spacing: 0.14em; }
+.secHead::before, .secHead::after { content: ""; flex: 1; border-top: 1px solid rgba(31, 29, 26, 0.6); }
+.lines { list-style: none; }
+.lines li { padding: 4px 0; }
+.row { display: flex; align-items: baseline; gap: 8px; }
+a.row { transition: background 0.4s var(--ease); }
+a.row:hover { background: #1f1d1a; color: #fbfaf5; }
+a.row:hover .dots { border-color: currentColor; }
+.item { flex: 0 1 auto; min-width: 0; }
+.dots { flex: 1 0 18px; border-bottom: 2px dotted rgba(31, 29, 26, 0.55); translate: 0 -4px; }
+.val { flex: 0 1 auto; text-align: right; max-width: 62%; font-weight: 500; }
+.note { display: block; padding-left: 14px; font-size: 11px; opacity: 0.66; text-transform: none; letter-spacing: 0.02em; }
+
+.total {
+  display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  margin-top: 14px; padding: 12px 0; border-block: 2px solid #1f1d1a;
+  font: 500 clamp(16px, 1.4vw, 19px)/1.2 var(--mono); letter-spacing: 0.08em;
+}
+.foot { margin-top: 18px; text-align: center; font: italic 400 clamp(19px, 1.6vw, 23px)/1.15 var(--serif); text-transform: lowercase; letter-spacing: 0; }
+
+.bars {
+  display: block; height: 46px; margin: 20px auto 0; width: 78%;
+  background:
+    repeating-linear-gradient(90deg, #1f1d1a 0 2px, transparent 2px 4px, #1f1d1a 4px 5px, transparent 5px 8px, #1f1d1a 8px 11px, transparent 11px 12px, #1f1d1a 12px 13px, transparent 13px 17px);
+  -webkit-mask: linear-gradient(90deg, #000 0 30%, rgba(0, 0, 0, 0.75) 30% 31%, #000 31% 64%, rgba(0, 0, 0, 0.8) 64% 66%, #000 66%);
+  mask: linear-gradient(90deg, #000 0 30%, rgba(0, 0, 0, 0.75) 30% 31%, #000 31% 64%, rgba(0, 0, 0, 0.8) 64% 66%, #000 66%);
+}
+.k { position: absolute; right: 18px; bottom: calc(var(--tear) + 12px); height: 64px; color: var(--tomato); opacity: 0.85; rotate: -8deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .wrap[data-reveal] .paper { clip-path: none; transform: none; }
+}

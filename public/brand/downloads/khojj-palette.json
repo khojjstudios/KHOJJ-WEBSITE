@@ -1,0 +1,22 @@
+{
+  "_note": "KHOJJ palette v0.1 draft. Hex values eyedropped from Instagram; confirm against source files.",
+  "core": {
+    "ink": "#0D0D0F",
+    "charcoal": "#1C1C1C",
+    "paper": "#F3F0EA",
+    "cream": "#FBF6E9",
+    "white": "#FFFFFF",
+    "ash": "#8A8780"
+  },
+  "chapters": {
+    "broke-meals": { "chapter": "KHOJJ//002", "designer": "Tanvi Shrimali", "marigold": "#F2B632", "tomato": "#E0362C", "cobalt": "#2E5BD8", "oxblood": "#5A1A12" },
+    "elsewhere": { "partner": "Gully Labs Baithak", "cobalt": "#2F5BE0", "brick": "#B8322F", "marigold": "#E8B14A", "cream": "#FBF6E9" },
+    "what-the-land-knows": { "note": "palette from photography; layouts stay ink/paper", "wetland": "#3F5E2A", "paddy": "#9AA845", "teal": "#2E6F78", "dusk": "#2B3F66" },
+    "tideline": { "chapter": "KHOJJ//001", "note": "paper + ink + sea-photo blue-grey" }
+  },
+  "type": {
+    "serif": "EB Garamond (400, 400 italic, 500)",
+    "mono": "IBM Plex Mono (400, 500)",
+    "status": "proposed"
+  }
+}

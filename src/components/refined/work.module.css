@@ -1,0 +1,130 @@
+.explorer {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 5vw;
+  align-items: start;
+}
+.preview {
+  display: block;
+  position: sticky;
+  top: 105px;
+}
+.visual {
+  overflow: hidden;
+  animation: visual-in 0.35s ease both;
+}
+.visual > div {
+  aspect-ratio: 0.96 !important;
+}
+.visual > div > span:last-child {
+  font-size: clamp(45px, 5vw, 90px);
+}
+.previewLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 12px/1.5 var(--mono);
+  margin-top: 16px;
+  text-transform: uppercase;
+}
+.index {
+  border-top: 1px solid currentColor;
+}
+.index > a {
+  display: grid;
+  grid-template-columns: 28px 1fr 30px;
+  gap: 20px;
+  padding: 30px 0;
+  border-bottom: 1px solid #1114;
+  position: relative;
+  transition:
+    color 0.25s,
+    padding 0.25s;
+}
+.index > a.active {
+  color: var(--red);
+  padding-left: 10px;
+}
+.number {
+  font: 12px/1.5 var(--mono);
+  padding-top: 8px;
+}
+.index h3 {
+  font: 400 clamp(33px, 3.2vw, 51px) / 1.03 var(--display);
+  letter-spacing: -0.03em;
+}
+.index p {
+  font: 12px/1.5 var(--sans);
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+.arrow {
+  font: 28px/1 var(--sans);
+  align-self: center;
+  transition: transform 0.25s;
+}
+.index > a:hover .arrow {
+  transform: translate(4px, -4px);
+}
+@keyframes visual-in {
+  from {
+    opacity: 0.65;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 750px) {
+  .explorer {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .preview {
+    position: relative;
+    top: auto;
+  }
+  .visual > div {
+    aspect-ratio: 1.1 !important;
+  }
+  .visual > div > span:last-child {
+    font-size: 15vw;
+  }
+  .previewLabel {
+    font-size: 12px;
+    gap: 15px;
+    margin-top: 13px;
+  }
+  .index > a {
+    grid-template-columns: 22px 1fr 24px;
+    padding: 24px 0;
+    gap: 14px;
+  }
+  .index h3 {
+    font-size: 36px;
+  }
+  .index p {
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  .index > a.active {
+    padding-left: 0;
+    color: inherit;
+  }
+  .arrow {
+    font-size: 25px;
+  }
+  .number {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual {
+    animation: none;
+  }
+  .index > a,
+  .arrow {
+    transition: none;
+  }
+}
