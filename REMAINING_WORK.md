@@ -6,11 +6,11 @@
 - [x] Add direct Gmail/Instagram contact, About Khojj and the multilingual intro strip.
 - [x] Verify local static build, motion on/off, intro alignment and page navigation.
 
-- [ ] Complete and verify GitHub → existing Netlify project connection.
+- [ ] Complete and verify GitHub → existing Cloudflare Worker connection.
 - [ ] Confirm a successful build from the exact `main` commit.
 - [ ] Verify desktop and mobile intro, motion switch, navigation and silent video autoplay.
 - [ ] Confirm `fromkhojj.com` and `www` reach the intended repository deployment with HTTPS.
-- [ ] Keep the Netlify badge off. Retire redundant hosting after domain propagation.
+- [ ] Keep production on Cloudflare. Retire redundant old hosting once the repository workflow is verified.
 - [ ] Account owners finish two-factor authentication where it is not enabled.
 
 ## Content awaiting real material

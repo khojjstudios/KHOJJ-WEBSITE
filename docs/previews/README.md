@@ -1,7 +1,7 @@
 # Website previews
 
 These screenshots show the locally built production export during the GitHub
-migration. The code is saved in this repository; the latest Netlify deployment
+migration. The code is saved in this repository; the latest Cloudflare deployment
 still requires the GitHub account connection described in `../../DEPLOYMENT.md`.
 
 - `intro-desktop.jpg`: multilingual moving name line, larger centered eye and longer intro.

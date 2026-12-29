@@ -1,3 +1,5 @@
+> Historical launch notes. Current source and GitHub publishing instructions are in [DEPLOYMENT.md](DEPLOYMENT.md). Production remains on Cloudflare.
+
 # Cloudflare deployment
 
 This worktree contains the static deployment branch for Cloudflare:

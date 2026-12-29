@@ -10,7 +10,7 @@ The production application is at the repository root. Edit that application;
 Describe the page, change and any new photographs or films to use. Codex can
 edit, preview, check and publish the change through this repository. Saving a
 local edit does not publish it: the approved change must reach `main` and pass
-Netlify's build.
+Cloudflare's build.
 
 ## Files to edit
 
@@ -36,12 +36,12 @@ Keep camera masters separately. The site currently uses direct links to
 2. Run `pnpm dev --port 3100` for local editing.
 3. Run `pnpm lint` and `pnpm build:site` before publishing.
 4. Preview affected pages on desktop and phone, including motion on/off and films.
-5. Commit and push to `main`. Once the Netlify repository connection is active,
+5. Commit and push to `main`. Once the Cloudflare repository connection is active,
    this starts a build automatically. Check its result before announcing a change.
 
 `pnpm start` previews `dist` at http://localhost:3300 after a build. Do not use
 `next start` with this static export. Do not manually upload the source folder
-as if it were the built website. Netlify's publish folder is `dist`.
+as if it were the built website. Cloudflare serves the built assets from `dist`.
 
 ## Security and ownership
 
@@ -49,7 +49,7 @@ Keep credentials in the host's private settings, never in Git or `public/`.
 No email API keys are needed for the current direct contact links. Do not enable
 a form just by adding email variables; a real backend must be implemented first.
 
-Squarespace holds domain registration; Cloudflare currently holds DNS/DNSSEC.
+Squarespace holds domain registration; Cloudflare hosts the website and holds DNS/DNSSEC.
 Changing hosting does not require buying another domain or turning DNSSEC off.
 See `DEPLOYMENT.md` for the verified host and domain state.
 

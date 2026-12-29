@@ -1,57 +1,59 @@
-# Repository-based deployment
+# Cloudflare repository deployment
 
 Repository: https://github.com/khojjstudios/KHOJJ-WEBSITE
 Production branch: `main`
+Existing Cloudflare Worker: `fromkhojj-live`
+Live domain: https://fromkhojj.com
 
-## Netlify configuration
+## Connect the existing Worker
 
-Connect the existing `fromkhojj` Netlify project to this repository. Keeping the
-existing project preserves its domain configuration and confirmed badge-off
-setting. Do not create a duplicate project without a concrete need.
+In Cloudflare, open Workers & Pages → `fromkhojj-live` → Settings → Builds.
+Connect GitHub as `khojjstudios` and restrict the Cloudflare GitHub app to
+`KHOJJ-WEBSITE`. Use the existing Worker rather than creating another website.
 
-- Build command: `pnpm build:site`
-- Publish directory: `dist`
-- Node.js: 22
-- pnpm: 11.25.0
-- `NETLIFY_NEXT_PLUGIN_SKIP=true`
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | repository root |
+| Build command | `pnpm build:site` |
+| Deploy command | `pnpm deploy:cloudflare` |
+| Preview command, if requested | `pnpm exec wrangler versions upload --keep-vars` |
+| Node.js | 22 |
+| pnpm | 11.25.0 (`packageManager` in package.json) |
 
-The site is a Next.js static export. It has no server functions or live enquiry
-endpoint. The explicit Next.js Netlify adapter is removed. `_headers` and
-`_redirects` are copied into `dist` with the public assets.
+Cloudflare installs dependencies from `pnpm-lock.yaml`. The website is a static
+Next.js export, packaged in `dist`. No email key, database or server adapter is
+required. The pinned Wrangler tool publishes a new version and then deploys
+that exact version at 100%; it does not synchronize domain/DNS triggers.
+Cloudflare's managed build credentials must be scoped to this Worker. Never
+commit account tokens, `.env` files or local sign-in state.
 
-No secret environment variables are needed. Netlify needs access only to this
-GitHub repository for continuous deployment. Check deploy results and the exact
-Git commit before changing domain routing.
+## Preserve the working domain
 
-## Domain and rollback
+`fromkhojj.com` and `www.fromkhojj.com` already point to this Cloudflare Worker.
+Registration remains at Squarespace; nameservers, DNS and active DNSSEC remain
+at Cloudflare. Do not change nameservers or turn off DNSSEC to connect GitHub.
+Netlify is an earlier unused hosting copy, not the production deployment target.
 
-Registration remains at Squarespace. Cloudflare DNS currently routes the public
-domain to `fromkhojj-live`, and DNSSEC is active. Keep that working deployment
-while the Netlify repository build is verified. When switching, replace only
-the two website-routing records; preserve TXT/verification records and DNSSEC.
+## Current status
 
-The existing Netlify deployment is at https://fromkhojj.netlify.app.
-The Cloudflare deployment is retained as a temporary rollback until the final
-repo deployment and real-domain HTTPS pass checks. Historical provider notes
-are in `CLOUDFLARE_DEPLOYMENT.md`; their earlier source-folder instructions have
-been superseded by this repository.
+Source, web-ready media, earlier prototypes and preview screenshots are saved on
+`main`. The earlier full application is preserved on `archive/full-next-app`.
+Latest contact/about/multilingual-intro changes passed local build, lint and
+built-site interaction checks. They are not live yet.
 
-## Migration status
+The browser is waiting for GitHub sign-in to authorize **Cloudflare Workers and
+Pages**. No new GitHub app grant has been accepted. After the owner signs in,
+finish the connection, trigger a build, and verify the exact commit in Cloudflare.
 
-The complete repository upload is verified: 459 source/media/archive files on
-`main`, commit `4a736202cbe2708921a03d974c3bccf61d9cd221`. The earlier full
-application/API is preserved on branch `archive/full-next-app`.
+## Verify and roll back
 
-The existing Netlify project is ready at its Link repository flow. The browser
-must sign in to GitHub as `khojjstudios` before Netlify can be connected. No
-Netlify GitHub permission grant has been accepted yet. If prompted, restrict
-Netlify access to `KHOJJ-WEBSITE` rather than every repository.
+After a successful build, check HTTPS on apex and www, navigation, contact links,
+mobile layout, default-on motion and its switch, the eye alignment, and silent
+looping project films. Preview captures in `docs/previews/` show the local build
+and are not evidence of a live deployment.
 
-Latest contact/about/multilingual-intro changes have passed the local build,
-lint and built-site interaction checks. They are saved in GitHub and previewable
-locally; they are not yet deployed to Netlify. The public domain remains on the
-previous working Cloudflare deployment until the repository deployment passes.
-
-Preview captures are in `docs/previews/`. Before final launch, verify the exact
-Netlify build commit, HTTPS, motion switch, internal navigation and silent films,
-then update this status with the final deployment URL/commit.
+Cloudflare's Deployments screen retains earlier versions. If a newly published
+version fails, redeploy the previously working version without editing DNS.
+`CLOUDFLARE_DEPLOYMENT.md` preserves historical launch details; this guide
+supersedes its earlier local-folder publishing instructions.

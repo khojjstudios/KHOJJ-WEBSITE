@@ -26,15 +26,18 @@ Open http://localhost:3300. `pnpm lint` checks the current source.
 
 ## Publishing
 
-Netlify is configured to build `main` after account linking, using `netlify.toml`: `pnpm build:site`, publish directory
-`dist`. The site uses Next.js static export; it does not need the Netlify Next.js
-server adapter. The package excludes internal brand-review pages, archived short
-clips and prototype code while retaining the eye/logo artwork and approved films.
+The live website is on **Cloudflare**, using the existing `fromkhojj-live` Worker.
+GitHub is the source of truth; Cloudflare Workers Builds will publish `main` once
+the repository connection is completed. No DNS or hosting migration is needed.
 
-GitHub → Netlify connection and domain status are recorded in
-[the deployment guide](DEPLOYMENT.md). The existing Cloudflare deployment stays
-available until the repository build is verified. DNSSEC and domain registration
-are independent of the choice of website host.
+- Build command: `pnpm build:site`
+- Deploy command: `pnpm deploy:cloudflare`
+- Root directory: repository root
+
+The static package in `dist` excludes internal review pages and prototypes while
+retaining the eye/logo artwork and approved films. See [deployment status and
+setup](DEPLOYMENT.md). `netlify.toml` remains legacy compatibility only; Netlify
+is not the selected production host.
 
 ## Editing
 
