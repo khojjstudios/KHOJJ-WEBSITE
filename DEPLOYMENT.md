@@ -43,14 +43,23 @@ fails, redeploy the previous working version without editing DNS.
 `CLOUDFLARE_DEPLOYMENT.md` preserves historical launch notes; this guide
 supersedes its earlier local-folder instructions.
 
-## Launch status
+## Verified live deployment
+
+- Source commit: `08643865332a9df9da93255a44779b68a6c391f3`
+- Successful run: https://github.com/khojjstudios/KHOJJ-WEBSITE/actions/runs/52515332071
+- Cloudflare version: `6b2f206e-eb19-4906-baff-835440692912`
+- Published at 100% on December 29, 2026, 11:57 UTC.
+
+The Cloudflare Deployments screen confirms the new version is Ready at 100%.
+Browser checks passed on the custom domain: HTTPS, HTTP-to-HTTPS upgrade,
+www-to-apex redirect, About Khojj, Gmail/Instagram links, internal navigation,
+phone layout/navigation, multilingual strip and motion off/on. Broke Meals video
+loaded and played muted on entering the viewport, looping without controls.
+No browser console errors appeared during those interactions. The Netlify badge
+and Skip Intro are absent. No DNS or DNSSEC changes were made.
 
 Source, web-ready media, earlier prototypes and preview screenshots are saved on
 `main`. The earlier full application is on `archive/full-next-app`.
-The contact/about/multilingual-intro changes passed local static build, lint
-and built-site interaction checks. The first GitHub production run is pending.
-
-After that run, verify its exact commit and version, HTTPS on apex and www,
-navigation, contact links, mobile layout, default-on motion and its switch,
-the eye alignment and silent looping project films. Captures in `docs/previews/`
-show the local build until a verified live deployment is recorded here.
+The images in `docs/previews/` are local captures of the same website changes;
+the successful run and Cloudflare version above identify the actual deployment.
+Subsequent documentation-only commits do not change that deployed source version.

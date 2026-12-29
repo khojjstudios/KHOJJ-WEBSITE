@@ -7,9 +7,9 @@
 - [x] Verify local static build, motion on/off, intro alignment and page navigation.
 
 - [x] Configure GitHub Actions to publish to the existing Cloudflare Worker with a restricted encrypted credential.
-- [ ] Confirm a successful build from the exact `main` commit.
-- [ ] Verify desktop and mobile intro, motion switch, navigation and silent video autoplay.
-- [ ] Confirm `fromkhojj.com` and `www` reach the intended repository deployment with HTTPS.
+- [x] Confirm a successful build from `0864386` and Cloudflare version `6b2f206e` at 100%.
+- [x] Verify desktop/phone layouts, motion switch, navigation and muted in-view video autoplay.
+- [x] Confirm `fromkhojj.com` and `www` reach the repository deployment with HTTPS.
 - [ ] Keep production on Cloudflare. Retire redundant old hosting once the repository workflow is verified.
 - [ ] Account owners finish two-factor authentication where it is not enabled.
 
