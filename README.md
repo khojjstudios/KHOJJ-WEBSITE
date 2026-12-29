@@ -1,0 +1,64 @@
+# KHOJJ website
+
+The website for Khojj, an independent cultural studio rooted in India.
+
+This repository is the source of truth for the website, its web-ready media,
+editing instructions and earlier design prototypes. The production application
+is at the repository root. Historical prototypes in `archive/` are not deployed.
+
+## Local preview
+
+Use Node.js 22 and pnpm 11.25.0.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev --port 3100
+```
+
+Open http://localhost:3100. To preview the exact static publishing package:
+
+```sh
+pnpm build:site
+pnpm start
+```
+
+Open http://localhost:3300. `pnpm lint` checks the current source.
+
+## Publishing
+
+Netlify builds `main` using `netlify.toml`: `pnpm build:site`, publish directory
+`dist`. The site uses Next.js static export; it does not need the Netlify Next.js
+server adapter. The package excludes internal brand-review pages, archived short
+clips and prototype code while retaining the eye/logo artwork and approved films.
+
+GitHub → Netlify connection and domain status are recorded in
+[the deployment guide](DEPLOYMENT.md). The existing Cloudflare deployment stays
+available until the repository build is verified. DNSSEC and domain registration
+are independent of the choice of website host.
+
+## Editing
+
+- Project copy: `src/lib/content.ts`
+- Approved photographs and films: `src/lib/approved-media.ts`
+- Homepage: `src/components/refined/StudioNarrative.tsx`
+- Eye intro: `src/components/refined/EyeEntrance.tsx`
+- About Khojj: `src/app/about/page.tsx`
+- Talk to us: `src/app/contact/page.tsx`
+- Email and Instagram: `site` in `src/lib/content.ts`
+
+Motion starts on. Visitors can turn it off or on; their explicit choice is
+remembered. Project videos loop silently without playback controls.
+
+Read [editing instructions](EDITING_AND_LAUNCH.md),
+[remaining work](REMAINING_WORK.md), and [storage/media notes](STORAGE_AND_MEDIA.md).
+
+## Included and excluded
+
+Source, optimized photographs/videos, required fonts/logo assets, documentation,
+and earlier created prototypes are included. Dependencies, generated builds,
+credentials, private enquiry records and duplicate backup ZIPs are excluded.
+Raw camera/video masters remain in the owner's separate local media archive;
+the deployed website does not depend on those originals.
+
+Contact is direct email and Instagram. No production database, account system,
+payment flow or enquiry API is currently enabled.
