@@ -1,0 +1,235 @@
+.page {
+  background: #efeee8;
+  color: #11111a;
+  padding: 140px 3vw 70px;
+}
+.page > header {
+  max-width: 1400px;
+  margin: 0 auto 65px;
+}
+.page > header > span {
+  font: 12px/1.6 var(--mono);
+}
+.page h1 {
+  font: 400 clamp(70px, 10vw, 150px) / 1.02 var(--heavy);
+  letter-spacing: -0.03em;
+  margin: 30px 0;
+}
+.page > header > p {
+  font: 18px/1.7 var(--sans);
+  max-width: 650px;
+  margin-left: 35%;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1600px;
+  margin: auto;
+}
+.options > article {
+  min-width: 0;
+}
+.poster {
+  background: var(--sample-primary);
+  color: var(--sample-paper);
+  padding: 24px 22px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.poster > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font: 12px/1.6 var(--mono);
+  align-items: start;
+}
+.poster > div:first-child strong {
+  font: 600 12px/1.5 var(--sans);
+  white-space: nowrap;
+  border-bottom: 2px solid var(--sample-spark);
+  padding-bottom: 5px;
+}
+.poster h2 {
+  font: 400 clamp(65px, 7.6vw, 140px) / 1 var(--heavy);
+  letter-spacing: -0.04em;
+  margin: 38px 0 27px;
+}
+.poster > p {
+  font: 400 clamp(32px, 3.6vw, 60px) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+}
+.posterBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 30px;
+  font: 12px/1.6 var(--mono);
+}
+.eye {
+  width: 40px;
+  height: 65px;
+  background: var(--sample-spark);
+  mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat;
+  transform: rotate(-90deg);
+  margin-right: 12px;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+.swatches > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font: 12px/1.5 var(--mono);
+}
+.swatches > div > span:first-child {
+  height: 38px;
+  display: block;
+  border: 1px solid #11111a30;
+}
+.swatches strong {
+  font: 500 12px var(--sans);
+  margin-top: 4px;
+}
+.swatches > div > span:last-child {
+  font-size: 12px;
+  letter-spacing: -0.03em;
+}
+.description h3 {
+  font: 400 35px/1.1 var(--display);
+  letter-spacing: -0.02em;
+  margin: 30px 0 15px;
+}
+.description p {
+  font: 16px/1.7 var(--sans);
+  max-width: 420px;
+  min-height: 110px;
+}
+.description a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #11111a;
+  padding: 17px 0;
+  font: 600 13px/1.5 var(--sans);
+  margin-top: 14px;
+}
+.description a > span {
+  font: 25px var(--sans);
+}
+.note {
+  max-width: 900px;
+  margin: 65px auto 0;
+  font: 18px/1.7 var(--sans);
+}
+@media (max-width: 1050px) {
+  .options {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    max-width: 700px;
+  }
+  .poster {
+    min-height: 530px;
+    padding: 25px 30px;
+  }
+  .poster h2 {
+    font-size: 130px;
+    max-width: 100%;
+    margin-top: 45px;
+  }
+  .poster > p {
+    font-size: 64px;
+  }
+  .posterBottom {
+    font-size: 12px;
+  }
+  .description p {
+    min-height: 0;
+    max-width: 100%;
+    font-size: 17px;
+  }
+  .swatches strong {
+    font-size: 14px;
+  }
+  .swatches > div > span:last-child {
+    font-size: 12px;
+  }
+  .description a {
+    font-size: 15px;
+  }
+  .page > header > p {
+    margin-left: 0;
+  }
+  .page > header {
+    max-width: 700px;
+  }
+  .note {
+    max-width: 700px;
+  }
+}
+@media (max-width: 750px) {
+  .page {
+    padding: 115px 20px 50px;
+  }
+  .page h1 {
+    font-size: 15vw;
+    margin: 28px 0;
+  }
+  .page > header {
+    margin-bottom: 40px;
+  }
+  .page > header > p,
+  .note {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .poster {
+    min-height: 435px;
+    padding: 22px;
+  }
+  .poster h2 {
+    font-size: 26vw;
+    letter-spacing: -0.04em;
+    margin: 37px 0 27px;
+  }
+  .poster > p {
+    font-size: 48px;
+  }
+  .poster > div:first-child {
+    font-size: 12px;
+  }
+  .posterBottom {
+    font-size: 12px;
+  }
+  .swatches {
+    gap: 7px;
+  }
+  .swatches > div > span:first-child {
+    height: 38px;
+  }
+  .swatches > div > span:last-child {
+    font-size: 12px;
+  }
+  .swatches strong {
+    font-size: 13px;
+  }
+  .description h3 {
+    font-size: 36px;
+    margin-top: 25px;
+  }
+  .description a {
+    font-size: 14px;
+  }
+  .note {
+    margin-top: 45px;
+  }
+}

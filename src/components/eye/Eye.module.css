@@ -1,0 +1,15 @@
+/* KHOJJ eye rig. Sizing comes from the global .eye rule (aspect ratio of the mark). */
+.eye {
+  display: inline-block;
+  aspect-ratio: 1592.8 / 2601.8;
+  flex: none;
+  color: inherit;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+.svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}

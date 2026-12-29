@@ -1,0 +1,44 @@
+/* KHOJJ colour + type tokens · v0.1 draft
+   Hex values are eyedropped from Instagram. Confirm against source files.
+   See branding/guidelines/brand-guide.md §5–6 */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── Core neutrals (never change) ── */
+  --khojj-ink:      #0D0D0F;
+  --khojj-charcoal: #1C1C1C;
+  --khojj-paper:    #F3F0EA;
+  --khojj-cream:    #FBF6E9;
+  --khojj-white:    #FFFFFF;
+  --khojj-ash:      #8A8780;
+
+  /* ── Core type ── */
+  --khojj-serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --khojj-mono:  'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --khojj-label-tracking: 0.08em;
+
+  /* ── Chapter skins ── */
+  /* KHOJJ//002 · Broke Meals (identity: Tanvi Shrimali) */
+  --bm-marigold: #F2B632;
+  --bm-tomato:   #E0362C;
+  --bm-cobalt:   #2E5BD8;
+  --bm-oxblood:  #5A1A12;
+
+  /* Elsewhere (with Gully Labs Baithak) */
+  --ew-cobalt:   #2F5BE0;
+  --ew-brick:    #B8322F;
+  --ew-marigold: #E8B14A;
+  --ew-cream:    #FBF6E9;
+
+  /* What the Land Knows (palette from photography; layouts use ink/paper) */
+  --wtlk-wetland: #3F5E2A;
+  --wtlk-paddy:   #9AA845;
+  --wtlk-teal:    #2E6F78;
+  --wtlk-dusk:    #2B3F66;
+}
+
+/* Helpers */
+.khojj-label  { font-family: var(--khojj-mono); text-transform: uppercase; letter-spacing: var(--khojj-label-tracking); }
+.khojj-body   { font-family: var(--khojj-serif); line-height: 1.35; }
+.khojj-poem   { font-family: var(--khojj-serif); text-transform: lowercase; }

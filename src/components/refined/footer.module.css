@@ -1,0 +1,200 @@
+.footer {
+  background: var(--ink);
+  color: var(--off);
+  padding: 32px 3vw 22px;
+  overflow: hidden;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  font: 12px/1.6 var(--mono);
+}
+.body {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8vw;
+  align-items: end;
+  padding: 60px 0;
+}
+.invitation {
+  display: block;
+  position: relative;
+  width: max-content;
+  padding-right: 90px;
+  font: 400 clamp(90px, 15vw, 240px) / 0.97 var(--heavy);
+  letter-spacing: -0.04em;
+}
+.invitation > span {
+  position: absolute;
+  right: 0;
+  top: 30%;
+  font: 80px var(--sans);
+  color: var(--red);
+  transition: transform 0.3s;
+}
+.invitation:hover > span {
+  transform: translate(7px, -7px);
+}
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.links > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font: 17px/1.5 var(--sans);
+}
+.links > div > span {
+  font: 12px/1.7 var(--mono);
+  color: #aaa79e;
+  margin-bottom: 20px;
+}
+.links a {
+  min-height: 25px;
+}
+.links a:hover {
+  color: var(--red);
+}
+.signature {
+  font: 400 29vw/0.99 var(--heavy);
+  letter-spacing: -0.055em;
+  color: var(--red);
+  white-space: nowrap;
+  position: relative;
+  width: max-content;
+  border-top: 1px solid #fff4;
+  padding-top: 22px;
+}
+.signature > span {
+  font: 400 0.35em var(--sans);
+  position: absolute;
+  right: -0.9em;
+  top: 8%;
+  transform: rotate(-8deg);
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  font: 12px/1.6 var(--mono);
+  border-top: 1px solid #fff4;
+  padding-top: 18px;
+  margin-top: 20px;
+  color: #aaa79e;
+}
+
+/* The homepage is a way into the site, with a compact colophon beneath it. */
+.footer.compact { padding-top: 25px; }
+.compact .top,
+.compact .invitation,
+.compact .signature,
+.compact .links > div > span { display: none; }
+.compact .body { display: block; padding: 0 0 8px; }
+.compact .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
+.compact .links > div { flex-direction: row; flex-wrap: wrap; gap: 12px 24px; font-size: 16px; }
+.compact .bottom { margin-top: 16px; }
+@media (max-width: 750px) {
+  .footer {
+    padding: 27px 20px 20px;
+  }
+  .top {
+    font-size: 12px;
+    gap: 20px;
+  }
+  .top > span:last-child {
+    max-width: 90px;
+    text-align: right;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 40px 0;
+  }
+  .invitation {
+    font-size: 31vw;
+    line-height: 1;
+    padding-right: 60px;
+  }
+  .invitation > span {
+    font-size: 55px;
+    top: 26%;
+  }
+  .links {
+    gap: 24px;
+  }
+  .links > div {
+    font-size: 16px;
+    gap: 12px;
+  }
+  .links > div > span {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .signature {
+    font-size: 28vw;
+    line-height: 1.1;
+    padding-top: 18px;
+  }
+  .signature > span {
+    right: -0.85em;
+    top: 13%;
+  }
+  .bottom {
+    font-size: 12px;
+    gap: 30px;
+    margin-top: 12px;
+    padding-top: 15px;
+  }
+  .bottom > span:last-child {
+    text-align: right;
+    max-width: 120px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation > span {
+    transition: none;
+  }
+}
+
+.signature {
+  font-size: 39vw;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 750px) {
+  .signature {
+    font-size: 39vw;
+    letter-spacing: -0.04em;
+  }
+}
+
+.motionControl {
+  font: inherit;
+  min-height: 30px;
+  text-align: center;
+  opacity: 0.8;
+}
+.motionControl:hover {
+  color: var(--red);
+  opacity: 1;
+}
+@media (max-width: 750px) {
+  .bottom {
+    flex-wrap: wrap;
+  }
+  .motionControl {
+    order: 3;
+    width: 100%;
+    text-align: left;
+    font-size: 12px;
+    margin-top: 3px;
+  }
+}
+
+.signature,
+.invitation > span {
+  color: var(--link-accent, var(--red));
+}

@@ -1,0 +1,3 @@
+.duo { position: relative; overflow: hidden; isolation: isolate; background: var(--duo-dark); }
+.duo img { filter: grayscale(1) contrast(var(--duo-c, 1.12)) brightness(1.04); mix-blend-mode: screen; }
+.duo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--duo-light); mix-blend-mode: multiply; pointer-events: none; }

@@ -1,0 +1,43 @@
+import { practiceAreas } from "@/lib/practice";
+import type { Metadata } from "next";
+import Link from "@/components/motion/TransitionLink";
+import s from "@/components/refined/pages.module.css";
+export const metadata: Metadata = {
+  title: "Our practice",
+  description:
+    "Khojj connects research, original projects, gatherings, and an artist collective.",
+};
+export default function Practice() {
+  return (
+    <div className={s.page}>
+      <header className={s.heading}>
+        <p className={s.eyebrow}>OUR PRACTICE</p>
+        <h1 data-editorial-reveal="rise">
+          THE
+          <br />
+          <em>PRACTICE.</em>
+        </h1>
+        <p>
+          Research. Originals. Gatherings. Collective.
+          <br />
+          The question determines the form.
+        </p>
+      </header>
+      <section className={s.practiceList}>
+        {practiceAreas.map((item, index) => (
+          <article key={item.name}>
+            <span className={s.listNumber}>0{index + 1}</span>
+            <h2>{item.name}</h2>
+            <div>
+              <p>{item.description}</p>
+              <Link href={item.href} className={s.textLink}>
+                {item.link}
+                <span>↗</span>
+              </Link>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
+  );
+}

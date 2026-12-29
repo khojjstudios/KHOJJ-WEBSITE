@@ -1,0 +1,95 @@
+"use client";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import Link from "@/components/motion/TransitionLink";
+import { useMotionMode } from "@/components/motion/preferences";
+import { artists } from "@/lib/content";
+import { collectivePortraits } from "@/lib/collective-portraits";
+import s from "./hanging-artists.module.css";
+const drops = [72, 126, 50, 96, 61];
+const tilts = [-3, 2.5, -1.5, 2, -2.5];
+export function HangingArtists() {
+  const mode = useMotionMode();
+  return (
+    <section
+      className={s.wall}
+      aria-label="Meet the artists"
+      data-motion={mode}
+    >
+      <div className={s.wallNote}>
+        <span>THE KHOJJ COLLECTIVE</span>
+        <span>CHOOSE AN ARTIST TO LOOK CLOSER ↘</span>
+      </div>
+      <div className={s.rows}>
+        {[artists.slice(0, 3), artists.slice(3)].map((row, rowIndex) => (
+          <div className={s.row} key={rowIndex}>
+            {row.map((artist, index) => {
+              const number = rowIndex * 3 + index;
+              const portrait = collectivePortraits[artist.handle];
+              return (
+                <div
+                  className={s.hanger}
+                  key={artist.handle}
+                  style={
+                    {
+                      "--drop": `${drops[number]}px`,
+                      "--tilt": `${tilts[number]}deg`,
+                    } as CSSProperties
+                  }
+                >
+                  <span className={s.thread} aria-hidden="true" />
+                  <Link
+                    href={`/artists/${artist.handle}`}
+                    className={s.card}
+                    aria-label={`Meet ${artist.name}`}
+                  >
+                    <span className={s.clip} aria-hidden="true" />
+                    <div className={s.portrait}>
+                      {portrait ? (
+                        <Image
+                          src={portrait.src}
+                          alt={portrait.alt}
+                          fill
+                          sizes="(max-width: 650px) 85vw, (max-width: 1000px) 42vw, 28vw"
+                          style={{
+                            objectFit: "cover",
+                            objectPosition: portrait.position ?? "center",
+                          }}
+                        />
+                      ) : (
+                        <>
+                          <span className={s.initials} aria-hidden="true">
+                            {artist.name
+                              .split(" ")
+                              .map((word) => word[0])
+                              .slice(0, 2)
+                              .join("")}
+                          </span>
+                          <span className={s.portraitLabel}>
+                            KHOJJ COLLECTIVE
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <div className={s.caption}>
+                      <span className={s.number}>
+                        ARTIST / {String(number + 1).padStart(2, "0")}
+                      </span>
+                      <h2>{artist.name}</h2>
+                      <div>
+                        <p>{artist.role}</p>
+                        <span className={s.arrow} aria-hidden="true">
+                          ↗
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

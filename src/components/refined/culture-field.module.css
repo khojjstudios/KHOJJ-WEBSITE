@@ -1,0 +1,199 @@
+.field {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--field-bg, #e4e6dc);
+  color: var(--field-ink, #14281f);
+}
+.quarter {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  min-width: 0;
+  min-height: 0;
+}
+.object {
+  position: absolute;
+  display: block;
+  inset: -8%;
+  background: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  opacity: 0.57;
+  will-change: transform;
+  transform: rotate(var(--field-turn, 0deg)) scale(1.07);
+}
+.research .object {
+  transform: translate(
+      calc(var(--field-spread, 0px) * -1),
+      calc(var(--field-spread, 0px) * -1)
+    )
+    rotate(calc(-15deg + var(--field-turn, 0deg)));
+}
+.originals .object {
+  transform: translate(
+      var(--field-spread, 0px),
+      calc(var(--field-spread, 0px) * -1)
+    )
+    rotate(calc(17deg - var(--field-turn, 0deg)));
+}
+.gatherings .object {
+  transform: translate(
+      calc(var(--field-spread, 0px) * -1),
+      var(--field-spread, 0px)
+    )
+    rotate(calc(-8deg - var(--field-turn, 0deg)));
+}
+.collective .object {
+  inset: 13%;
+  transform: translate(var(--field-spread, 0px), var(--field-spread, 0px))
+    rotate(calc(12deg + var(--field-turn, 0deg)));
+}
+.caption {
+  position: absolute;
+  z-index: 3;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  max-width: 310px;
+  background: color-mix(in srgb, var(--field-bg, #e4e6dc) 94%, transparent);
+  padding: 16px 18px;
+  color: var(--field-ink, #14281f);
+}
+.caption > span {
+  font: 12px/1.5 var(--mono);
+}
+.caption h3 {
+  font: 400 clamp(26px, 3vw, 48px) / 1 var(--display);
+  letter-spacing: -0.02em;
+  margin: 7px 0 10px;
+}
+.caption p {
+  font: 17px/1.5 var(--sans);
+  max-width: 240px;
+}
+.overPhoto {
+  background: #101010d9;
+  color: var(--off);
+}
+.center {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--field-ink, #14281f);
+  color: var(--field-bg, #e4e6dc);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--field-bg, #e4e6dc);
+}
+.center > span {
+  width: 34%;
+  height: 63%;
+  background: currentColor;
+  mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat;
+  transform: rotate(-90deg);
+}
+.compact .caption {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 9px 11px;
+}
+.compact .caption p {
+  display: none;
+}
+.compact .caption h3 {
+  font: 600 17px/1.2 var(--sans);
+  margin: 4px 0 0;
+  letter-spacing: 0;
+}
+.compact .caption > span {
+  font-size: 12px;
+}
+.compact .center {
+  width: 20%;
+}
+@media (max-width: 750px) {
+  .caption {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    padding: 12px;
+  }
+  .caption h3 {
+    font-size: 27px;
+    margin: 6px 0 9px;
+  }
+  .caption p {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .center {
+    width: 23%;
+  }
+  .compact .caption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 8px;
+  }
+  .compact .caption h3 {
+    font-size: 14px;
+  }
+  .compact .caption > span {
+    font-size: 12px;
+  }
+}
+
+.research .caption,
+.originals .caption {
+  top: 75px;
+  bottom: auto;
+}
+.compact .research .caption,
+.compact .originals .caption {
+  top: 12px;
+  bottom: auto;
+}
+@media (max-width: 750px) {
+  .research .caption,
+  .originals .caption {
+    top: 70px;
+    bottom: auto;
+  }
+  .compact .research .caption,
+  .compact .originals .caption {
+    top: 8px;
+    bottom: auto;
+  }
+}
+
+.gatherings .caption,
+.collective .caption {
+  bottom: 100px;
+}
+.compact .gatherings .caption,
+.compact .collective .caption {
+  bottom: 12px;
+}
+@media (max-width: 750px) {
+  .gatherings .caption,
+  .collective .caption {
+    bottom: 104px;
+  }
+  .compact .gatherings .caption,
+  .compact .collective .caption {
+    bottom: 8px;
+  }
+}

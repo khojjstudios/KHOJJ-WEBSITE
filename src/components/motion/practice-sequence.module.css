@@ -1,0 +1,531 @@
+.sequence {
+  height: 400svh;
+  background: #111;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 0;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--off);
+  background: #111;
+}
+.track {
+  height: 100%;
+  width: 400%;
+  display: flex;
+  will-change: transform;
+}
+.panel {
+  position: relative;
+  flex: 0 0 25%;
+  height: 100%;
+  overflow: hidden;
+  --scene-image-scale: 1.09;
+  --scene-copy-y: 55px;
+  --scene-copy-opacity: 0.35;
+}
+.research {
+  background: var(--research-bg);
+  color: var(--research-ink);
+}
+.originals {
+  background: var(--red);
+  color: var(--off);
+}
+.gatherings {
+  background: #282013;
+  color: var(--off);
+}
+.collective {
+  background: var(--ink);
+  color: var(--off);
+}
+.image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.image img {
+  transform: scale(var(--scene-image-scale));
+  will-change: transform;
+}
+.gatherings .image:after,
+.collective .image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #000c, #0002 80%),
+    linear-gradient(0deg, #0008, transparent 60%);
+}
+.collective .image img {
+  filter: grayscale(1);
+  object-position: 70% 50%;
+}
+.collective .image {
+  left: 45%;
+}
+.collective .image:after {
+  background: linear-gradient(90deg, var(--ink), transparent 75%);
+}
+.illustration {
+  position: absolute;
+  right: -5%;
+  top: 5%;
+  bottom: -12%;
+  width: 65%;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background: currentColor;
+  opacity: 0.45;
+  transform: scale(var(--scene-image-scale));
+  will-change: transform;
+}
+.originals .illustration {
+  color: #111;
+  transform: rotate(-22deg) scale(var(--scene-image-scale));
+  right: -6%;
+  top: 12%;
+  bottom: 3%;
+  width: 62%;
+}
+.copy {
+  position: absolute;
+  inset: 18% 6vw auto;
+  z-index: 3;
+  transform: translateY(var(--scene-copy-y));
+  opacity: var(--scene-copy-opacity);
+  will-change: transform, opacity;
+}
+.kicker {
+  font: 12px/1.6 var(--mono);
+  text-transform: uppercase;
+}
+.copy h2 {
+  font: 400 clamp(75px, 11.2vw, 190px) / 1 var(--heavy);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin-top: 22px;
+}
+.note {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  margin: 35px 0 0 32%;
+  max-width: 720px;
+  align-items: end;
+}
+.note > p {
+  font: 17px/1.7 var(--sans);
+  max-width: 350px;
+}
+.note > a {
+  font: 600 12px/1.6 var(--sans);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid currentColor;
+  padding: 12px 0;
+  min-height: 44px;
+}
+.note > a > span {
+  font: 25px var(--sans);
+}
+.sceneNumber {
+  position: absolute;
+  right: 5vw;
+  top: 17%;
+  font: 400 clamp(120px, 25vw, 430px) / 1 var(--display);
+  letter-spacing: -0.06em;
+  opacity: 0.16;
+}
+.detail {
+  position: absolute;
+  left: 6vw;
+  bottom: 110px;
+  font: 12px/1.6 var(--mono);
+  z-index: 3;
+}
+.topline,
+.bottomline {
+  position: absolute;
+  z-index: 6;
+  left: 3vw;
+  right: 3vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: white;
+  mix-blend-mode: difference;
+}
+.topline {
+  top: 103px;
+  font: 12px/1.5 var(--mono);
+}
+.topline > a {
+  padding: 12px 0;
+}
+.bottomline {
+  bottom: 30px;
+}
+.bottomline nav {
+  display: flex;
+  gap: 30px;
+}
+.bottomline button {
+  font: 12px/1.5 var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid transparent;
+  opacity: 0.5;
+}
+.bottomline button[aria-current="step"] {
+  opacity: 1;
+  border-color: currentColor;
+}
+.bottomline button > span {
+  font: 12px var(--mono);
+}
+.keepScrolling {
+  display: flex;
+  gap: 25px;
+  font: 12px var(--mono);
+  align-items: center;
+}
+.keepScrolling > span {
+  font: 25px var(--sans);
+}
+.progress {
+  position: absolute;
+  z-index: 6;
+  bottom: 23px;
+  left: 3vw;
+  right: 3vw;
+  height: 1px;
+  background: #fff3;
+  mix-blend-mode: difference;
+}
+.progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) {
+  height: auto;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .stage {
+  height: auto;
+  position: relative;
+  overflow: visible;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .track {
+  height: auto;
+  width: 100%;
+  display: block;
+  will-change: auto;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .panel {
+  min-height: 850px;
+  height: 100svh;
+  scroll-margin-top: 70px;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .copy {
+  transform: none;
+  opacity: 1;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .topline {
+  top: 25px;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .bottomline,
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .progress {
+  display: none;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .detail {
+  bottom: 45px;
+}
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .image img,
+.sequence:is([data-motion="reduced"], [data-layout="stacked"]) .illustration {
+  will-change: auto;
+}
+@media (max-width: 1000px) {
+  .copy {
+    inset: 20% 5vw auto;
+  }
+  .copy h2 {
+    font-size: 12vw;
+  }
+  .note {
+    margin-left: 15%;
+    gap: 5vw;
+  }
+  .note > p {
+    font-size: 16px;
+  }
+  .bottomline nav {
+    gap: 22px;
+  }
+  .bottomline button {
+    font-size: 12px;
+    gap: 7px;
+  }
+}
+@media (max-width: 750px) {
+  .sequence {
+    height: 350svh;
+  }
+  .topline {
+    top: 87px;
+    left: 20px;
+    right: 20px;
+    font-size: 12px;
+    gap: 20px;
+  }
+  .topline > a {
+    text-align: right;
+    max-width: 110px;
+  }
+  .copy {
+    inset: 21% 20px auto;
+  }
+  .kicker {
+    font-size: 12px;
+  }
+  .copy h2 {
+    font-size: 20vw;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-top: 23px;
+  }
+  .note {
+    display: block;
+    margin: 28px 0 0 12%;
+    max-width: 310px;
+  }
+  .note > p {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 290px;
+  }
+  .note > a {
+    font-size: 12px;
+    gap: 20px;
+    max-width: 260px;
+    margin-top: 20px;
+  }
+  .note > a > span {
+    font-size: 22px;
+  }
+  .illustration {
+    width: 100%;
+    right: -30%;
+    top: 4%;
+    bottom: -5%;
+    opacity: 0.25;
+  }
+  .originals .illustration {
+    width: 92%;
+    right: -26%;
+    top: 30%;
+    bottom: 5%;
+    opacity: 0.45;
+  }
+  .sceneNumber {
+    font-size: 60vw;
+    top: 14%;
+    right: 0;
+  }
+  .detail {
+    left: 20px;
+    bottom: 130px;
+    font-size: 12px;
+    max-width: 230px;
+  }
+  .bottomline {
+    left: 20px;
+    right: 20px;
+    bottom: 26px;
+    gap: 15px;
+  }
+  .bottomline nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    width: 100%;
+  }
+  .bottomline button {
+    font-size: 12px;
+    gap: 9px;
+    min-height: 36px;
+    justify-content: flex-start;
+  }
+  .bottomline button > span {
+    font-size: 12px;
+  }
+  .keepScrolling {
+    display: none;
+  }
+  .progress {
+    left: 20px;
+    right: 20px;
+    bottom: 19px;
+  }
+  .collective .image {
+    left: 15%;
+  }
+  .collective .image:after {
+    background:
+      linear-gradient(90deg, #101010b3, #10101055),
+      linear-gradient(0deg, var(--ink) 0%, transparent 70%);
+  }
+  .sequence:is([data-motion="reduced"], [data-layout="stacked"]) .panel {
+    min-height: 780px;
+    height: 100svh;
+  }
+  .sequence:is([data-motion="reduced"], [data-layout="stacked"]) .detail {
+    bottom: 30px;
+  }
+  .sequence:is([data-motion="reduced"], [data-layout="stacked"]) .topline {
+    top: 20px;
+  }
+  .sequence:is([data-motion="reduced"], [data-layout="stacked"]) .copy {
+    top: 20%;
+  }
+}
+
+.collective .illustration {
+  color: var(--link-accent, var(--red));
+  width: 60%;
+  right: -7%;
+  top: 9%;
+  bottom: -7%;
+  opacity: 0.6;
+}
+@media (max-width: 750px) {
+  .collective .illustration {
+    width: 100%;
+    right: -27%;
+    top: 22%;
+    bottom: -9%;
+    opacity: 0.4;
+  }
+}
+
+.copy h2 {
+  font-size: clamp(68px, 10.4vw, 175px);
+  overflow-wrap: normal;
+}
+.copy {
+  inset: 20% 6vw auto;
+}
+.note {
+  margin-left: 27%;
+  max-width: 850px;
+}
+.note > p {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.note > a {
+  font-size: 13px;
+}
+.bottomline button {
+  font-size: 17px;
+  min-height: 48px;
+}
+.bottomline button > span,
+.detail,
+.kicker,
+.topline,
+.keepScrolling {
+  font-size: 12px;
+}
+.detail {
+  max-width: 70%;
+  line-height: 1.6;
+}
+.collective .illustration {
+  mask-size: 65%;
+  opacity: 0.45;
+}
+@media (max-width: 1000px) {
+  .copy h2 {
+    font-size: 10.6vw;
+  }
+  .note {
+    margin-left: 18%;
+  }
+  .note > p {
+    font-size: 17px;
+  }
+  .bottomline nav {
+    gap: 22px;
+  }
+}
+@media (max-width: 750px) {
+  .copy {
+    inset: 20% 20px auto;
+  }
+  .copy h2 {
+    font-size: 16.6vw;
+    line-height: 1.06;
+    margin-top: 20px;
+  }
+  .note {
+    margin: 27px 0 0 0;
+    max-width: 340px;
+  }
+  .note > p {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 340px;
+  }
+  .note > a {
+    font-size: 12px;
+    max-width: 100%;
+    margin-top: 18px;
+  }
+  .topline {
+    font-size: 12px;
+    gap: 20px;
+  }
+  .topline > a {
+    max-width: 120px;
+  }
+  .kicker {
+    font-size: 12px;
+    max-width: 300px;
+    line-height: 1.6;
+  }
+  .detail {
+    font-size: 12px;
+    bottom: 145px;
+    max-width: 85%;
+    line-height: 1.7;
+  }
+  .bottomline button {
+    font-size: 17px;
+    gap: 10px;
+    min-height: 42px;
+  }
+  .bottomline button > span {
+    font-size: 11px;
+  }
+  .bottomline nav {
+    gap: 0 18px;
+  }
+  .bottomline {
+    bottom: 27px;
+  }
+}

@@ -1,0 +1,101 @@
+.bar {
+  position: fixed;
+  z-index: 160;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #f4f2e8;
+  color: #11111a;
+  border: 1px solid #11111a;
+  padding: 12px 17px;
+  font: 17px/1.5 var(--sans);
+  box-shadow: 0 4px 25px #0003;
+}
+.bar > span {
+  font: 12px/1.5 var(--mono);
+  max-width: 80px;
+}
+.bar > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.bar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  font: 17px/1.5 var(--sans);
+  white-space: nowrap;
+}
+.bar button[aria-pressed="true"] {
+  border-bottom-color: #11111a;
+  font-weight: 700;
+}
+.bar i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.bar > a {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.bar .close {
+  font-size: 24px;
+  padding: 3px;
+  min-width: 28px;
+  justify-content: center;
+}
+:global(html.eye-active) .bar {
+  visibility: hidden;
+}
+@media (max-width: 800px) {
+  .bar {
+    width: calc(100% - 24px);
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 7px 14px;
+    bottom: 12px;
+    padding: 10px 14px;
+  }
+  .bar > span {
+    font-size: 12px;
+    max-width: none;
+  }
+  .bar > div {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+  .bar button {
+    font-size: 12px;
+    gap: 6px;
+    padding: 7px 0;
+  }
+  .bar > a {
+    font-size: 12px;
+    margin-left: auto;
+  }
+  .bar i {
+    width: 11px;
+    height: 11px;
+  }
+  .bar .close {
+    min-width: 22px;
+    font-size: 22px;
+    padding: 0;
+  }
+  .bar > span {
+    max-width: 130px;
+  }
+}
