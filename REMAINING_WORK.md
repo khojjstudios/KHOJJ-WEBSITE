@@ -6,7 +6,7 @@
 - [x] Add direct Gmail/Instagram contact, About Khojj and the multilingual intro strip.
 - [x] Verify local static build, motion on/off, intro alignment and page navigation.
 
-- [ ] Complete and verify GitHub → existing Cloudflare Worker connection.
+- [x] Configure GitHub Actions to publish to the existing Cloudflare Worker with a restricted encrypted credential.
 - [ ] Confirm a successful build from the exact `main` commit.
 - [ ] Verify desktop and mobile intro, motion switch, navigation and silent video autoplay.
 - [ ] Confirm `fromkhojj.com` and `www` reach the intended repository deployment with HTTPS.

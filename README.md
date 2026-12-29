@@ -27,8 +27,8 @@ Open http://localhost:3300. `pnpm lint` checks the current source.
 ## Publishing
 
 The live website is on **Cloudflare**, using the existing `fromkhojj-live` Worker.
-GitHub is the source of truth; Cloudflare Workers Builds will publish `main` once
-the repository connection is completed. No DNS or hosting migration is needed.
+GitHub is the source of truth. The GitHub Actions workflow publishes `main` to
+Cloudflare after its checks and build pass. No DNS or hosting migration is needed.
 
 - Build command: `pnpm build:site`
 - Deploy command: `pnpm deploy:cloudflare`
