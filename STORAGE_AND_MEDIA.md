@@ -18,6 +18,7 @@ Raw files supplied during development remain in the owner's local camera/video
 archive. They are not duplicated into the repository:
 
 - 63 original Tideline photographs, approximately 832 MB total.
+- 22 Pokkali photographs/edited variants remain in the supplied local folder. Nine distinct selections have full-size and smaller mobile WebP copies in `public/images/pokkali/`; their source mapping is in `docs/media/pokkali.json`. Source metadata is removed from those web copies.
 - `Broke_Meals_Archive_1_V2.mov`, approximately 232 MB.
 - `IMG_3725.mov`, approximately 45 MB.
 - Original Broke Meals carousel MOVs, approximately 26 MB combined.

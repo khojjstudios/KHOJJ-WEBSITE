@@ -16,7 +16,7 @@
 ## Content awaiting real material
 
 - [ ] Artist portraits and actual work submissions (`artistWorks` / portraits are empty).
-- [ ] Select an optional homepage photograph (`homepagePhotos` is empty).
+- [x] Add a selected Pokkali fieldwork photograph to the homepage, with research and About page placements.
 - [ ] Complete research notes and documentation, especially Ferments and Cacao husk plastics.
 - [ ] Confirm the web-use and redistribution permissions for the supplied font files.
 

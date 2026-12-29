@@ -2,13 +2,13 @@
 import { useRef, useState, type PointerEvent } from "react";
 import Link from "@/components/motion/TransitionLink";
 import Image from "next/image";
-import { projectPhotos, projectCovers } from "@/lib/approved-media";
+import { projectPhotos, projectCovers, type ApprovedPhoto } from "@/lib/approved-media";
 export type SelectionItem = {
-  id: string; title: string; summary: string; category: string; href: string; status?: string;
+  id: string; title: string; summary: string; category: string; href: string; status?: string; image?: ApprovedPhoto;
 };
 function IndexCard({ item, number }: { item: SelectionItem; number: number }) {
   const visual = useRef<HTMLDivElement>(null);
-  const photo = projectCovers[item.id] ?? projectPhotos[item.id]?.[0];
+  const photo = item.image ?? projectCovers[item.id] ?? projectPhotos[item.id]?.[0];
   const move = (event: PointerEvent<HTMLAnchorElement>) => {
     if (!visual.current || event.pointerType !== "mouse") return;
     const bounds = visual.current.getBoundingClientRect();
@@ -18,7 +18,7 @@ function IndexCard({ item, number }: { item: SelectionItem; number: number }) {
   return (
     <Link href={item.href} className="ed-index-card" onPointerMove={move}>
       <div className="ed-index-visual" data-photographic={!!photo} ref={visual} aria-hidden="true">
-        {photo && <Image src={photo.src} alt="" fill sizes="(max-width:700px) 90vw, 30vw" style={{objectFit:photo.fit??"cover",objectPosition:photo.position??"center",background:photo.fit==="contain"?"#080808":undefined}} />}
+        {photo && <picture>{photo.mobileSrc && <source media="(max-width: 700px)" srcSet={photo.mobileSrc} />}<Image src={photo.src} alt="" fill sizes="(max-width:700px) 90vw, 30vw" style={{objectFit:photo.fit??"cover",objectPosition:photo.position??"center",background:photo.fit==="contain"?"#080808":undefined}} /></picture>}
         <span className="ed-label">{String(number).padStart(3, "0")} / {item.category.toUpperCase()}</span>
         {!photo && <span className="ed-index-number">{String(number).padStart(2, "0")}</span>}
         <span className="ed-index-art"><i /><i /><i /><i /><i /></span>

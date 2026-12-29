@@ -1,0 +1,21 @@
+.figure, .studio { margin: 0; min-width: 0; }
+.figure picture, .studio picture { display: block; }
+.figure img, .studio img { display: block; width: 100%; height: auto; }
+.figure figcaption { padding-top: 16px; font: 11px/1.6 var(--mono); }
+.opening { max-width: 1700px; margin: 0 auto 65px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; max-width: 1300px; margin: 30px auto 95px; align-items: start; }
+.pair > figure:last-child { margin-top: 100px; }
+.everyday { width: min(52%, 640px); margin: 70px 8% 70px auto; }
+.studio { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 7vw; align-items: center; width: 100%; max-width: 1250px; margin: 0 auto; }
+.studio picture { max-width: 600px; }
+.studio figcaption > p { font: 700 clamp(30px, 3.6vw, 56px)/1.12 var(--sans); letter-spacing: -.035em; margin: 30px 0; text-wrap: balance; }
+.studio figcaption > a { display: inline-flex; gap: 25px; border-bottom: 1px solid currentColor; }
+@media(max-width:700px) {
+  .opening { margin-bottom: 40px; }
+  .pair { gap: 35px; grid-template-columns: 1fr; margin: 15px auto 50px; }
+  .pair > figure:last-child { margin-top: 0; width: 85%; margin-left: auto; }
+  .everyday { width: 85%; margin: 45px 0 45px auto; }
+  .studio { grid-template-columns: 1fr; gap: 28px; }
+  .studio picture { width: 90%; }
+  .studio figcaption > p { font-size: 32px; margin: 20px 0; }
+}

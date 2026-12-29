@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { StudioFieldwork } from "@/components/refined/PokkaliFieldwork";
 import type { Metadata } from "next";
 import Link from "@/components/motion/TransitionLink";
 import s from "@/components/refined/pages.module.css";
@@ -70,21 +72,23 @@ export default function AboutKhojj() {
       </header>
       <div className={a.story}>
         {sections.map((section) => (
-          <section
-            key={section.id}
-            className={`${s.studioOverview} ${a.section}`}
-            aria-labelledby={section.id}
-          >
-            <p className={s.eyebrow}>{section.label}</p>
-            <div>
-              <h2 id={section.id} data-editorial-reveal="rise">
-                {section.title}
-              </h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </section>
+          <Fragment key={section.id}>
+            <section
+              className={`${s.studioOverview} ${a.section}`}
+              aria-labelledby={section.id}
+            >
+              <p className={s.eyebrow}>{section.label}</p>
+              <div>
+                <h2 id={section.id} data-editorial-reveal="rise">
+                  {section.title}
+                </h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+            {section.id === "how-we-work" && <StudioFieldwork />}
+          </Fragment>
         ))}
       </div>
       <nav className={a.links} aria-label="Explore Khojj">

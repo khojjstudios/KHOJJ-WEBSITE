@@ -20,7 +20,7 @@ export function StudioNarrative() {
 
 
 
-    {photo && <figure className="ed-practice-photo"><div><Image src={photo.src} alt={photo.alt} fill sizes="100vw" style={{objectFit:"cover",objectPosition:photo.position??"center"}} /></div><figcaption><span>{photo.credit ?? "FROM THE KHOJJ PRACTICE"}</span><Link href={`/chapters/${photo.projectSlug}`}>EXPLORE THE PROJECT ↗</Link></figcaption></figure>}
+    {photo && <figure className="ed-practice-photo"><div><picture>{photo.mobileSrc && <source media="(max-width: 700px)" srcSet={photo.mobileSrc} />}<Image src={photo.src} alt={photo.alt} fill sizes="100vw" style={{objectFit:"cover",objectPosition:photo.position??"center"}} /></picture></div><figcaption><span>{photo.caption}</span><Link href={photo.href}>{photo.linkLabel} ↗</Link></figcaption></figure>}
 
     <section className="ed-chapter ed-chapter-three" aria-labelledby="form-title">
       <div className="ed-chapter-label"><span>03 / CULTURE IN PRACTICE</span><a href="#explore">EXPLORE THE PRACTICE ↘</a></div>

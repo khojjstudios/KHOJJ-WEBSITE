@@ -80,3 +80,6 @@ html[data-motion="reduced"] .ed-index-art,html[data-motion="reduced"] .ed-index-
 .ed-search-field[data-searching="true"][data-pointer="false"]:not([data-input="keyboard"]) .ed-resting-eye{display:block}
 
 .ed-about-link{display:inline-flex;align-items:center;gap:32px;margin-top:28px;padding:12px 0;border-bottom:1px solid currentColor;font:12px/1.5 var(--mono);min-height:44px}.ed-about-link>span{font-size:20px}
+
+/* Keep responsive picture sources inside the existing photographic frames. */
+.ed-index-visual > picture, .ed-practice-photo > div > picture { position: absolute; inset: 0; display: block; }

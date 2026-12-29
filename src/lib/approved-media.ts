@@ -1,5 +1,8 @@
+import { pokkaliPhotos } from "./pokkali-media";
+
 export type ApprovedPhoto = {
   src: string;
+  mobileSrc?: string;
   alt: string;
   width: number;
   height: number;
@@ -8,7 +11,7 @@ export type ApprovedPhoto = {
   credit?: string;
 };
 
-// Only photographs selected by the user. Originals remain untouched.
+// Photographs supplied by the user. Originals remain untouched.
 const tideline: ApprovedPhoto[] = [
   { src: "/images/tideline/dscf5039.webp", alt: "A long dining table set for Tideline in a warmly lit room", width: 1600, height: 2400 },
   { src: "/images/tideline/dscf5070.webp", alt: "Candlelight and place settings on the Tideline table", width: 1600, height: 2400 },
@@ -59,4 +62,18 @@ export const projectCovers: Record<string, ApprovedPhoto | undefined> = {
     fit: "contain",
   },
 };
-export const homepagePhotos: (ApprovedPhoto & { projectSlug: string })[] = [];
+export const inquiryCovers: Record<string, ApprovedPhoto | undefined> = {
+  "pokkali-rice": { ...pokkaliPhotos.farmers, src: pokkaliPhotos.farmers.mobileSrc, width: 960, height: 640 },
+};
+
+export const homepagePhotos: (ApprovedPhoto & {
+  href: string;
+  caption: string;
+  linkLabel: string;
+})[] = [{
+  ...pokkaliPhotos.fields,
+  position: "center 58%",
+  href: "/research/pokkali-rice",
+  caption: "POKKALI RICE / FROM THE FIELD",
+  linkLabel: "EXPLORE THE INQUIRY",
+}];

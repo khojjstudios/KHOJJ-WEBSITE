@@ -1,0 +1,95 @@
+{
+  "description": "User-supplied Pokkali photography. Originals are unchanged and remain in the owner media archive. Web copies are resized and compressed, with source metadata removed. Alternate edits and near-duplicate frames were reviewed but not duplicated here.",
+  "photos": [
+    {
+      "source_filename": "DSC06774.JPG",
+      "source_sha256": "dffea0dba923337c5620164fd1224c7f466281db683b2e54f65552b43c6928a0",
+      "web_path": "/images/pokkali/fields.webp",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 359488,
+      "mobile_path": "/images/pokkali/fields-small.webp",
+      "mobile_bytes": 101080
+    },
+    {
+      "source_filename": "DSC06787.JPG",
+      "source_sha256": "c36d4f9e41b7f4b94e1946e4c2663b1d1f4ff203ac41d1b7cfcf88e26a82ae2d",
+      "web_path": "/images/pokkali/farmers.webp",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 327866,
+      "mobile_path": "/images/pokkali/farmers-small.webp",
+      "mobile_bytes": 104016
+    },
+    {
+      "source_filename": "DSC06777.jpg",
+      "source_sha256": "87e586ff9deba9bb4231977fcf3d9b6be424066501c9ad221de2da2e68536b7f",
+      "web_path": "/images/pokkali/farmer-portrait.webp",
+      "width": 1200,
+      "height": 1800,
+      "bytes": 206256,
+      "mobile_path": "/images/pokkali/farmer-portrait-small.webp",
+      "mobile_bytes": 69948
+    },
+    {
+      "source_filename": "IMG_3696.JPG",
+      "source_sha256": "87a10cbd580430d0ac01f98bca0fd96787f5d38e96d409d9b1bc22853e16e0d3",
+      "web_path": "/images/pokkali/two-farmers.webp",
+      "width": 1350,
+      "height": 1800,
+      "bytes": 402564,
+      "mobile_path": "/images/pokkali/two-farmers-small.webp",
+      "mobile_bytes": 125734
+    },
+    {
+      "source_filename": "IMG_3679.jpg",
+      "source_sha256": "5e78b0c7b1d1a0b971acfb5317cec4e928bf87b36a3aee645868fc8e31f42b46",
+      "web_path": "/images/pokkali/harvesting.webp",
+      "width": 1350,
+      "height": 1800,
+      "bytes": 992040,
+      "mobile_path": "/images/pokkali/harvesting-small.webp",
+      "mobile_bytes": 290764
+    },
+    {
+      "source_filename": "IMG_3711-3.JPG",
+      "source_sha256": "3f257ab32846e6000fd234c0aaee3df72bf053f204ffa406b2a793ef18a97ae6",
+      "web_path": "/images/pokkali/rice-in-hand.webp",
+      "width": 1350,
+      "height": 1800,
+      "bytes": 447352,
+      "mobile_path": "/images/pokkali/rice-in-hand-small.webp",
+      "mobile_bytes": 181456
+    },
+    {
+      "source_filename": "IMG_3683.jpg",
+      "source_sha256": "4f1bccdb3c36596745d59c1cc16edc43869c8f0a46cbe2a65f9798b24d86f874",
+      "web_path": "/images/pokkali/baskets-and-tools.webp",
+      "width": 1350,
+      "height": 1800,
+      "bytes": 493272,
+      "mobile_path": "/images/pokkali/baskets-and-tools-small.webp",
+      "mobile_bytes": 139638
+    },
+    {
+      "source_filename": "IMG_3668.jpg",
+      "source_sha256": "3632ca3b7561d085e3a14c139c40fe4eb273aa26e78adb7b35d50db90e668aab",
+      "web_path": "/images/pokkali/lantern.webp",
+      "width": 1350,
+      "height": 1800,
+      "bytes": 432120,
+      "mobile_path": "/images/pokkali/lantern-small.webp",
+      "mobile_bytes": 120274
+    },
+    {
+      "source_filename": "IMG_3728-2.JPG",
+      "source_sha256": "b17b62342301b8e21a3a9fa2fe6d43b1e61f11775892c21abbae7c6b1f51d0c0",
+      "web_path": "/images/pokkali/kitchen.webp",
+      "width": 1350,
+      "height": 1800,
+      "bytes": 302714,
+      "mobile_path": "/images/pokkali/kitchen-small.webp",
+      "mobile_bytes": 105826
+    }
+  ]
+}

@@ -18,6 +18,7 @@ the GitHub deployment checks.
 | --- | --- |
 | Project copy and public contact details | `src/lib/content.ts` |
 | Approved images, covers and videos | `src/lib/approved-media.ts` |
+| Pokkali photographs and mobile image sources | `src/lib/pokkali-media.ts` |
 | Project compositions | `src/components/refined/ProjectEssay.tsx` |
 | Homepage story | `src/components/refined/StudioNarrative.tsx` |
 | Intro eye and timing | `src/components/refined/EyeEntrance.tsx` |
