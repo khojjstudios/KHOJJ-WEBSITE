@@ -10,3 +10,5 @@ workflow is described in `../../DEPLOYMENT.md`.
 
 Motion defaults on. The screenshots are still frames; use the website preview
 to see the multilingual strip and intro animation.
+
+- `pokkali-fieldwork.jpg`: live About Khojj fieldwork insert after the Pokkali photography deployment.

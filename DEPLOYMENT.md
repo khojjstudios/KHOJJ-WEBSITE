@@ -79,3 +79,25 @@ All four sections were verified on the HTTPS domain with no browser console
 errors. Desktop and narrow-screen layouts were reviewed.
 `docs/previews/about-desktop.jpg` is a full-page capture of this live version;
 motion was temporarily paused for the capture and restored afterward.
+
+## Pokkali fieldwork photography
+
+- Source commit: `ccb8110eda9989a7f0d6d349d3b3ab863e47ac16`
+- Successful run: https://github.com/khojjstudios/KHOJJ-WEBSITE/actions/runs/52623133594
+- Cloudflare version: `d7b5c36b-d9e4-4a87-b5ef-2adfcac666b1`, deployed at 100% on December 29, 2026, 22:02 UTC.
+
+Selected owner-supplied photographs now appear on the homepage, About Khojj,
+the research index and the Pokkali inquiry. Nine selections are stored as
+full-size and smaller phone WebP copies; source files and alternate edits remain
+untouched in the owner's media folder. The source mapping is in
+`docs/media/pokkali.json`. Images retain their fieldwork context and captions.
+
+The static build and CI lint passed. Narrow-screen loading selected the smaller
+image sources without horizontal overflow. The homepage image, inquiry card,
+search filter, About insert and Pokkali essay were reviewed locally; the new
+photographs were then confirmed on the HTTPS Pokkali and About pages without
+browser console errors. Lazy-loaded images load as they approach the viewport.
+
+`docs/previews/pokkali-fieldwork.jpg` captures the live About page photo insert.
+Motion was paused for the still capture and restored afterward. No domain, DNS,
+credential permissions or hosting providers were changed for this update.
