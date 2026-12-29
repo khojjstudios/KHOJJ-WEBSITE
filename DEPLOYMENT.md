@@ -43,7 +43,7 @@ fails, redeploy the previous working version without editing DNS.
 `CLOUDFLARE_DEPLOYMENT.md` preserves historical launch notes; this guide
 supersedes its earlier local-folder instructions.
 
-## Verified live deployment
+## Verified initial repository deployment
 
 - Source commit: `08643865332a9df9da93255a44779b68a6c391f3`
 - Successful run: https://github.com/khojjstudios/KHOJJ-WEBSITE/actions/runs/52515332071
@@ -63,3 +63,19 @@ Source, web-ready media, earlier prototypes and preview screenshots are saved on
 The images in `docs/previews/` are local captures of the same website changes;
 the successful run and Cloudflare version above identify the actual deployment.
 Subsequent documentation-only commits do not change that deployed source version.
+
+## Expanded About Khojj page
+
+The expanded studio story is live at https://fromkhojj.com/about/.
+
+- Source commit: `0311e6abb2fec1829ab606cfe683e8b49e69b5e7`
+- Successful run: https://github.com/khojjstudios/KHOJJ-WEBSITE/actions/runs/52516711810
+- Cloudflare version: `2e0657ab-a1e6-4478-8c4a-1be33f0c0098` at 100%.
+- Published December 29, 2026, 12:05 UTC.
+
+The page explains what Khojj does, why it explores culture, how research becomes
+an experience, and its bootstrapped beginnings. The build and lint passed.
+All four sections were verified on the HTTPS domain with no browser console
+errors. Desktop and narrow-screen layouts were reviewed.
+`docs/previews/about-desktop.jpg` is a full-page capture of this live version;
+motion was temporarily paused for the capture and restored afterward.
