@@ -25,7 +25,8 @@ Cloudflare installs dependencies from `pnpm-lock.yaml`. The website is a static
 Next.js export, packaged in `dist`. No email key, database or server adapter is
 required. The pinned Wrangler tool publishes a new version and then deploys
 that exact version at 100%; it does not synchronize domain/DNS triggers.
-Cloudflare's managed build credentials must be scoped to this Worker. Never
+Publishing uses a one-year token limited to editing existing Workers in the
+Khojj account, without permission to create/delete Workers or change DNS. Never
 commit account tokens, `.env` files or local sign-in state.
 
 ## Preserve the working domain

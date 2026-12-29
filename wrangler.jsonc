@@ -5,5 +5,6 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "account_id": "31124eba33795b86a2e770794349811a"
 }
