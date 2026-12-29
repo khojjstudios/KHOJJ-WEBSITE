@@ -2,6 +2,10 @@
 
 ## Deployment and launch
 
+- [x] Save the current source, web-ready media, guides and earlier prototypes to GitHub.
+- [x] Add direct Gmail/Instagram contact, About Khojj and the multilingual intro strip.
+- [x] Verify local static build, motion on/off, intro alignment and page navigation.
+
 - [ ] Complete and verify GitHub → existing Netlify project connection.
 - [ ] Confirm a successful build from the exact `main` commit.
 - [ ] Verify desktop and mobile intro, motion switch, navigation and silent video autoplay.

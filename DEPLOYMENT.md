@@ -38,5 +38,20 @@ been superseded by this repository.
 
 ## Migration status
 
-Repository upload and GitHub linking are in progress. This document will be
-updated with the verified deployment URL and commit when completed.
+The complete repository upload is verified: 459 source/media/archive files on
+`main`, commit `4a736202cbe2708921a03d974c3bccf61d9cd221`. The earlier full
+application/API is preserved on branch `archive/full-next-app`.
+
+The existing Netlify project is ready at its Link repository flow. The browser
+must sign in to GitHub as `khojjstudios` before Netlify can be connected. No
+Netlify GitHub permission grant has been accepted yet. If prompted, restrict
+Netlify access to `KHOJJ-WEBSITE` rather than every repository.
+
+Latest contact/about/multilingual-intro changes have passed the local build,
+lint and built-site interaction checks. They are saved in GitHub and previewable
+locally; they are not yet deployed to Netlify. The public domain remains on the
+previous working Cloudflare deployment until the repository deployment passes.
+
+Preview captures are in `docs/previews/`. Before final launch, verify the exact
+Netlify build commit, HTTPS, motion switch, internal navigation and silent films,
+then update this status with the final deployment URL/commit.

@@ -26,7 +26,7 @@ Open http://localhost:3300. `pnpm lint` checks the current source.
 
 ## Publishing
 
-Netlify builds `main` using `netlify.toml`: `pnpm build:site`, publish directory
+Netlify is configured to build `main` after account linking, using `netlify.toml`: `pnpm build:site`, publish directory
 `dist`. The site uses Next.js static export; it does not need the Netlify Next.js
 server adapter. The package excludes internal brand-review pages, archived short
 clips and prototype code while retaining the eye/logo artwork and approved films.
