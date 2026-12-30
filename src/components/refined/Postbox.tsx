@@ -41,6 +41,8 @@ export function Postbox({ siteKey }: { siteKey: string }) {
       size = nextSize;
       id = api.render(container, {
         sitekey: siteKey, action: "postbox", theme: "light", size,
+        // Keep verification running; show its UI only if interaction is needed.
+        appearance: "interaction-only",
         callback: (value: string) => { setToken(value); setSecurityStatus(""); },
         "expired-callback": () => setToken(""),
         "error-callback": () => { setToken(""); setSecurityStatus("The security check couldn’t load. Please try again, or use our email below."); },

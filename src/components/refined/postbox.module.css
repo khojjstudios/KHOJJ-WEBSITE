@@ -28,7 +28,7 @@
 .form input::placeholder, .form textarea::placeholder { color: #75766b; opacity: 1; }
 .noteDetails { display: flex; justify-content: space-between; gap: 15px; font: 11px/1.6 var(--sans); color: #68695f; margin: 12px 0 24px; }
 .noteDetails > span:last-child { white-space: nowrap; }
-.challenge { min-height: 65px; margin-bottom: 18px; max-width: 100%; width: 100%; }
+.challenge { min-height: 0; margin-bottom: 18px; max-width: 100%; width: 100%; }
 .sendRow { display: flex; gap: 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
 .sendRow p { font: 11px/1.6 var(--sans); color: #68695f; }
 .sendRow button, .receipt button { min-height: 53px; display: flex; align-items: center; justify-content: space-between; gap: 25px; background: var(--ink); color: var(--off); padding: 15px 20px; font: 11px/1.4 var(--mono); transition: background .2s; }

@@ -30,7 +30,9 @@ Before calling the form live, confirm these in the owner's Cloudflare account:
 5. The public site key in `src/lib/postbox-config.ts` matches that widget. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is an optional local-preview override; do not publish the official dummy testing key as the production key.
 6. Publish the tested code and test an actual note through the production page. Confirm the resulting email in the Gmail inbox and, if needed, Cloudflare's Email Sending activity log. A local passing test or a successful website deploy alone does not prove inbox delivery.
 
-The public widget automatically uses its supported compact size when the letter's available width is below 300px. Resizing or revisiting the page refreshes the widget rather than stretching or hiding its verification interface.
+Routine verification runs in the background using Turnstile's supported `interaction-only` appearance. Its visible interface appears only if visitor interaction is required. Verification and server-side validation remain mandatory for every send; no iframe is hidden with CSS and no token check is bypassed.
+
+When an interactive check is needed, the widget automatically uses its supported compact size if the letter's available width is below 300px. Resizing or revisiting the page refreshes the widget rather than stretching its verification interface.
 
 ## Delivery and failure behavior
 
