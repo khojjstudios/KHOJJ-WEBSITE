@@ -30,19 +30,19 @@ export function AtlasDrawing() {
   );
 }
 
-export function AtlasPrelude({ showEye = true }: { showEye?: boolean }) {
+export function AtlasPrelude() {
   return (
     <div className={s.prelude}>
       <AtlasDrawing />
       <div className={s.preludeTitle}>
-        <p className={s.preludeStatement}>A CUL<span className={s.culturalTail}>TURAL</span><br />STUDIO.</p>
+        <p className={s.preludeStatement}>A CULTURAL<br />STUDIO.</p>
         <span className={s.preludeTagline}>Always in search.</span>
       </div>
       <p className={s.preludeNote}>
         An independent practice rooted in India. We work across food, art, space,
         and storytelling to turn research into shared experiences.
       </p>
-      <div className={s.preludeEye} data-intro-eye-target aria-hidden="true" style={{ visibility: showEye ? "visible" : "hidden" }} />
+      <div className={s.preludeEye} />
     </div>
   );
 }
