@@ -65,3 +65,6 @@ the deployed website does not depend on those originals.
 
 Contact is direct email and Instagram. No production database, account system,
 payment flow or enquiry API is currently enabled.
+
+For account ownership, independent editing and what is backed up, read
+[Your website without ChatGPT](OWNERSHIP_AND_BACKUPS.md).

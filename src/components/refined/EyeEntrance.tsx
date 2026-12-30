@@ -12,49 +12,56 @@ export function EyeEntrance() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
+  const eye = useRef<HTMLSpanElement>(null);
   const mode = useMotionMode();
   useEffect(() => {
     const element = root.current,
       visual = stage.current;
     if (!element || !visual) return;
+    const target = visual.querySelector<HTMLElement>("[data-intro-eye-target]");
+    const mark = eye.current;
+    if (!target || !mark) return;
+    const measure = () => {
+      const targetStyle = getComputedStyle(target);
+      return {
+        width: visual.clientWidth,
+        height: visual.clientHeight,
+        x: parseFloat(targetStyle.left) / visual.clientWidth * 100,
+        y: parseFloat(targetStyle.top) / visual.clientHeight * 100,
+        scale: parseFloat(targetStyle.width) / mark.offsetWidth,
+      };
+    };
+    let geometry = measure();
     const stop = observeScrollScene(element, (p, rect) => {
+      if (geometry.width !== visual.clientWidth || geometry.height !== visual.clientHeight) geometry = measure();
       const full = mode === "full";
-      const opening = smooth(0.1, 0.48, p);
-      visual.style.setProperty(
-        "--eye-scale",
-        String(1 + Math.pow(opening, 1.5) * 19),
-      );
-      visual.style.setProperty(
-        "--eye-opacity",
-        String(1 - smooth(0.28, 0.45, p)),
-      );
-      visual.style.setProperty("--iris-w", `${Math.pow(opening, 0.8) * 88}%`);
-      visual.style.setProperty("--iris-h", `${Math.pow(opening, 1.55) * 86}%`);
-      visual.style.setProperty("--portal-scale", String(1.2 - opening * 0.2));
-      visual.style.setProperty(
-        "--question-opacity",
-        String(smooth(0.06, 0.17, p) * (1 - smooth(0.23, 0.34, p))),
-      );
-      visual.style.setProperty(
-        "--question-y",
-        `${(1 - smooth(0.06, 0.23, p)) * 30 - smooth(0.23, 0.35, p) * 30}px`,
-      );
-      visual.style.setProperty(
-        "--curtain-y",
-        `${(1 - smooth(0.88, 1, p)) * 100}%`,
-      );
+      const travel = full ? smooth(0.08, 0.42, p) : 1;
+      const opening = full ? smooth(0.1, 0.43, p) : 1;
+      const arc = Math.sin(travel * Math.PI);
+      const departure = full ? smooth(0.86, 1, p) : 0;
+      const title = full ? smooth(0.25, 0.42, p) : 1;
+      const note = full ? smooth(0.39, 0.49, p) : 1;
+      visual.style.setProperty("--stage-paper", `${smooth(0.32, 0.43, full ? p : 1) * 100}%`);
+      visual.style.setProperty("--eye-x", `${50 + (geometry.x - 50) * travel}%`);
+      visual.style.setProperty("--eye-y", `${48 + (geometry.y - 48) * travel - arc * 8 - departure * 5}%`);
+      visual.style.setProperty("--eye-scale", String((1 + (geometry.scale - 1) * travel) * (1 + arc * 0.75)));
+      visual.style.setProperty("--eye-turn", `${-arc * 9}deg`);
+      visual.style.setProperty("--iris-w", `${opening * 115}%`);
+      visual.style.setProperty("--iris-h", `${Math.pow(opening, 1.6) * 115}%`);
+      visual.style.setProperty("--portal-scale", String(1.08 - smooth(0.13, 0.42, full ? p : 1) * 0.08));
+      visual.style.setProperty("--scene-y", `${-departure * 5}%`);
+      visual.style.setProperty("--title-opacity", String(title));
+      visual.style.setProperty("--title-y", `${(1 - title) * 42}px`);
+      visual.style.setProperty("--note-opacity", String(note));
+      visual.style.setProperty("--note-y", `${(1 - note) * 22}px`);
+      visual.style.setProperty("--atlas-opacity", String(0.35 + title * 0.65));
+      visual.style.setProperty("--question-opacity", String(full ? smooth(0.015, 0.07, p) * (1 - smooth(0.13, 0.22, p)) : 0));
+      visual.style.setProperty("--question-y", `${-smooth(0.12, 0.23, p) * 22}px`);
       visual.style.setProperty("--intro-progress", `${p * 100}%`);
       element.dataset.progress = p.toFixed(3);
-      if (counter.current)
-        counter.current.textContent = String(Math.round(p * 100)).padStart(
-          2,
-          "0",
-        );
-      document.documentElement.classList.toggle(
-        "eye-active",
-        rect.bottom > window.innerHeight * 0.9 &&
-          (full ? p < 0.99 : rect.top > -window.innerHeight * 0.65),
-      );
+      element.dataset.phase = p < 0.42 && full ? "arriving" : p < 0.86 || !full ? "reading" : "continuing";
+      if (counter.current) counter.current.textContent = String(Math.round(p * 100)).padStart(2, "0");
+      document.documentElement.classList.toggle("eye-active", rect.bottom > window.innerHeight * 0.9 && (full ? p < 0.99 : rect.top > -window.innerHeight * 0.65));
     });
     return () => {
       stop();
@@ -79,9 +86,9 @@ export function EyeEntrance() {
       aria-label="Enter Khojj through the eye"
     >
       <div ref={stage} className={s.stage}>
-        <div className={s.portalAperture} aria-hidden="true">
+        <div className={s.portalAperture}>
           <div className={s.portal}>
-            <AtlasPrelude />
+            <AtlasPrelude showEye={false} />
           </div>
         </div>
         <div className={s.topline} role="img" aria-label="Khojj across languages">
@@ -108,7 +115,7 @@ export function EyeEntrance() {
           onClick={enter}
           aria-label="Enter Khojj"
         >
-          <span className={s.eye} aria-hidden="true" />
+          <span ref={eye} className={s.eye} aria-hidden="true" />
         </button>
         <div className={s.question}>
           <p>
@@ -117,7 +124,6 @@ export function EyeEntrance() {
             <span>curious about?</span>
           </p>
         </div>
-        <div className={s.curtain} aria-hidden="true" />
         <div className={s.bottomline}>
           <button type="button" onClick={enter} className={s.scrollPrompt}>
             SCROLL TO EXPLORE <span aria-hidden="true">↓</span>

@@ -184,3 +184,36 @@
 .atlas[data-discovery="true"]:not([data-input="keyboard"]) .destination[data-found="false"] .destinationTitle,
 .atlas[data-discovery="true"]:not([data-input="keyboard"]) .destination[data-found="false"] .destinationDefinition { opacity: 0; translate: 0 8px; }
 .atlas[data-discovery="true"][data-cursor-visible="true"] .destinations::before { opacity: 0.15; }
+
+/* The intro is one continuous scene; its traveling eye lands in this drawing. */
+.preludeTitle {
+  opacity: var(--title-opacity, 1);
+  transform: translateY(var(--title-y, 0px));
+}
+.preludeTitle > .preludeTagline {
+  display: block;
+  font: 400 clamp(24px, 2.7vw, 42px)/1.2 var(--sans);
+  letter-spacing: .015em;
+  margin-top: 25px;
+}
+.culturalTail { margin-inline-start: .025em; }
+.preludeNote {
+  max-width: min(490px, 39vw);
+  bottom: 15%;
+  font: 400 clamp(16px, 1.35vw, 19px)/1.65 var(--sans);
+  opacity: var(--note-opacity, 1);
+  transform: translateY(var(--note-y, 0px));
+}
+.prelude > .drawing { opacity: var(--atlas-opacity, 1); }
+@media (max-height: 680px) and (min-width: 751px) {
+  .preludeTitle { top: 21%; font-size: clamp(64px, 7vw, 96px); }
+  .preludeTitle > .preludeTagline { font-size: 28px; margin-top: 18px; }
+  .preludeNote { bottom: 14%; font-size: 16px; max-width: 460px; }
+}
+@media (max-width: 550px) {
+  .preludeTitle { top: 24%; font-size: 14.5vw; }
+  .preludeTitle > .preludeTagline { font-size: 25px; margin-top: 22px; letter-spacing: .01em; }
+  .prelude > .drawing { transform: translateY(9%); }
+  .preludeEye { top: 61%; }
+  .preludeNote { bottom: 13%; max-width: 85%; font-size: 16px; line-height: 1.6; }
+}

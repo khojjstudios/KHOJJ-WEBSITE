@@ -1,5 +1,4 @@
 import s from "./atlas.module.css";
-import { studioPurpose } from "@/lib/studio";
 
 /** Original abstract connections between practices, rather than geography. */
 export function AtlasDrawing() {
@@ -31,13 +30,19 @@ export function AtlasDrawing() {
   );
 }
 
-export function AtlasPrelude() {
+export function AtlasPrelude({ showEye = true }: { showEye?: boolean }) {
   return (
     <div className={s.prelude}>
       <AtlasDrawing />
-      <div className={s.preludeTitle}>A CULTURAL<br />STUDIO.<span>Always in search.</span></div>
-      <p className={s.preludeNote}>{studioPurpose}</p>
-      <div className={s.preludeEye} />
+      <div className={s.preludeTitle}>
+        <p className={s.preludeStatement}>A CUL<span className={s.culturalTail}>TURAL</span><br />STUDIO.</p>
+        <span className={s.preludeTagline}>Always in search.</span>
+      </div>
+      <p className={s.preludeNote}>
+        An independent practice rooted in India. We work across food, art, space,
+        and storytelling to turn research into shared experiences.
+      </p>
+      <div className={s.preludeEye} data-intro-eye-target aria-hidden="true" style={{ visibility: showEye ? "visible" : "hidden" }} />
     </div>
   );
 }

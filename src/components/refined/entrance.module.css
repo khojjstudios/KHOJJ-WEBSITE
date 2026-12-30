@@ -1,303 +1,54 @@
-.journey {
-  height: 320svh;
-  background: #080808;
-  position: relative;
-  isolation: isolate;
-}
+.journey { height: 400svh; background: var(--off); position: relative; isolation: isolate; }
 .stage {
-  height: 100svh;
-  position: sticky;
-  top: 0;
-  background: #080808;
-  color: var(--off);
-  overflow: hidden;
-  --eye-scale: 1;
-  --eye-opacity: 1;
-  --iris-w: 0%;
-  --iris-h: 0%;
-  --question-opacity: 0;
-  --question-y: 30px;
-  --caption-opacity: 0;
-  --curtain-y: 100%;
-  --portal-scale: 1.2;
-  --intro-progress: 0%;
+  height: 100svh; position: sticky; top: 0; background: color-mix(in srgb, #080808, var(--off) var(--stage-paper)); color: var(--off); overflow: hidden;
+  --stage-paper: 0%; --eye-x: 50%; --eye-y: 48%; --eye-scale: 1; --eye-turn: 0deg;
+  --iris-w: 0%; --iris-h: 0%; --portal-scale: 1.08; --scene-y: 0%;
+  --title-opacity: 0; --title-y: 42px; --note-opacity: 0; --note-y: 22px; --atlas-opacity: .35;
+  --question-opacity: 0; --question-y: 0px; --intro-progress: 0%;
 }
-.portalAperture {
-  position: absolute;
-  inset: 0;
-  clip-path: ellipse(var(--iris-w) var(--iris-h) at 50% 48%);
-  will-change: clip-path;
-}
-.portal {
-  width: 100%;
-  height: 100%;
-  transform: scale(var(--portal-scale));
-  will-change: transform;
-}
-.eyeButton {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%, -50%);
-  width: 245px;
-  height: 160px;
-  display: grid;
-  place-items: center;
-  opacity: var(--eye-opacity);
-}
-.eyeButton:focus-visible {
-  outline: 0;
-}
-.eyeButton:focus-visible:after {
-  content: "ENTER ↘";
-  position: absolute;
-  top: 100%;
-  font: 12px var(--mono);
-  padding: 8px;
-  border-bottom: 1px solid currentColor;
-}
-.eye {
-  display: block;
-  width: 105px;
-  height: 182px;
-  background: var(--off);
-  mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat;
-  transform: rotate(-90deg) scale(var(--eye-scale));
-  will-change: transform, opacity;
-}
-.question {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 66%;
-  z-index: 4;
-  text-align: center;
-  pointer-events: none;
-  opacity: var(--question-opacity);
-  transform: translateY(var(--question-y));
-}
-.question p {
-  font: 400 clamp(37px, 5vw, 80px) / 0.98 var(--display);
-  letter-spacing: -0.025em;
-}
-.question p > span {
-  color: #bbb9ae;
-}
-.topline,
-.bottomline {
-  position: absolute;
-  left: 3vw;
-  right: 3vw;
-  z-index: 8;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  font: 12px/1.6 var(--mono);
-  mix-blend-mode: difference;
-  color: var(--off);
-}
-.topline {
-  top: 25px;
-}
-.topline > span {
-  opacity: 0.6;
-}
-.topline > button,
-.bottomline > button {
-  font: inherit;
-  min-height: 44px;
-  letter-spacing: 0.01em;
-}
-.bottomline {
-  bottom: 25px;
-}
-.scrollPrompt {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.scrollPrompt > span {
-  font: 20px var(--sans);
-}
-.motionControl {
-  margin-left: auto;
-  opacity: 0.65;
-}
-.motionControl:hover {
-  opacity: 1;
-}
-.counter {
-  font-size: 12px;
-  opacity: 0.55;
-  white-space: nowrap;
-}
-.progress {
-  position: absolute;
-  z-index: 8;
-  left: 3vw;
-  right: 3vw;
-  bottom: 18px;
-  height: 1px;
-  background: #fff3;
-  mix-blend-mode: difference;
-}
-.progress > span {
-  display: block;
-  height: 100%;
-  width: var(--intro-progress);
-  background: #fff;
-}
-.portalCaption {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  flex-direction: column;
-  padding: 8vw 7vw;
-  opacity: var(--caption-opacity);
-  pointer-events: none;
-}
-.portalCaption > span {
-  font: 12px var(--mono);
-  margin-bottom: 25px;
-}
-.portalCaption > p {
-  font: 400 clamp(55px, 8vw, 140px) / 0.94 var(--display);
-  letter-spacing: -0.035em;
-}
-.portalCaption > button {
-  pointer-events: auto;
-  font: 12px var(--sans);
-  font-weight: 600;
-  margin-top: 30px;
-  padding: 15px 0;
-  border-bottom: 1px solid #fff8;
-}
-.curtain {
-  position: absolute;
-  z-index: 6;
-  inset: 0;
-  background: var(--off);
-  transform: translateY(var(--curtain-y));
-  will-change: transform;
-}
-.journey[data-motion="reduced"] {
-  height: 100svh;
-}
-.journey[data-motion="reduced"] .stage {
-  position: relative;
-}
-.journey[data-motion="reduced"] .eye {
-  transform: rotate(-90deg);
-}
-.journey[data-motion="reduced"] .eyeButton {
-  opacity: 1;
-}
-.journey[data-motion="reduced"] .question {
-  opacity: 1;
-  transform: none;
-}
-.journey[data-motion="reduced"] .portalAperture,
-.journey[data-motion="reduced"] .portalCaption,
-.journey[data-motion="reduced"] .curtain,
-.journey[data-motion="reduced"] .counter,
-.journey[data-motion="reduced"] .progress {
-  display: none;
-}
-.journey[data-motion="reduced"] .topline > span {
-  visibility: hidden;
-}
-@media (max-width: 750px) {
-  .journey {
-    height: 280svh;
-  }
-  .eyeButton {
-    width: 210px;
-    height: 145px;
-  }
-  .eye {
-    width: 86px;
-    height: 149px;
-  }
-  .question {
-    top: 65%;
-    left: 20px;
-    right: 20px;
-  }
-  .question p {
-    font-size: 42px;
-    line-height: 1.02;
-  }
-  .topline,
-  .bottomline {
-    left: 20px;
-    right: 20px;
-    font-size: 12px;
-    gap: 15px;
-  }
-  .topline {
-    top: 17px;
-  }
-  .bottomline {
-    bottom: 23px;
-    flex-wrap: wrap;
-    align-items: flex-end;
-  }
-  .scrollPrompt {
-    max-width: 155px;
-    text-align: left;
-    gap: 15px;
-  }
-  .scrollPrompt > span {
-    font-size: 18px;
-  }
-  .motionControl {
-    max-width: 115px;
-    text-align: right;
-    line-height: 1.8 !important;
-  }
-  .counter {
-    display: none;
-  }
-  .progress {
-    left: 20px;
-    right: 20px;
-    bottom: 17px;
-  }
-  .portalCaption {
-    padding: 0 20px 120px;
-    justify-content: flex-end;
-  }
-  .portalCaption > p {
-    font-size: 16vw;
-    line-height: 0.97;
-  }
-  .portalCaption > span {
-    font-size: 12px;
-    margin-bottom: 23px;
-  }
-  .portalCaption > button {
-    font-size: 12px;
-    margin-top: 24px;
-  }
-}
-
-.portalCaption {
-  color: var(--field-ink);
-}
-.portalCaption > button {
-  border-color: color-mix(in srgb, var(--field-ink) 50%, transparent);
-}
-
-/* A continuous multilingual name line; the site motion switch pauses it. */
+.portalAperture { position: absolute; inset: 0; clip-path: ellipse(var(--iris-w) var(--iris-h) at var(--eye-x) var(--eye-y)); will-change: clip-path; }
+.portal { width: 100%; height: 100%; transform: translateY(var(--scene-y)) scale(var(--portal-scale)); will-change: transform; }
+.eyeButton { position: absolute; z-index: 3; left: var(--eye-x); top: var(--eye-y); transform: translate(-50%, -50%); width: 245px; height: 160px; display: grid; place-items: center; mix-blend-mode: difference; }
+.eyeButton:focus-visible { outline: 2px solid #fff; outline-offset: 8px; border-radius: 50%; }
+.eye { display: block; position: absolute; left: 50%; top: 50%; width: 105px; height: 182px; background: #fff; mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat; transform: translate(-50%, -50%) rotate(calc(-90deg + var(--eye-turn))) scale(var(--eye-scale)); will-change: transform; }
+.question { position: absolute; left: 10%; right: 10%; top: 66%; z-index: 4; text-align: center; pointer-events: none; opacity: var(--question-opacity); transform: translateY(var(--question-y)); }
+.question p { font: 400 clamp(37px, 5vw, 80px)/.98 var(--display); letter-spacing: -.025em; }
+.question p > span { color: #bbb9ae; }
+.topline,.bottomline { position: absolute; left: 3vw; right: 3vw; z-index: 8; display: flex; justify-content: space-between; align-items: center; gap: 30px; font: 12px/1.6 var(--mono); mix-blend-mode: difference; color: var(--off); }
+.topline { top: 25px; }
+.bottomline { bottom: 25px; }
+.bottomline > button { font: inherit; min-height: 44px; letter-spacing: .01em; }
+.scrollPrompt { display: flex; align-items: center; gap: 22px; }
+.scrollPrompt > span { font: 20px var(--sans); }
+.motionControl { margin-left: auto; opacity: .65; }
+.motionControl:hover { opacity: 1; }
+.counter { font-size: 12px; opacity: .55; white-space: nowrap; }
+.progress { position: absolute; z-index: 8; left: 3vw; right: 3vw; bottom: 18px; height: 1px; background: #fff3; mix-blend-mode: difference; }
+.progress > span { display: block; height: 100%; width: var(--intro-progress); background: #fff; }
 .nameTicker { width: 100%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
 .nameTrack { display: flex; width: max-content; animation: khojj-names 38s linear infinite; }
 .nameGroup { display: flex; align-items: center; flex-shrink: 0; gap: clamp(30px, 4vw, 70px); padding-right: clamp(30px, 4vw, 70px); min-width: calc(100vw - 6vw); min-height: 44px; font: 400 clamp(17px, 1.55vw, 25px)/1.6 var(--mono), system-ui, sans-serif; white-space: nowrap; }
 .nameGroup i { font-style: normal; opacity: .4; }
 @keyframes khojj-names { to { transform: translateX(-50%); } }
+.journey[data-motion="reduced"] { height: 100svh; }
+.journey[data-motion="reduced"] .stage { position: relative; }
+.journey[data-motion="reduced"] .portalAperture { clip-path: none; }
+.journey[data-motion="reduced"] .portal { transform: none; }
+.journey[data-motion="reduced"] .question,.journey[data-motion="reduced"] .counter,.journey[data-motion="reduced"] .progress { display: none; }
 .journey[data-motion="reduced"] .nameTrack { animation: none; }
-@media(max-width:750px) { .nameGroup { min-width: calc(100vw - 40px); } }
+@media(max-width:750px) {
+  .journey { height: 380svh; }
+  .eyeButton { width: 210px; height: 145px; }
+  .eye { width: 86px; height: 149px; }
+  .question { top: 67%; left: 20px; right: 20px; }
+  .question p { font-size: 42px; line-height: 1.02; }
+  .topline,.bottomline { left: 20px; right: 20px; font-size: 12px; gap: 15px; }
+  .topline { top: 17px; }
+  .bottomline { bottom: 23px; flex-wrap: wrap; align-items: flex-end; }
+  .scrollPrompt { max-width: 155px; text-align: left; gap: 15px; }
+  .scrollPrompt > span { font-size: 18px; }
+  .motionControl { max-width: 115px; text-align: right; line-height: 1.8 !important; }
+  .counter { display: none; }
+  .progress { left: 20px; right: 20px; bottom: 17px; }
+  .nameGroup { min-width: calc(100vw - 40px); }
+}
