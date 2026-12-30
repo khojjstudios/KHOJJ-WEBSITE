@@ -63,8 +63,9 @@ credentials, private enquiry records and duplicate backup ZIPs are excluded.
 Raw camera/video masters remain in the owner's separate local media archive;
 the deployed website does not depend on those originals.
 
-Contact is direct email and Instagram. No production database, account system,
-payment flow or enquiry API is currently enabled.
+Contact includes a postcard-style postbox delivered to Gmail through Cloudflare,
+alongside direct email and Instagram. There is no submissions database, account
+system or payment flow. See [Postbox delivery and security](POSTBOX.md).
 
 For account ownership, independent editing and what is backed up, read
 [Your website without ChatGPT](OWNERSHIP_AND_BACKUPS.md).

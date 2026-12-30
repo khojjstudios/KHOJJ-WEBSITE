@@ -4,7 +4,36 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
-  "account_id": "31124eba33795b86a2e770794349811a"
+  "account_id": "31124eba33795b86a2e770794349811a",
+  "main": "worker/index.ts",
+  "send_email": [
+    {
+      "name": "POSTBOX_EMAIL",
+      "destination_address": "fromkhojj@gmail.com"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "POSTBOX_IP_LIMIT",
+      "namespace_id": "734901",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    },
+    {
+      "name": "POSTBOX_SITE_LIMIT",
+      "namespace_id": "734902",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ]
 }

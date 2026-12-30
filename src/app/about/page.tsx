@@ -98,7 +98,7 @@ export default function AboutKhojj() {
           Meet the collective<span aria-hidden="true">↗</span>
         </Link>
         <Link href="/contact" className={s.textLink}>
-          Talk to us<span aria-hidden="true">↗</span>
+          Say hello<span aria-hidden="true">↗</span>
         </Link>
       </nav>
       <section className={s.studioPosition}>

@@ -2,6 +2,8 @@ import { PageSchema } from "@/components/Seo";
 import { pageMetadata, seoPages } from "@/lib/seo";
 import type { Metadata } from "next";
 import { site } from "@/lib/content";
+import { postboxSiteKey } from "@/lib/postbox-config";
+import { Postbox } from "@/components/refined/Postbox";
 import s from "@/components/refined/pages.module.css";
 import c from "./refined-contact.module.css";
 
@@ -12,10 +14,11 @@ export default function Contact() {
     <div className={s.page}>
       <PageSchema page={seoPages.contact} />
       <header className={s.heading}>
-        <p className={s.eyebrow}>KHOJJ / TALK TO US</p>
-        <h1 data-editorial-reveal="rise">LET’S<br /><em>TALK.</em></h1>
-        <p>A project, a collaboration, or a question.<br />We’d like to hear what you’re thinking.</p>
+        <p className={s.eyebrow}>KHOJJ / SAY HELLO</p>
+        <h1 data-editorial-reveal="rise">COME SAY<br /><em>HELLO.</em></h1>
+        <p>A project, a collaboration, or a question.<br />We’d love to hear what’s on your mind.</p>
       </header>
+      <Postbox siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? postboxSiteKey} />
       <section className={c.layout} aria-label="Contact Khojj">
         <div className={c.details}>
           <p className={s.eyebrow}>KHOJJ / INDIA</p>

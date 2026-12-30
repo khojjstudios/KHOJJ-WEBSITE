@@ -13,8 +13,6 @@
   overflow: hidden;
   --eye-scale: 1;
   --eye-opacity: 1;
-  --question-opacity: 0;
-  --question-y: 30px;
   --caption-opacity: 0;
   --curtain-y: 100%;
   --portal-scale: 1.2;
@@ -67,24 +65,6 @@
   mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat;
   transform: rotate(-90deg) scale(var(--eye-scale));
   will-change: transform, opacity;
-}
-.question {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 66%;
-  z-index: 4;
-  text-align: center;
-  pointer-events: none;
-  opacity: var(--question-opacity);
-  transform: translateY(var(--question-y));
-}
-.question p {
-  font: 400 clamp(37px, 5vw, 80px) / 0.98 var(--display);
-  letter-spacing: -0.025em;
-}
-.question p > span {
-  color: #bbb9ae;
 }
 .topline,
 .bottomline {
@@ -199,10 +179,6 @@
 .journey[data-motion="reduced"] .eyeButton {
   opacity: 1;
 }
-.journey[data-motion="reduced"] .question {
-  opacity: 1;
-  transform: none;
-}
 .journey[data-motion="reduced"] .portalAperture,
 .journey[data-motion="reduced"] .portalCaption,
 .journey[data-motion="reduced"] .curtain,
@@ -224,15 +200,6 @@
   .eye {
     width: 86px;
     height: 149px;
-  }
-  .question {
-    top: 65%;
-    left: 20px;
-    right: 20px;
-  }
-  .question p {
-    font-size: 42px;
-    line-height: 1.02;
   }
   .topline,
   .bottomline {

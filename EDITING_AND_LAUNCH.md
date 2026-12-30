@@ -23,13 +23,13 @@ the GitHub deployment checks.
 | Homepage story | `src/components/refined/StudioNarrative.tsx` |
 | Intro eye and timing | `src/components/refined/EyeEntrance.tsx` |
 | About Khojj | `src/app/about/page.tsx` |
-| Talk to us | `src/app/contact/page.tsx` |
+| Say hello / postbox | `src/app/contact/page.tsx` |
 | Research entries | `src/lib/inquiries.ts` |
 | Artist works / portraits | `src/lib/artist-work.ts`, `src/lib/collective-portraits.ts` |
 
 Add optimized photographs to `public/images/` and films to `public/videos/`.
 Keep camera masters separately. The site currently uses direct links to
-`fromkhojj@gmail.com` and Instagram; it has no submission form/backend.
+`fromkhojj@gmail.com` and Instagram; the postbox sends notes through the existing Cloudflare Worker. See POSTBOX.md.
 
 ## Preview and publish
 
@@ -47,8 +47,9 @@ as if it were the built website. Cloudflare serves the built assets from `dist`.
 ## Security and ownership
 
 Keep credentials in the host's private settings, never in Git or `public/`.
-No email API keys are needed for the current direct contact links. Do not enable
-a form just by adding email variables; a real backend must be implemented first.
+The postbox uses Cloudflare Email Service and the encrypted TURNSTILE_SECRET on
+the existing Worker. Its public site key is in src/lib/postbox-config.ts. Keep
+private keys out of GitHub and follow POSTBOX.md when changing the connection.
 
 Squarespace holds domain registration; Cloudflare hosts the website and holds DNS/DNSSEC.
 Changing hosting does not require buying another domain or turning DNSSEC off.

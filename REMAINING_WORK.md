@@ -24,8 +24,8 @@
 
 - Ticketing, Artist Access and prices/discounts stay unpublished until integrated.
 - A content editor for changes without touching source is not implemented.
-- A backend, enquiry database and payment/account systems are not implemented.
-  Contact currently goes directly to Gmail or Instagram as requested.
+- The Cloudflare postbox backend now sends notes to Gmail; see POSTBOX.md.
+  No enquiry database or payment/account system is implemented.
 - Raw-master cloud backup is separate from this source/media repository.
 
 The approved Tideline composition, Broke Meals constraint story, Itty Cora

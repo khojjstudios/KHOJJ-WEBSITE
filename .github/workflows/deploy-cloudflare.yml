@@ -36,6 +36,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Check source
         run: pnpm lint
+      - name: Check postbox delivery and security
+        run: pnpm test:postbox
       - name: Build website
         run: pnpm build:site
       - name: Publish to the existing Cloudflare Worker

@@ -13,7 +13,7 @@ const links = [
   { href: "/about", label: "About Khojj" },
   { href: "/practice", label: "Practice" },
   { href: "/press", label: "Press" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Say hello" },
 ];
 export function Header() {
   const path = usePathname();
@@ -61,7 +61,7 @@ export function Header() {
         </nav>
         <div className={s.actions}>
           <Link href="/contact" className={s.contact}>
-            Work with Khojj <span>↗</span>
+            Say hello <span>↗</span>
           </Link>
           <button
             ref={trigger}

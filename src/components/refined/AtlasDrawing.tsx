@@ -35,12 +35,13 @@ export function AtlasPrelude() {
     <div className={s.prelude}>
       <AtlasDrawing />
       <div className={s.preludeTitle}>
-        <p className={s.preludeStatement}>A CULTURAL<br />STUDIO.</p>
-        <span className={s.preludeTagline}>Always in search.</span>
+        <p className={s.preludeStatement}>WELCOME<br />TO KHOJJ.</p>
+        <span className={s.preludeTagline}>We’re glad you’re here.</span>
       </div>
       <p className={s.preludeNote}>
-        An independent practice rooted in India. We work across food, art, space,
-        and storytelling to turn research into shared experiences.
+        We’re an independent cultural studio rooted in India. We spend time with
+        people and the stories they carry, then bring those stories to life
+        through food, art, and experiences we can share.
       </p>
       <div className={s.preludeEye} />
     </div>

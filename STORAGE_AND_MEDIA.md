@@ -33,6 +33,8 @@ No production database, object-storage bucket, account system or server-side
 submission store has been provisioned. Earlier contact API code is preserved
 in history; its ignored `data/postcards.jsonl` was local development storage.
 No such data folder was found during this migration. Never commit real enquiries.
+The current Cloudflare postbox sends notes to Gmail instead of storing them in
+a website database. Gmail is the message record; see POSTBOX.md.
 
 Browser storage contains preferences (motion, palette, sound and historic photo
 picker choices). Those are not a hosted database. Approved photo choices have

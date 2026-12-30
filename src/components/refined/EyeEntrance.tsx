@@ -59,14 +59,6 @@ export function EyeEntrance() {
       );
       visual.style.setProperty("--portal-scale", String(1.2 - opening * 0.2));
       visual.style.setProperty(
-        "--question-opacity",
-        String(smooth(0.06, 0.17, p) * (1 - smooth(0.23, 0.34, p))),
-      );
-      visual.style.setProperty(
-        "--question-y",
-        `${(1 - smooth(0.06, 0.23, p)) * 30 - smooth(0.23, 0.35, p) * 30}px`,
-      );
-      visual.style.setProperty(
         "--curtain-y",
         `${(1 - smooth(0.88, 1, p)) * 100}%`,
       );
@@ -113,7 +105,7 @@ export function EyeEntrance() {
             </clipPath>
           </defs>
         </svg>
-        <div className={s.portalAperture} style={{ clipPath: `url(#${irisId})` }} aria-hidden="true">
+        <div className={s.portalAperture} style={{ clipPath: `url(#${irisId})` }}>
           <div className={s.portal}>
             <AtlasPrelude />
           </div>
@@ -144,13 +136,6 @@ export function EyeEntrance() {
         >
           <span className={s.eye} aria-hidden="true" />
         </button>
-        <div className={s.question}>
-          <p>
-            What are you
-            <br />
-            <span>curious about?</span>
-          </p>
-        </div>
         <div className={s.curtain} aria-hidden="true" />
         <div className={s.bottomline}>
           <button type="button" onClick={enter} className={s.scrollPrompt}>

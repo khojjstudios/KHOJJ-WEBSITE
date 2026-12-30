@@ -41,7 +41,7 @@ export const seoPages = {
   originals: { path: "/chapters/", title: "Originals", description: "Independent cultural projects by Khojj: Tideline, Broke Meals and Francis Itty Cora, tasted. Food, art, space and stories becoming shared experiences.", type: "CollectionPage" },
   gatherings: { path: "/gatherings/", title: "Gatherings", description: "Brand dinners and cultural gatherings by Khojj. Explore the work and collaborate on experiences shaped through food, art, space and conversation.", type: "CollectionPage" },
   collective: { path: "/artists/", title: "Collective", description: "Meet the artists in the Khojj collective and discover their work, practices and collaborations across photography, film, art and design.", type: "CollectionPage" },
-  contact: { path: "/contact/", title: "Talk to us", description: "Contact Khojj about a project, collaboration or cultural gathering. Email fromkhojj@gmail.com or find @fromkhojj on Instagram.", type: "ContactPage" },
+  contact: { path: "/contact/", title: "Say hello", description: "Contact Khojj about a project, collaboration or cultural gathering. Email fromkhojj@gmail.com or find @fromkhojj on Instagram.", type: "ContactPage" },
   collaborate: { path: "/sit-with-us/", title: "Collaborate", description: "Work with Khojj on cultural research, creative collaborations, brand dinners, gatherings and production." },
   press: { path: "/press/", title: "Press", description: "Selected coverage of Khojj, Tideline and What the Land Knows, and conversations about the ideas behind the practice.", type: "CollectionPage" },
 } satisfies Record<string, SeoPage>;

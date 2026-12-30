@@ -28,6 +28,9 @@ Worker. This publishing connection runs independently of ChatGPT.
   `CLOUDFLARE_API_TOKEN`. Its value is deliberately excluded from code and ZIPs.
   The current restricted key expires December 29, 2027. A new developer can renew
   it through your Cloudflare account and replace the encrypted GitHub secret.
+- Postbox messages are delivered to your Gmail inbox, not saved in GitHub.
+  Its private TURNSTILE_SECRET stays in Cloudflare’s encrypted Worker settings;
+  the public site key and all delivery code are backed up in this repository.
 - Account passwords, two-factor recovery codes and browser preferences are not
   backed up in this public repository. No production database or private enquiry
   store has been provisioned for this website.
