@@ -42,4 +42,4 @@ Keep publishing useful original project records, field notes, properly described
 - [Google: Organization structured data](https://developers.google.com/search/docs/appearance/structured-data/organization) — helps identify the organization and its real details.
 - [OpenAI crawler controls](https://developers.openai.com/api/docs/bots) — AI search crawling and model-training crawling are separate controls. Allowing access does not guarantee citation.
 
-The Instagram reel supplied as a reference discusses plugging SEO/AEO/GEO skills into a coding assistant. This implementation uses the site's source and current primary documentation. No unreviewed external skill package, tracker or third-party script was installed.
+The Instagram reel supplied as a reference discusses plugging SEO/AEO/GEO skills into a coding assistant. This implementation uses the site's source and current primary documentation. No external SEO skill package or tracker was installed. The postbox separately uses Cloudflare’s Turnstile verification script; see POSTBOX.md.

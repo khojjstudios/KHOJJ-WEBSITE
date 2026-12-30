@@ -13,6 +13,12 @@ The form does not subscribe visitors to marketing, send them an automatic email,
 - `wrangler.jsonc` — existing website Worker, fixed-recipient email binding and rate-limit bindings.
 - `worker/postbox.test.mjs` — delivery and abuse-control checks, using a fake email binding and fake verification responses. These tests never send an email.
 
+## Verified production status
+
+The sender subdomain and Gmail destination are verified, the public widget is configured, and TURNSTILE_SECRET is encrypted in the production Worker. A real note submitted through the live contact page on December 30, 2026 was accepted by the provider and confirmed in the destination Gmail inbox. The release passed all 11 delivery/security tests and the 20-page SEO package checks.
+
+Live preview: [posted-note receipt](docs/previews/postbox-desktop.jpg).
+
 ## Required production connection
 
 Before calling the form live, confirm these in the owner's Cloudflare account:

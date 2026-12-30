@@ -101,3 +101,11 @@ browser console errors. Lazy-loaded images load as they approach the viewport.
 `docs/previews/pokkali-fieldwork.jpg` captures the live About page photo insert.
 Motion was paused for the still capture and restored afterward. No domain, DNS,
 credential permissions or hosting providers were changed for this update.
+
+## Postbox runtime
+
+The existing Worker now handles `/api/postbox`; other pages and assets retain
+static hosting through the ASSETS binding. The send-email binding is restricted
+to fromkhojj@gmail.com. Native rate limits, server-verified Turnstile and bounded
+JSON input protect submission. TURNSTILE_SECRET is encrypted in Cloudflare,
+not in GitHub. The live form was tested through to Gmail delivery. See POSTBOX.md.
