@@ -1,3 +1,5 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, seoPages } from "@/lib/seo";
 import { Fragment } from "react";
 import { StudioFieldwork } from "@/components/refined/PokkaliFieldwork";
 import type { Metadata } from "next";
@@ -6,11 +8,7 @@ import s from "@/components/refined/pages.module.css";
 import a from "./about.module.css";
 import { studioPurpose } from "@/lib/studio";
 
-export const metadata: Metadata = {
-  title: "About Khojj",
-  description:
-    "What Khojj does and why: an independent cultural studio rooted in India, turning research into experiences through food, art, space and storytelling.",
-};
+export const metadata: Metadata = pageMetadata(seoPages.about);
 
 const sections = [
   {
@@ -57,6 +55,7 @@ const sections = [
 export default function AboutKhojj() {
   return (
     <div className={s.page}>
+      <PageSchema page={seoPages.about} />
       <header className={s.heading}>
         <p className={s.eyebrow}>KHOJJ / ABOUT US</p>
         <h1 data-editorial-reveal="rise">

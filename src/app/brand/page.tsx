@@ -82,7 +82,7 @@ function LogoGrid({ marks, cols = 3, wide }: { marks: Mark[]; cols?: number; wid
   );
 }
 
-export const metadata: Metadata = { title: "Brand", description: "The KHOJJ brand guide: logo, colour, type, numbering, photography, templates and voice." };
+export const metadata: Metadata = { title: "Brand", robots: { index: false, follow: false }, description: "The KHOJJ brand guide: logo, colour, type, numbering, photography, templates and voice." };
 
 const sections = [
   ["system", "System"], ["name", "Name"], ["logo", "Logo"], ["numbering", "Numbering"], ["type", "Type"],

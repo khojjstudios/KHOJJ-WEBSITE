@@ -1,3 +1,5 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, inquirySeo, organizationId, canonicalUrl } from "@/lib/seo";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -9,7 +11,7 @@ export function generateStaticParams() { return inquiries.map(item => ({ slug: i
 export async function generateMetadata({ params }: PageProps<"/research/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const inquiry = inquiries.find(item => item.slug === slug);
-  return inquiry ? { title: inquiry.title, description: inquiry.summary } : {};
+  return inquiry ? pageMetadata(inquirySeo(inquiry)) : {};
 }
 export default function InquiryPage({ params }: PageProps<"/research/[slug]">) {
   return <div className="ed-index-page"><Link href="/research" className="ed-back">← Back to all inquiries</Link><Suspense fallback={<p className="ed-label" role="status">OPENING INQUIRY…</p>}><InquiryContent params={params} /></Suspense></div>;
@@ -20,6 +22,7 @@ async function InquiryContent({ params }: Pick<PageProps<"/research/[slug]">, "p
   if (!inquiry) notFound();
   const project = chapters.find(item => item.slug === inquiry.projectSlug);
   return <>
+    <PageSchema page={inquirySeo(inquiry)} entity={{ "@type": "CreativeWork", name: inquiry.title, description: inquiry.summary, url: canonicalUrl(`/research/${inquiry.slug}/`), creator: { "@id": organizationId } }} />
     <header className="ed-section-heading ed-detail-heading"><span className="ed-label">RESEARCH / {inquiry.stage}</span><h1>{inquiry.title}</h1><div className="ed-heading-context"><p>{inquiry.summary}</p><span className="ed-label">{inquiry.category.toUpperCase()}</span></div></header>
     {inquiry.slug === "pokkali-rice" && <PokkaliOpening />}
     <section className="ed-inquiry-intro"><span className="ed-small-eye" aria-hidden="true" /><div><span className="ed-label">THE INQUIRY</span><p>{inquiry.description}</p></div></section>

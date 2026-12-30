@@ -7,7 +7,7 @@ export function StudioNarrative() {
     <section className="ed-chapter ed-chapter-one" id="studio-start" tabIndex={-1} aria-labelledby="intro-title">
       <div className="ed-chapter-label"><span>01 / IN SEARCH OF</span><span>A NOMADIC CULTURAL PRACTICE ROOTED IN INDIA</span></div>
       <h1 id="intro-title" data-editorial-reveal="rise">LED BY<br />CURIOSITY.</h1>
-      <div className="ed-chapter-copy" data-editorial-reveal="rise"><p>Our work is built around the exploration of culture and the ways people experience it.</p><p>We look at India through its food, histories, communities, landscapes, and everyday practices — questioning the ideas and conventions that shape the way we live.</p><Link href="/about" className="ed-about-link">ABOUT KHOJJ <span aria-hidden="true">↗</span></Link></div>
+      <div className="ed-chapter-copy" data-editorial-reveal="rise"><p>Khojj is an independent cultural studio rooted in India. We explore culture through food, art, space, and storytelling.</p><p>We look at India through its food, histories, communities, landscapes, and everyday practices — questioning the ideas and conventions that shape the way we live.</p><Link href="/about" className="ed-about-link">ABOUT KHOJJ <span aria-hidden="true">↗</span></Link></div>
       <span className="ed-edge-note">TO SEEK. TO QUESTION. TO REIMAGINE.</span>
       <span className="ed-chapter-eye" aria-hidden="true"></span>
     </section>

@@ -1,16 +1,16 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, seoPages } from "@/lib/seo";
 import type { Metadata } from "next";
 import { site } from "@/lib/content";
 import s from "@/components/refined/pages.module.css";
 import c from "./refined-contact.module.css";
 
-export const metadata: Metadata = {
-  title: "Talk to us",
-  description: "Talk to Khojj about a project, collaboration, gathering, or a question. Email fromkhojj@gmail.com or find us on Instagram.",
-};
+export const metadata: Metadata = pageMetadata(seoPages.contact);
 
 export default function Contact() {
   return (
     <div className={s.page}>
+      <PageSchema page={seoPages.contact} />
       <header className={s.heading}>
         <p className={s.eyebrow}>KHOJJ / TALK TO US</p>
         <h1 data-editorial-reveal="rise">LET’S<br /><em>TALK.</em></h1>

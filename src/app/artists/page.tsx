@@ -1,16 +1,16 @@
+import { artists } from "@/lib/content";
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, seoPages } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "@/components/motion/TransitionLink";
 import { HangingArtists } from "@/components/refined/HangingArtists";
 import s from "@/components/refined/pages.module.css";
 import c from "./collective.module.css";
-export const metadata: Metadata = {
-  title: "Collective",
-  description:
-    "Meet the artists in the Khojj collective and discover their work, practices, and collaborations.",
-};
+export const metadata: Metadata = pageMetadata(seoPages.collective);
 export default function Collective() {
   return (
     <div className={`${s.page} ${c.collective}`}>
+      <PageSchema page={seoPages.collective} items={artists.map(item => ({ path: `/artists/${item.handle}/`, title: item.name }))} />
       <header className={`${s.heading} ${c.heading}`}>
         <p className={s.eyebrow}>04 / THE COLLECTIVE</p>
         <h1 data-editorial-reveal="rise">

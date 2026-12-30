@@ -1,3 +1,5 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, artistSeo, organizationId, canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -17,7 +19,7 @@ export async function generateMetadata({
 }: PageProps<"/artists/[handle]">): Promise<Metadata> {
   const { handle } = await params;
   const artist = artists.find((item) => item.handle === handle);
-  return artist ? { title: artist.name, description: artist.bio } : {};
+  return artist ? pageMetadata(artistSeo(artist)) : {};
 }
 function ProfileSkeleton() {
   return (
@@ -58,6 +60,7 @@ async function ArtistContent({
   const portrait = collectivePortraits[artist.handle];
   return (
     <>
+      <PageSchema page={artistSeo(artist)} entity={{ "@type": "Person", name: artist.name, description: artist.bio, url: canonicalUrl(`/artists/${artist.handle}/`), sameAs: [`https://www.instagram.com/${artist.handle}/`], affiliation: { "@id": organizationId } }} />
       <header className={s.profile}>
         <div className={s.portrait}>
           {portrait ? (

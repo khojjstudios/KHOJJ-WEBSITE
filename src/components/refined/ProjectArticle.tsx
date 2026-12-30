@@ -1,3 +1,5 @@
+import { PageSchema } from "@/components/Seo";
+import { projectSeo, canonicalUrl, organizationId, absoluteUrl } from "@/lib/seo";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
@@ -23,6 +25,7 @@ export function ProjectArticle({slug}:{slug:string}) {
   const essay = ["tideline", "broke-meals", "kulam"].includes(slug) && !!cover;
   return (
     <article className={`${s.page} ${essay ? s.essayPage : ""}`}>
+      <PageSchema page={projectSeo(project)} entity={{ "@type": "CreativeWork", name: project.name, description: project.summary, url: canonicalUrl(chapterHref(slug)), creator: { "@id": organizationId }, ...(cover ? { image: absoluteUrl(cover.src) } : {}) }} />
       {essay ? <ProjectEssay project={project} /> : <>
       <header className={`${s.heading} ${s.projectHeading}`}>
         <Link href={project.kind === "Gathering" ? "/gatherings" : "/chapters"} className={s.backLink}>

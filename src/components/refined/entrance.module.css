@@ -13,8 +13,6 @@
   overflow: hidden;
   --eye-scale: 1;
   --eye-opacity: 1;
-  --iris-w: 0%;
-  --iris-h: 0%;
   --question-opacity: 0;
   --question-y: 30px;
   --caption-opacity: 0;
@@ -22,11 +20,15 @@
   --portal-scale: 1.2;
   --intro-progress: 0%;
 }
+.irisDefinition {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
 .portalAperture {
   position: absolute;
   inset: 0;
-  clip-path: ellipse(var(--iris-w) var(--iris-h) at 50% 48%);
-  will-change: clip-path;
 }
 .portal {
   width: 100%;

@@ -1,15 +1,14 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, seoPages } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "@/components/motion/TransitionLink";
 import { press } from "@/lib/content";
 import s from "@/components/refined/pages.module.css";
-export const metadata: Metadata = {
-  title: "Press",
-  description:
-    "Selected coverage and conversations about Khojj and the practice.",
-};
+export const metadata: Metadata = pageMetadata(seoPages.press);
 export default function Press() {
   return (
     <div className={s.page}>
+      <PageSchema page={seoPages.press} />
       <header className={s.heading}>
         <p className={s.eyebrow}>PRESS & CONVERSATIONS</p>
         <h1 data-editorial-reveal="rise">

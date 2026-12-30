@@ -68,3 +68,6 @@ payment flow or enquiry API is currently enabled.
 
 For account ownership, independent editing and what is backed up, read
 [Your website without ChatGPT](OWNERSHIP_AND_BACKUPS.md).
+
+For search metadata, AI discovery and the owner’s indexing setup, read
+[Search and discovery](SEARCH_AND_DISCOVERY.md).

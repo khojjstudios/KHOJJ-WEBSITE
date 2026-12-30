@@ -1,14 +1,13 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, seoPages } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "@/components/motion/TransitionLink";
 import s from "@/components/refined/pages.module.css";
-export const metadata: Metadata = {
-  title: "Collaborate",
-  description:
-    "Work with Khojj on cultural research, creative collaborations, gatherings, and production.",
-};
+export const metadata: Metadata = pageMetadata(seoPages.collaborate);
 export default function Collaborate() {
   return (
     <div className={s.page}>
+      <PageSchema page={seoPages.collaborate} />
       <header className={s.heading}>
         <p className={s.eyebrow}>COLLABORATE</p>
         <h1 data-editorial-reveal="rise">

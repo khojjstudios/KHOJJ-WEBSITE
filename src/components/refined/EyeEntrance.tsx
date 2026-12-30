@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { AtlasPrelude } from "./AtlasDrawing";
 import { MotionControl } from "@/components/motion/MotionControl";
 import { useMotionMode } from "@/components/motion/preferences";
@@ -8,10 +8,23 @@ import { observeScrollScene, smooth } from "@/components/motion/scroll-scene";
 import { scrollToY } from "@/components/MotionRoot";
 import s from "./entrance.module.css";
 
+// Uneven iris rim traced by eye from the Khojj mark, in a 200-unit square.
+// One uniform scale preserves its character instead of stretching it into an oval.
+const irisOutline = `M -27 -91 L -13 -95 -3 -93 8 -98 18 -94 29 -95
+  37 -88 49 -89 57 -80 63 -81 69 -70 78 -66 77 -56 84 -48
+  82 -35 88 -27 85 -15 90 -6 86 5 89 15 82 28 83 36
+  76 43 78 50 68 60 65 71 56 74 48 84 36 85 28 92
+  17 90 8 97 -3 94 -14 96 -24 89 -33 91 -39 83 -48 81
+  -52 72 -63 67 -63 57 -72 52 -69 39 -78 32 -75 20 -81 12
+  -76 2 -81 -10 -75 -18 -78 -30 -69 -38 -70 -48 -61 -54
+  -59 -65 -47 -68 -45 -78 -34 -80 Z`;
+
 export function EyeEntrance() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
+  const iris = useRef<SVGPathElement>(null);
+  const irisId = `khojj-iris-${useId().replaceAll(":", "")}`;
   const mode = useMotionMode();
   useEffect(() => {
     const element = root.current,
@@ -20,16 +33,30 @@ export function EyeEntrance() {
     const stop = observeScrollScene(element, (p, rect) => {
       const full = mode === "full";
       const opening = smooth(0.1, 0.48, p);
+      const eyeScale = 1 + Math.pow(opening, 1.5) * 19;
       visual.style.setProperty(
         "--eye-scale",
-        String(1 + Math.pow(opening, 1.5) * 19),
+        String(eyeScale),
       );
       visual.style.setProperty(
         "--eye-opacity",
         String(1 - smooth(0.28, 0.45, p)),
       );
-      visual.style.setProperty("--iris-w", `${Math.pow(opening, 0.8) * 88}%`);
-      visual.style.setProperty("--iris-h", `${Math.pow(opening, 1.55) * 86}%`);
+      const width = rect.width;
+      const height = window.innerHeight;
+      const smallEye = width <= 750;
+      const irisRadius = smallEye ? 17 : 21;
+      // Start inside the drawn iris and stay with it while the eye zooms.
+      // Once the ink fades, the same outline grows beyond every screen corner.
+      const inkVisible = 1 - smooth(0.28, 0.45, p);
+      const centerX = width * 0.5 + (smallEye ? 3 : 4) * eyeScale * inkVisible;
+      const centerY = height * 0.48 - (smallEye ? 8 : 10) * eyeScale * inkVisible;
+      const radius = irisRadius * eyeScale * smooth(0.1, 0.19, p)
+        + Math.hypot(width, height) * 0.75 * Math.pow(smooth(0.24, 0.48, p), 2);
+      iris.current?.setAttribute(
+        "transform",
+        `translate(${centerX} ${centerY}) scale(${radius / 100})`,
+      );
       visual.style.setProperty("--portal-scale", String(1.2 - opening * 0.2));
       visual.style.setProperty(
         "--question-opacity",
@@ -79,7 +106,14 @@ export function EyeEntrance() {
       aria-label="Enter Khojj through the eye"
     >
       <div ref={stage} className={s.stage}>
-        <div className={s.portalAperture} aria-hidden="true">
+        <svg className={s.irisDefinition} aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id={irisId} clipPathUnits="userSpaceOnUse">
+              <path ref={iris} d={irisOutline} transform="scale(0)" />
+            </clipPath>
+          </defs>
+        </svg>
+        <div className={s.portalAperture} style={{ clipPath: `url(#${irisId})` }} aria-hidden="true">
           <div className={s.portal}>
             <AtlasPrelude />
           </div>

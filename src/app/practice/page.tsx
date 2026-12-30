@@ -1,15 +1,14 @@
+import { PageSchema } from "@/components/Seo";
+import { pageMetadata, seoPages } from "@/lib/seo";
 import { practiceAreas } from "@/lib/practice";
 import type { Metadata } from "next";
 import Link from "@/components/motion/TransitionLink";
 import s from "@/components/refined/pages.module.css";
-export const metadata: Metadata = {
-  title: "Our practice",
-  description:
-    "Khojj connects research, original projects, gatherings, and an artist collective.",
-};
+export const metadata: Metadata = pageMetadata(seoPages.practice);
 export default function Practice() {
   return (
     <div className={s.page}>
+      <PageSchema page={seoPages.practice} />
       <header className={s.heading}>
         <p className={s.eyebrow}>OUR PRACTICE</p>
         <h1 data-editorial-reveal="rise">

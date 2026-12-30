@@ -6,6 +6,8 @@ import { MotionRoot } from "@/components/MotionRoot";
 import { PalettePreview } from "@/components/refined/PalettePreview";
 import { PageTransitions } from "@/components/motion/PageTransitions";
 import { InlineScript } from "@/components/Bits";
+import { JsonLd } from "@/components/Seo";
+import { organizationGraph, seoPages, siteOrigin } from "@/lib/seo";
 import "./globals.css";
 import "./refinement.css";
 import "./editorial.css";
@@ -25,19 +27,13 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fromkhojj.com"),
+  metadataBase: new URL(siteOrigin),
+  applicationName: "KHOJJ",
   title: {
-    default: "KHOJJ: an independent cultural studio",
+    default: seoPages.home.title,
     template: "%s · KHOJJ",
   },
-  description:
-    "Khojj is an independent cultural studio connecting research, original projects, gatherings, and an artist collective. Born in India. Always in search.",
-  openGraph: {
-    title: "KHOJJ",
-    description:
-      "An independent cultural studio connecting research, original projects, gatherings, and an artist collective.",
-    images: ["/brand/logo/khojj-lockup-horizontal-ink.png"],
-  },
+  description: seoPages.home.description,
 };
 
 // Keep the first frame on the eye; scene progress follows native scroll.
@@ -58,6 +54,7 @@ export default function RootLayout({
         <InlineScript html={boot} />
       </head>
       <body>
+        <JsonLd data={organizationGraph} />
         <a href="#main" className="sr-only skip-link">
           Skip to content
         </a>
