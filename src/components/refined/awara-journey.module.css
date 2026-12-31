@@ -63,7 +63,8 @@
 .nextText { display: flex; align-items: center; justify-content: space-between; gap: 30px; width: 100%; min-height: 53px; margin-top: 25px; border-bottom: 1px solid #f1ede355; text-align: left; font: 10px/1.6 var(--mono); }
 .nextText > span { font: 25px/1 var(--sans); }
 .applicationNotice { margin-top: 28px; padding: 18px 0; border-top: 1px solid #f1ede344; border-bottom: 1px solid #f1ede344; }
-.applicationNotice > span { display: flex; justify-content: space-between; gap: 20px; color: #efaa9d; font: 13px/1.6 var(--mono); }
+.applicationNotice > a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; color: #efaa9d; font: 13px/1.6 var(--mono); }
+.applicationNotice > a:hover { color: #f4c8bd; }
 .applicationNotice small { display: block; margin-top: 8px; color: #aaa99a; font: 8px/1.7 var(--mono); }
 .marginNote { display: block; font-size: 8px; color: #aaa99a; }
 .peopleIntro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 8vw; margin: 40px 0 60px; }

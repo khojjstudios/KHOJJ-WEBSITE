@@ -1,0 +1,60 @@
+.page { max-width: 1500px; margin: auto; padding: 50px 5vw 90px; color: #f1ede3; }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 35px; color: #efaa9d; font: 10px/1.6 var(--mono); }
+.intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8vw; padding-bottom: 58px; border-bottom: 1px solid #f1ede33b; }
+.eyebrow, .sectionLabel { display: block; color: #efaa9d; font: 10px/1.8 var(--mono); letter-spacing: .025em; }
+.intro h1 { outline: none; margin-top: 20px; font: 400 clamp(55px,7vw,105px)/1.05 var(--font-awara-display),var(--sans); }
+.introWordmark { display: block; color: #efaa9d; }
+.introCopy { color: #c9c8bc; font: 17px/1.8 var(--sans); }
+.introCopy p + p { margin-top: 20px; }
+.introCopy .timing { margin-top: 24px; font: 10px/1.8 var(--mono); color: #f1ede3; }
+.form { max-width: 850px; margin: 55px auto 0; }
+.form fieldset { border: 0; padding: 0 0 40px; margin: 0 0 40px; border-bottom: 1px solid #f1ede32e; min-width: 0; }
+.form legend { margin-bottom: 30px; padding: 0; }
+.form label { display: block; color: #f1ede3; font: 18px/1.6 var(--sans); }
+.form label + label { margin-top: 28px; }
+.form label small { display: block; color: #aaa99a; font: 12px/1.75 var(--sans); margin-top: 8px; }
+.twoColumns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 28px; }
+.twoColumns label + label { margin-top: 0; }
+.form input:not([type="checkbox"]), .form textarea, .form select { display: block; width: 100%; min-height: 52px; margin-top: 13px; padding: 13px 15px; border: 1px solid #f1ede350; border-radius: 0; background: #1a1c17; color: #f1ede3; font: 16px/1.65 var(--sans); outline-offset: 4px; color-scheme: dark; }
+.form textarea { min-height: 165px; resize: vertical; }
+.form input::placeholder { color: #888d7e; }
+.form input:focus-visible, .form textarea:focus-visible, .form select:focus-visible { outline: 2px solid #efaa9d; border-color: transparent; }
+.form :disabled { opacity: .55; cursor: wait; }
+.form .question + .question { margin-top: 38px; }
+.questionNumber { display: block; font: 9px/1.8 var(--mono); color: #aaa99a; margin-bottom: 9px; }
+.form label .count { text-align: right; font: 9px/1.7 var(--mono); }
+.optional { color: #aaa99a; font: 10px/1.8 var(--mono); margin-left: 10px; }
+.privacy { padding: 24px; background: #1a1c17; border-left: 2px solid #efaa9d; }
+.privacy p { color: #c9c8bc; font: 13px/1.8 var(--sans); margin-top: 12px; }
+.privacy a { color: #f1ede3; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.form .consent { display: flex; align-items: flex-start; gap: 14px; margin: 25px 0 32px; color: #c9c8bc; font: 14px/1.8 var(--sans); }
+.consent input { flex-shrink: 0; width: 20px; height: 20px; margin-top: 3px; accent-color: #efaa9d; }
+.honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sendRow { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-top: 25px; }
+.sendRow p { color: #aaa99a; font: 11px/1.8 var(--mono); }
+.sendRow button, .receipt a { min-height: 60px; display: inline-flex; align-items: center; justify-content: space-between; gap: 35px; background: #efaa9d; color: #151610; padding: 15px 24px; font: 11px/1.7 var(--mono); }
+.sendRow button > span, .receipt a > span { font: 27px/1 var(--sans); }
+.sendRow button:enabled:hover, .receipt a:hover { background: #f4c8bd; }
+.sendRow button:disabled { cursor: not-allowed; }
+.status { min-height: 25px; color: #f2b3a7; font: 13px/1.8 var(--sans); margin-top: 18px; }
+.receipt { max-width: 850px; margin: 60px auto 0; padding: 40px 0; }
+.receipt h2 { outline: none; margin: 20px 0 30px; font: 400 clamp(42px,6vw,80px)/1.1 var(--font-awara-display),var(--sans); }
+.receipt p { max-width: 600px; margin: 20px 0; color: #c9c8bc; font: 17px/1.8 var(--sans); }
+.receipt a { margin-top: 15px; }
+@media(max-width:750px) {
+  .page { padding: 25px 20px 55px; }
+  .back { margin-bottom: 25px; }
+  .intro { grid-template-columns: 1fr; gap: 25px; padding-bottom: 35px; }
+  .intro h1 { font-size: 64px; }
+  .introCopy { font-size: 16px; }
+  .introCopy p + p { margin-top: 15px; }
+  .form { margin-top: 35px; }
+  .form fieldset { margin-bottom: 30px; padding-bottom: 30px; }
+  .twoColumns { grid-template-columns: 1fr; gap: 25px; }
+  .form label { font-size: 17px; }
+  .privacy { padding: 20px; }
+  .sendRow { flex-direction: column; align-items: stretch; gap: 20px; }
+  .sendRow p { font-size: 10px; }
+  .sendRow button { width: 100%; }
+  .form label .count { font-size: 8px; }
+}

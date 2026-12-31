@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore, type PointerEvent, type ReactN
 import { useAwaraGuest, type AwaraScene } from "./AwaraGuest";
 import { useMotionMode } from "@/components/motion/preferences";
 import { MotionControl } from "@/components/motion/MotionControl";
+import Link from "@/components/motion/TransitionLink";
 import { AwaraWordmark } from "./AwaraWordmark";
 import s from "./awara-journey.module.css";
 
@@ -104,7 +105,7 @@ export function AwaraJourney({ children }: { children: ReactNode }) {
             <p className={s.aside}>Maybe this is your kind of company, {name}.</p>
             <p>Bring your practice, your questions, and the things you haven’t figured out yet.</p>
             <p>We’re building Awara with people who want to make things together and help shape what comes next. If that sounds like you, we’d love for you to be part of it.</p>
-            <div className={s.applicationNotice} aria-label="Apply to Awara: applications opening soon"><span>APPLY TO AWARA <span aria-hidden="true">↗</span></span><small>APPLICATIONS OPENING SOON</small></div>
+            <div className={s.applicationNotice}><Link href="/awara/apply/">APPLY TO AWARA <span aria-hidden="true">↗</span></Link><small>A FEW HONEST ANSWERS. PRIVATELY TO KHOJJ.</small></div>
             <button type="button" className={s.nextText} onClick={() => walkTo("people")}>COME MEET EVERYONE <span aria-hidden="true">↗</span></button>
           </div>
         </div>

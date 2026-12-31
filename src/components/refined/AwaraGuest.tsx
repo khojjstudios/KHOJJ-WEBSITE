@@ -6,7 +6,7 @@ export type AwaraScene = "welcome" | "what" | "why" | "join" | "people";
 type Guest = { name: string | null; scene: AwaraScene; walkTo: (scene: AwaraScene) => void; introduce: (name: string) => void; startAgain: () => void };
 const Context = createContext<Guest | null>(null);
 
-/** Visit-only memory. Names never enter storage, URLs, analytics, or an API. */
+/** Visit-only welcome memory. Only explicit note/application submissions send form data. */
 export function AwaraGuest({ children }: { children: ReactNode }) {
   const [name, setName] = useState<string | null>(null);
   const [scene, walkTo] = useState<AwaraScene>("welcome");

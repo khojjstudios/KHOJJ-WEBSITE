@@ -15,9 +15,10 @@ doorway. The welcome then uses the actual visitor-entered name.
   in place. Back/next, topic controls and a motion toggle remain available.
 - The story introduces a collective taking shape through Khojj, with the intention
   to change how creatives work together and how culture is experienced.
-- Be an Awara comes before the people. Its application invitation is clearly
-  marked “Applications opening soon”; there is no application form or submission
-  endpoint yet. The separate note postbox remains available in navigation.
+- Be an Awara comes before the people. Its application link opens `/awara/apply/`.
+  Four short answers, contact/practice details and realistic availability go
+  privately to Khojj’s Gmail after explicit submission and consent. See
+  `AWARA_APPLICATIONS.md`. The separate note postbox stays available.
 - The people appear in the final scene, with existing approved profiles and work.
 - Each scene keeps native nested scrolling (`data-lenis-prevent`) so the site’s
   page-level Lenis instance cannot swallow wheel, trackpad or touch scrolling.
@@ -26,13 +27,15 @@ doorway. The welcome then uses the actual visitor-entered name.
 ## Privacy and boundaries
 
 `AwaraGuest.tsx` holds the name and current scene only in React memory. Nothing
-is written to cookies, localStorage, sessionStorage, URLs, analytics, or APIs.
+is automatically written to cookies, localStorage, sessionStorage, URLs, analytics, or APIs.
 The input intentionally has no `name` attribute. Names are required, trimmed,
 length-limited and rendered as escaped React text. Refreshing clears the name.
 This is a personal presentation doorway, not identity verification or a security
 boundary around the already-public artist records. Public metadata and story
 HTML remain in the static export, while the doorway hides the experience in UI.
-The Gmail postbox receives only notes visitors explicitly send.
+The welcome name can prefill the application’s editable name field. Contact
+details and answers are sent only when the visitor explicitly submits a note
+or application, with the application’s required privacy acknowledgement.
 
 ## Editing
 

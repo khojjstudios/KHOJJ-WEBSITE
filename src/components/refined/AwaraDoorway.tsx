@@ -38,7 +38,7 @@ export function AwaraDoorway({ children }: { children: ReactNode }) {
           <label htmlFor="awara-first-name">What should we call you?</label>
           <input ref={field} id="awara-first-name" type="text" autoComplete="given-name" required pattern=".*\S.*" maxLength={40} placeholder="Your name" value={draft} onChange={event => setDraft(event.target.value)} aria-describedby="awara-name-note" />
           <button type="submit" disabled={!draft.trim()}>COME IN <span aria-hidden="true">↗</span></button>
-          <p id="awara-name-note" className={s.privacy}>Your name stays with you for this visit. It isn’t stored or sent anywhere.</p>
+          <p id="awara-name-note" className={s.privacy}>Your welcome name stays in this browser visit. Nothing is sent unless you choose to write or apply.</p>
         </form>
         <noscript><p className={s.privacy}>Please enable JavaScript for this personal journey.</p></noscript>
       </div>
