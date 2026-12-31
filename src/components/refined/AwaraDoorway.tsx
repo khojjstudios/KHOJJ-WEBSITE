@@ -6,6 +6,7 @@ import { MotionControl } from "@/components/motion/MotionControl";
 import { useMotionMode } from "@/components/motion/preferences";
 import { scrollToY } from "@/components/MotionRoot";
 import { useAwaraGuest } from "./AwaraGuest";
+import { AwaraWordmark } from "./AwaraWordmark";
 import s from "./awara-doorway.module.css";
 
 export function AwaraDoorway({ children }: { children: ReactNode }) {
@@ -27,8 +28,8 @@ export function AwaraDoorway({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(frame);
   }, [name]);
   return <div className={s.doorway} data-awara-gate data-entered={!locked} data-motion={mode}>
-    <section className={s.entry} aria-labelledby="awara-entry-title" aria-hidden={!locked} inert={!locked}>
-      <div className={s.entryTop}><span>AWARA</span><Link href="/">← KHOJJ</Link></div>
+    <section className={s.entry} data-lenis-prevent aria-labelledby="awara-entry-title" aria-hidden={!locked} inert={!locked}>
+      <div className={s.entryTop}><AwaraWordmark compact className={s.entryWordmark} /><Link href="/">← KHOJJ</Link></div>
       <div className={s.invitation}>
         <span className={s.eye} aria-hidden="true" />
         <p className={s.kicker}>A LITTLE HELLO, FIRST.</p>

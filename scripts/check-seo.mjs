@@ -85,7 +85,7 @@ assert(!awara.includes("TAKE A SEAT") && !awara.includes("Broke Meals terrace"),
 const firstName = tags(awara, "input").find(input => input.id === "awara-first-name");
 assert(firstName && !firstName.name && Object.hasOwn(firstName, "required"), "Entry requires a name without exposing it through native URL submissions");
 assert(awara.includes("data-awara-gate") && !awara.includes("Come in without a name"), "Awara entry must not expose an anonymous bypass");
-assert(awara.indexOf('id="what-is-awara"') < awara.indexOf('id="why-awara"') && awara.indexOf('id="why-awara"') < awara.indexOf('id="people"'), "Awara story order changed");
+assert(awara.indexOf('id="what-is-awara"') < awara.indexOf('id="why-awara"') && awara.indexOf('id="why-awara"') < awara.indexOf('id="be-an-awara"') && awara.indexOf('id="be-an-awara"') < awara.indexOf('id="people"'), "Awara must introduce the collective and invitation before the people");
 for (const [from, to, status] of redirects.filter(([from]) => from.startsWith("/artists"))) {
   assert.equal(status, "301", `Permanent Awara redirect missing: ${from}`);
   assert(to.startsWith("/awara/"));

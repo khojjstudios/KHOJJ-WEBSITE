@@ -103,24 +103,27 @@ always available. `SearchMap.tsx` controls the interaction.
 
 ## Awara
 
-Awara is Khojj’s artist community, presented as its own underground artist-club
+Awara is a creative collective taking shape through Khojj, presented as its own underground artist-club
 world at `/awara/`, with profiles at `/awara/people/[handle]/`. Its black canvas,
 warm red accents and dedicated navigation stay with visitors throughout Awara.
 A required-name doorway reveals a personal welcome and an eye search field.
-What Awara is, why it exists, and the artists appear as transitioning scenes in
+What Awara is, why it exists, the Be an Awara invitation, and the artists appear as transitioning scenes in
 one continuous space. Names remain only in visit memory and are never stored
 or sent. The Broke Meals room has been removed. A quiet link leads back to Khojj.
 Old `/artists/` index/profile URLs permanently redirect to the new destinations.
+The intention is to change how the creative industry works and how culture is
+experienced, beginning with shared opportunities, different voices, and artists
+helping shape the work. Applications are marked as opening soon; the form is a
+future task. Native nested scrolling keeps the whole artist list accessible.
 Internal style/data filenames may still say `collective` for continuity.
 
 `/awara/note/` uses the existing secure postbox with Awara addressing and its own
 appearance. Messages still reach Khojj’s verified Gmail; no separate account,
 membership system, inbox, credentials, or email provider was introduced.
 
-The Khojj homepage map and practice heading use the multilingual Awara wordmark.
-Awara’s own entrance now centres the required name, personal welcome, eye search,
-and guided story; final typography
-is deferred until the user supplies it. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
+The Khojj homepage map and practice heading use the multilingual Awara wordmark,
+now carried through Awara’s doorway, header, welcome, story headings, artist cards,
+postbox heading and footer. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
 3.2 seconds in one fixed frame. The motion toggle returns it to English;
 off-screen and background-tab instances pause. Screen readers get one stable
 Awara heading. Fonts are self-hosted; the Noto wordmark subsets and their open

@@ -20,7 +20,7 @@ const scripts = [
 ];
 
 /** One stable heading for assistive technology; the scripts are visual variations. */
-export function AwaraWordmark({ compact = false }: { compact?: boolean }) {
+export function AwaraWordmark({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
   const root = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
   const mode = useMotionMode();
@@ -53,7 +53,7 @@ export function AwaraWordmark({ compact = false }: { compact?: boolean }) {
 
   const visible = mode === "full" ? active : 0;
   return (
-    <span ref={root} className={`${s.wordmark}${compact ? ` ${s.compact}` : ""}`} data-motion={mode}>
+    <span ref={root} className={`${s.wordmark}${compact ? ` ${s.compact}` : ""} ${className}`} data-motion={mode} data-awara-wordmark>
       <span className="sr-only">Awara.</span>
       <span className={s.frame} aria-hidden="true">
         {scripts.map((script, index) => (

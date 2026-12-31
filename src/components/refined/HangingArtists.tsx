@@ -5,6 +5,7 @@ import Link from "@/components/motion/TransitionLink";
 import { useMotionMode } from "@/components/motion/preferences";
 import { artists } from "@/lib/content";
 import { collectivePortraits } from "@/lib/collective-portraits";
+import { AwaraWordmark } from "./AwaraWordmark";
 import s from "./hanging-artists.module.css";
 const drops = [72, 126, 50, 96, 61];
 const tilts = [-3, 2.5, -1.5, 2, -2.5];
@@ -18,7 +19,7 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
       data-motion={mode}
     >
       <div className={s.wallNote}>
-        <span>AWARA / KHOJJ</span>
+        <span className={s.wallBrand}><AwaraWordmark compact /> / KHOJJ</span>
         <span>CHOOSE AN ARTIST TO LOOK CLOSER ↘</span>
       </div>
       <div className={s.rows}>
@@ -68,7 +69,7 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
                               .join("")}
                           </span>
                           <span className={s.portraitLabel}>
-                            AWARA
+                            <AwaraWordmark compact />
                           </span>
                         </>
                       )}

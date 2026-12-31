@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-export type AwaraScene = "welcome" | "what" | "why" | "people";
+export type AwaraScene = "welcome" | "what" | "why" | "join" | "people";
 type Guest = { name: string | null; scene: AwaraScene; walkTo: (scene: AwaraScene) => void; introduce: (name: string) => void; startAgain: () => void };
 const Context = createContext<Guest | null>(null);
 

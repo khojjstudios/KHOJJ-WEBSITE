@@ -4,12 +4,14 @@ import { useEffect, useRef, useSyncExternalStore, type PointerEvent, type ReactN
 import { useAwaraGuest, type AwaraScene } from "./AwaraGuest";
 import { useMotionMode } from "@/components/motion/preferences";
 import { MotionControl } from "@/components/motion/MotionControl";
+import { AwaraWordmark } from "./AwaraWordmark";
 import s from "./awara-journey.module.css";
 
 const stops: { id: AwaraScene; label: string; question: string }[] = [
   { id: "welcome", label: "Welcome", question: "Your welcome" },
   { id: "what", label: "Awara", question: "What is Awara?" },
   { id: "why", label: "Why", question: "Why does Awara exist?" },
+  { id: "join", label: "Join us", question: "Be an Awara" },
   { id: "people", label: "The people", question: "Who’s part of Awara?" },
 ];
 const query = "(hover: hover) and (pointer: fine) and (min-width: 801px)";
@@ -48,15 +50,15 @@ export function AwaraJourney({ children }: { children: ReactNode }) {
     </svg>
 
     <div className={s.viewport}>
-      <section className={`${s.panel} ${s.welcome}`} data-scene="welcome" data-active={scene === "welcome"} aria-hidden={scene !== "welcome"} inert={scene !== "welcome"} aria-labelledby="awara-welcome-title">
+      <section className={`${s.panel} ${s.welcome}`} data-lenis-prevent data-scene="welcome" data-active={scene === "welcome"} aria-hidden={scene !== "welcome"} inert={scene !== "welcome"} aria-labelledby="awara-welcome-title">
         <div ref={field} className={s.searchField} data-searching={searching} data-pointer="false" data-input="pointer" aria-label="Explore Awara with the eye" onPointerMove={move} onPointerLeave={() => { if(field.current) field.current.dataset.pointer = "false"; }} onKeyDown={() => { if(field.current) field.current.dataset.input = "keyboard"; }}>
           <div className={s.welcomeCaption}>
             <span className={s.eyebrow}>THERE YOU ARE.</span>
-            <h1 id="awara-welcome-title" data-awara-focus tabIndex={-1} className={s.welcomeTitle}><span>Welcome to Awara,</span><strong className={s.guestName}>{name}.</strong></h1>
+            <h1 id="awara-welcome-title" data-awara-focus tabIndex={-1} className={s.welcomeTitle}><span className={s.welcomeLead}>Welcome to</span><AwaraWordmark className={s.welcomeWordmark} /><strong className={s.guestName}>{name}.</strong></h1>
             <p>We’re glad you found your way here.<br />Come, let us show you around.</p>
             <button type="button" className={s.begin} onClick={() => walkTo("what")}>COME WITH US <span aria-hidden="true">↗</span></button>
           </div>
-          <div className={s.clues} aria-hidden="true"><span>01 ·</span><span>02 ·</span><span>03 ·</span></div>
+          <div className={s.clues} aria-hidden="true"><span>01 ·</span><span>02 ·</span><span>03 ·</span><span>04 ·</span></div>
           <div className={s.destinations}>
             {stops.slice(1).map((stop,i) => <button type="button" key={stop.id} data-place={stop.id} className={s.destination} onClick={() => walkTo(stop.id)}><span>0{i+1} / FOLLOW YOUR CURIOSITY</span><strong>{stop.question}</strong><span aria-hidden="true">↗</span></button>)}
           </div>
@@ -66,41 +68,57 @@ export function AwaraJourney({ children }: { children: ReactNode }) {
         </div>
       </section>
 
-      <section id="what-is-awara" className={`${s.panel} ${s.story}`} data-scene="what" data-active={scene === "what"} aria-hidden={scene !== "what"} inert={scene !== "what"} aria-labelledby="awara-idea-title">
+      <section id="what-is-awara" className={`${s.panel} ${s.story}`} data-lenis-prevent data-scene="what" data-active={scene === "what"} aria-hidden={scene !== "what"} inert={scene !== "what"} aria-labelledby="awara-idea-title">
         <div className={s.chapterLabel}><span>01 / WHAT IS AWARA?</span><span className={s.smallEye} aria-hidden="true" /></div>
         <div className={s.storyGrid}>
-          <h2 id="awara-idea-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>AWARA IS<br /><span>THE PEOPLE.</span></h2>
+          <h2 id="awara-idea-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}><AwaraWordmark className={s.sceneWordmark} /><span>A COLLECTIVE<br />IN THE MAKING.</span></h2>
           <div className={s.storyCopy}>
             <p className={s.aside}>Let’s start here, {name}.</p>
-            <p>We’re a community of artists, makers, and curious minds around Khojj.</p>
-            <p>We come from different practices—photography, film, design, and the spaces between them. What brings us together is an openness to ideas, to each other, and to where a conversation might lead.</p>
+            <p>We’re building a collective of artists, makers, and curious minds through Khojj.</p>
+            <p>Different practices, shared possibilities. A place to find your people, make things together, and have a voice in what we build next.</p>
             <button type="button" className={s.nextText} onClick={() => walkTo("why")}>LET US TELL YOU WHY <span aria-hidden="true">↗</span></button>
           </div>
         </div>
         <span className={s.marginNote}>NO FIXED MEDIUM. PLENTY TO EXPLORE.</span>
       </section>
 
-      <section id="why-awara" className={`${s.panel} ${s.story}`} data-scene="why" data-active={scene === "why"} aria-hidden={scene !== "why"} inert={scene !== "why"} aria-labelledby="awara-why-title">
+      <section id="why-awara" className={`${s.panel} ${s.story}`} data-lenis-prevent data-scene="why" data-active={scene === "why"} aria-hidden={scene !== "why"} inert={scene !== "why"} aria-labelledby="awara-why-title">
         <div className={s.chapterLabel}><span>02 / WHY AWARA EXISTS</span><span className={s.smallEye} aria-hidden="true" /></div>
         <div className={s.storyGrid}>
-          <h2 id="awara-why-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>GOOD IDEAS<br /><span>NEED COMPANY.</span></h2>
+          <h2 id="awara-why-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>LET’S CHANGE<br /><span>HOW IT WORKS.</span></h2>
           <div className={s.storyCopy}>
             <p className={s.aside}>Here’s what matters to us, {name}.</p>
-            <p>Making something often starts on your own. It doesn’t have to stay that way.</p>
-            <p>Awara exists to bring different practices into conversation: to share work, find collaborators, and give ideas room to grow through another point of view.</p>
-            <p>You might arrive with a finished project, a question, or something you’re still figuring out. Curiosity is a good place to begin.</p>
+            <p>We want to change how the creative industry works, and how culture is experienced.</p>
+            <p>That starts with how we work together: sharing opportunities, making space for different voices, and bringing artists into the conversation from the beginning.</p>
+            <p>From a meal to a film to a gathering, we want culture to be something people can step into, question, and help shape.</p>
+            <button type="button" className={s.nextText} onClick={() => walkTo("join")}>THERE’S A PLACE FOR YOU, TOO <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="be-an-awara" className={`${s.panel} ${s.story}`} data-lenis-prevent data-scene="join" data-active={scene === "join"} aria-hidden={scene !== "join"} inert={scene !== "join"} aria-labelledby="awara-join-title">
+        <div className={s.chapterLabel}><span>03 / AN OPEN INVITATION</span><span className={s.smallEye} aria-hidden="true" /></div>
+        <div className={s.storyGrid}>
+          <h2 id="awara-join-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>BE AN<br /><AwaraWordmark className={s.joinWordmark} /></h2>
+          <div className={s.storyCopy}>
+            <p className={s.aside}>Maybe this is your kind of company, {name}.</p>
+            <p>Bring your practice, your questions, and the things you haven’t figured out yet.</p>
+            <p>We’re building Awara with people who want to make things together and help shape what comes next. If that sounds like you, we’d love for you to be part of it.</p>
+            <div className={s.applicationNotice} aria-label="Apply to Awara: applications opening soon"><span>APPLY TO AWARA <span aria-hidden="true">↗</span></span><small>APPLICATIONS OPENING SOON</small></div>
             <button type="button" className={s.nextText} onClick={() => walkTo("people")}>COME MEET EVERYONE <span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </section>
 
-      <section id="people" className={`${s.panel} ${s.people}`} data-scene="people" data-active={scene === "people"} aria-hidden={scene !== "people"} inert={scene !== "people"} aria-labelledby="awara-people-title">
-        <div className={s.chapterLabel}><span>03 / WHO’S PART OF AWARA?</span><span className={s.smallEye} aria-hidden="true" /></div>
+      <section id="people" className={`${s.panel} ${s.people}`} data-lenis-prevent data-scene="people" data-active={scene === "people"} aria-hidden={scene !== "people"} inert={scene !== "people"} aria-labelledby="awara-people-title">
+        <div className={s.chapterLabel}><span>04 / WHO’S PART OF AWARA?</span><span className={s.smallEye} aria-hidden="true" /></div>
         <div className={s.peopleIntro}>
           <h2 id="awara-people-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>COME MEET<br /><span>EVERYONE.</span></h2>
           <div><p className={s.aside}>Now for the introductions, {name}.</p><p>Choose someone who catches your curiosity. Meet the person, follow their practice, and see what they’re working on.</p></div>
         </div>
+        <p className={s.peopleScroll}>SCROLL TO MEET THE PEOPLE <span aria-hidden="true">↓</span></p>
         {children}
+        <button type="button" className={s.returnInvite} onClick={() => walkTo("join")}>YOUR PLACE IN AWARA <span aria-hidden="true">↗</span></button>
       </section>
     </div>
 

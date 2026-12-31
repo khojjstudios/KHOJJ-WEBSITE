@@ -9,11 +9,18 @@ doorway. The welcome then uses the actual visitor-entered name.
 - Enter a non-empty name. There is no anonymous bypass.
 - The name form fades into “Welcome to Awara, [visitor’s name].”
 - An eye-search field surrounds the welcome with What is Awara?, Why does Awara
-  exist?, and Who’s part of Awara? Keyboard, touch and reduced-motion visitors
+  exist?, Be an Awara, and Who’s part of Awara? Keyboard, touch and reduced-motion visitors
   have direct question buttons. Come with us starts the guided order.
 - Answers crossfade within one continuous scene; the background and guide stay
   in place. Back/next, topic controls and a motion toggle remain available.
+- The story introduces a collective taking shape through Khojj, with the intention
+  to change how creatives work together and how culture is experienced.
+- Be an Awara comes before the people. Its application invitation is clearly
+  marked “Applications opening soon”; there is no application form or submission
+  endpoint yet. The separate note postbox remains available in navigation.
 - The people appear in the final scene, with existing approved profiles and work.
+- Each scene keeps native nested scrolling (`data-lenis-prevent`) so the site’s
+  page-level Lenis instance cannot swallow wheel, trackpad or touch scrolling.
 - Change name returns to the doorway. The Broke Meals table remains retired.
 
 ## Privacy and boundaries
@@ -36,4 +43,7 @@ The Gmail postbox receives only notes visitors explicitly send.
 - Awara navigation: `AwaraNavigation.tsx`.
 - Artist data, profiles and note page retain their existing sources.
 
-Typography remains provisional until the user supplies their own.
+The multilingual `AwaraWordmark` from the Khojj eye map now appears across the
+doorway, navigation, welcome, scene headings, artist wall/cards, postbox heading
+and footer. English, Hindi, Malayalam, Bengali and Tamil cycle in a stable space;
+the motion toggle stops the cycle. Prose and navigation labels stay readable.

@@ -6,6 +6,7 @@ import { site } from "@/lib/content";
 import { AwaraGuest } from "@/components/refined/AwaraGuest";
 import { AwaraDoorway } from "@/components/refined/AwaraDoorway";
 import { AwaraNavigation } from "@/components/refined/AwaraNavigation";
+import { AwaraWordmark } from "@/components/refined/AwaraWordmark";
 import s from "./awara.module.css";
 
 const display = localFont({ src: "../fonts/Anton-Regular.ttf", weight: "400", display: "swap", variable: "--font-awara-display" });
@@ -16,7 +17,7 @@ export default function AwaraLayout({ children }: { children: ReactNode }) {
       <AwaraDoorway><AwaraNavigation />
       {children}
       <footer className={s.footer}>
-        <Link href="/awara/" className={s.footerName}>AWARA<span>NO FIXED ROUTE.</span></Link>
+        <Link href="/awara/" className={s.footerName} aria-label="Awara home"><AwaraWordmark compact /><span className={s.footerTagline}>NO FIXED ROUTE.</span></Link>
         <nav aria-label="Awara footer navigation">
           <Link href="/">Back to Khojj ↗</Link>
           <a href={site.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>

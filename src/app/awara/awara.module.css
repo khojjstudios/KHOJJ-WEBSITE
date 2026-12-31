@@ -25,10 +25,10 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  font: 400 34px/1 var(--font-awara-display), sans-serif;
+  font: 400 30px/1 var(--font-awara-display), sans-serif;
   letter-spacing: -.025em;
 }
-.identity > span { color: var(--red); font: 44px/.8 var(--sans); }
+.identity .identitySymbol { color: var(--red); font: 44px/.8 var(--sans); }
 .header nav { display: flex; gap: 35px; align-items: center; }
 .header nav a, .backToKhojj, .smallLabel, .sectionLine {
   font: 11px/1.6 var(--mono);
@@ -60,7 +60,9 @@
 .footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 35px; padding: 35px 4vw; border-top: 1px solid var(--line); }
 .world:has([data-awara-journey]) .footer { display: none; }
 .footerName { font: 400 42px/1 var(--font-awara-display), sans-serif; }
-.footerName > span { display: block; margin-top: 9px; color: #b6b8ab; font: 10px/1.5 var(--mono); }
+.footerName .footerTagline { display: block; margin-top: 9px; color: #b6b8ab; font: 10px/1.5 var(--mono); }
+.noteBrand { display: flex; align-items: center; gap: 10px; }
+.noteWordmark { font-size: 25px; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 25px; font: 12px/1.6 var(--mono); }
 .footer nav a { min-height: 44px; display: flex; align-items: center; }
 .motion { min-height: 44px; font: 10px/1.6 var(--mono); color: #b6b8ab; }
@@ -72,7 +74,7 @@
 @media(max-width: 750px) {
   .header { padding: 17px 20px; min-height: 85px; gap: 16px; flex-wrap: wrap; }
   .identity { font-size: 28px; }
-  .identity > span { font-size: 35px; }
+  .identity .identitySymbol { font-size: 35px; }
   .header nav { order: 3; width: 100%; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 6px; }
   .backToKhojj { margin-left: auto; font-size: 10px; }
   .header nav a { font-size: 10px; min-height: 36px; }
