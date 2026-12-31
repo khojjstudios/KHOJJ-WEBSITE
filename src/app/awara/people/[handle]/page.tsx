@@ -60,7 +60,7 @@ async function ArtistContent({
   const portrait = collectivePortraits[artist.handle];
   return (
     <>
-      <PageSchema page={artistSeo(artist)} entity={{ "@type": "Person", name: artist.name, description: artist.bio, url: canonicalUrl(`/awara/people/${artist.handle}/`), sameAs: [`https://www.instagram.com/${artist.handle}/`], affiliation: { "@id": organizationId } }} />
+      <PageSchema page={artistSeo(artist)} entity={artist.bio ? { "@type": "Person", name: artist.name, description: artist.bio, url: canonicalUrl(`/awara/people/${artist.handle}/`), ...(artist.instagram ? { sameAs: [artist.instagram] } : {}), affiliation: { "@id": organizationId } } : undefined} />
       <header className={s.profile}>
         <div className={s.portrait}>
           {portrait ? (
@@ -79,7 +79,8 @@ async function ArtistContent({
             <>
               <span className={s.initials} aria-hidden="true">
                 {artist.name
-                  .split(" ")
+                  .split(/[\s/]+/)
+                  .filter(Boolean)
                   .map((word) => word[0])
                   .slice(0, 2)
                   .join("")}
@@ -89,17 +90,17 @@ async function ArtistContent({
           )}
         </div>
         <div>
-          <p className={s.role}>{artist.role}</p>
+          <p className={s.role}>{artist.role ?? "Part of Awara"}</p>
           <h1 data-editorial-reveal="rise">{artist.name}</h1>
-          <p className={s.bio}>{artist.bio}</p>
+          {artist.bio && <p className={s.bio}>{artist.bio}</p>}
           <div className={s.links}>
-            <a
-              href={`https://www.instagram.com/${artist.handle}/`}
+            {artist.instagram && <a
+              href={artist.instagram}
               target="_blank"
               rel="noreferrer"
             >
               Instagram <span>↗</span>
-            </a>
+            </a>}
             <a href="#artist-work">
               Explore the work <span>↓</span>
             </a>

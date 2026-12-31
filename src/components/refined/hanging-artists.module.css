@@ -29,11 +29,16 @@
   border-top: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
   padding: 0 1.5vw;
 }
-.row:last-child {
+.row[data-count="2"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 72%;
   margin: auto;
   gap: 5vw;
+}
+.row[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  width: 34%;
+  margin: auto;
 }
 .hanger {
   position: relative;
@@ -167,7 +172,7 @@
     gap: 3.5vw;
     padding-inline: 10px;
   }
-  .row:last-child {
+  .row[data-count="2"] {
     width: 78%;
     gap: 5vw;
   }
@@ -212,7 +217,7 @@
     gap: 65px;
   }
   .row,
-  .row:last-child {
+  .row[data-count] {
     grid-template-columns: 1fr;
     width: 100%;
     gap: 65px;
@@ -271,7 +276,7 @@
     border-top: 0;
     padding: 0 14px;
   }
-  .row:last-child {
+  .row[data-count="2"] {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 35px;
@@ -279,7 +284,11 @@
   .hanger {
     border-top: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
   }
-  .row:first-child > .hanger:last-child {
+  .row[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    width: 50%;
+  }
+  .row[data-count="3"] > .hanger:last-child {
     grid-column: 1/-1;
     max-width: 340px;
     width: 60%;

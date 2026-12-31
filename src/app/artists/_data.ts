@@ -106,7 +106,7 @@ export const exhibits: Exhibit[] = artists.map((a, i) => {
   const h = hangs[a.handle] ?? fallbackHang(i);
   const ch = chapters.find((c) => c.name === a.chapter);
   // keep the bio exact: only use the hand-broken lines if they still add up to it
-  const lines = h.lines.join(" ") === a.bio ? h.lines : [a.bio];
+  const lines = a.bio ? (h.lines.join(" ") === a.bio ? h.lines : [a.bio]) : [];
   return {
     ...a,
     ...h,
@@ -130,6 +130,6 @@ export const WALL_H = 82;
 
 /** "Collaborated on" line for a label */
 export const chapterLine = (e: Exhibit) =>
-  [e.chapter, e.chapterNumber && !e.chapterNumber.startsWith(e.chapter.toUpperCase()) ? e.chapterNumber : null, e.chapterCity].filter(Boolean).join(" · ");
+  [e.chapter, e.chapterNumber && !e.chapterNumber.startsWith(e.chapter?.toUpperCase() ?? "") ? e.chapterNumber : null, e.chapterCity].filter(Boolean).join(" · ");
 
 export const instagram = (handle: string) => `https://www.instagram.com/${handle}/`;

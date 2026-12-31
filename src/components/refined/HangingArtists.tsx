@@ -10,6 +10,7 @@ import s from "./hanging-artists.module.css";
 const drops = [72, 126, 50, 96, 61];
 const tilts = [-3, 2.5, -1.5, 2, -2.5];
 const passColors = ["#dcff48", "#bfc1fa", "#f0bd9f", "#a3c9e0", "#e9e7d9"];
+const rows = Array.from({ length: Math.ceil(artists.length / 3) }, (_, index) => artists.slice(index * 3, index * 3 + 3));
 export function HangingArtists({ club = false }: { club?: boolean }) {
   const mode = useMotionMode();
   return (
@@ -23,8 +24,8 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
         <span>CHOOSE AN ARTIST TO LOOK CLOSER ↘</span>
       </div>
       <div className={s.rows}>
-        {[artists.slice(0, 3), artists.slice(3)].map((row, rowIndex) => (
-          <div className={s.row} key={rowIndex}>
+        {rows.map((row, rowIndex) => (
+          <div className={s.row} data-count={row.length} key={rowIndex}>
             {row.map((artist, index) => {
               const number = rowIndex * 3 + index;
               const portrait = collectivePortraits[artist.handle];
@@ -34,9 +35,9 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
                   key={artist.handle}
                   style={
                     {
-                      "--drop": `${drops[number]}px`,
-                      "--tilt": `${tilts[number]}deg`,
-                      "--pass-color": passColors[number],
+                      "--drop": `${drops[number % drops.length]}px`,
+                      "--tilt": `${tilts[number % tilts.length]}deg`,
+                      "--pass-color": passColors[number % passColors.length],
                     } as CSSProperties
                   }
                 >
@@ -63,7 +64,8 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
                         <>
                           <span className={s.initials} aria-hidden="true">
                             {artist.name
-                              .split(" ")
+                              .split(/[\s/]+/)
+                              .filter(Boolean)
                               .map((word) => word[0])
                               .slice(0, 2)
                               .join("")}
@@ -80,7 +82,7 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
                       </span>
                       <h2>{artist.name}</h2>
                       <div>
-                        <p>{artist.role}</p>
+                        <p>{artist.role ?? "Part of Awara"}</p>
                         <span className={s.arrow} aria-hidden="true">
                           ↗
                         </span>

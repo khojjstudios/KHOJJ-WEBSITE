@@ -412,10 +412,11 @@ export const chapters: Chapter[] = [
 export type Artist = {
   number: string;
   name: string;
-  role: string;
+  role?: string;
   handle: string;
-  chapter: string;
-  bio: string;
+  instagram?: string;
+  chapter?: string;
+  bio?: string;
 };
 
 export const artists: Artist[] = [
@@ -424,6 +425,7 @@ export const artists: Artist[] = [
     name: "Ashley Zacharias",
     role: "Creative designer",
     handle: "ashleymzach",
+    instagram: "https://www.instagram.com/ashleymzach/",
     chapter: "Tideline",
     bio: "Works across videography, photography and visual direction. Her personal projects focus on experimental storytelling: stories that often go untold.",
   },
@@ -432,6 +434,7 @@ export const artists: Artist[] = [
     name: "Tanvi Shrimali",
     role: "Visual & graphic designer",
     handle: "the.idea.junkyard",
+    instagram: "https://www.instagram.com/the.idea.junkyard/",
     chapter: "Broke Meals",
     bio: "Born in Udaipur and raised between sketchbooks and signboards. One of the first people to believe in Broke Meals. She designed its logo and identity.",
   },
@@ -440,6 +443,7 @@ export const artists: Artist[] = [
     name: "Abhi",
     role: "Design · tech · film",
     handle: "oh.its.abhi",
+    instagram: "https://www.instagram.com/oh.its.abhi/",
     chapter: "Broke Meals",
     bio: "Moves between design, technology, filmmaking, software and storytelling. Known to us since before Khojj was Khojj.",
   },
@@ -448,6 +452,7 @@ export const artists: Artist[] = [
     name: "EID",
     role: "Photographer",
     handle: "31.ooo",
+    instagram: "https://www.instagram.com/31.ooo/",
     chapter: "What the Land Knows",
     bio: "Photographed What the Land Knows and the Pokkali archive: the dying crop and the people around it.",
   },
@@ -456,9 +461,22 @@ export const artists: Artist[] = [
     name: "Abel Felton",
     role: "Filmmaker",
     handle: "abelfelton_",
+    instagram: "https://www.instagram.com/abelfelton_/",
     chapter: "What the Land Knows",
     bio: "Shot the What the Land Knows //001 film about the people who grow our food.",
   },
+  { number: "ARTIST//006", name: "Urja Srivastava", handle: "urja-srivastava" },
+  { number: "ARTIST//007", name: "Aaron Roy", handle: "aaron-roy" },
+  { number: "ARTIST//008", name: "NOT RED INDIA", handle: "not-red-india" },
+  { number: "ARTIST//009", name: "Siddhi Sawant", handle: "siddhi-sawant" },
+  { number: "ARTIST//010", name: "Akash", handle: "akash" },
+  { number: "ARTIST//011", name: "Allen Thomas", handle: "allen-thomas" },
+  { number: "ARTIST//012", name: "Darsh Bhat", handle: "darsh-bhat" },
+  { number: "ARTIST//013", name: "Joshua", handle: "joshua" },
+  { number: "ARTIST//014", name: "Namrata", handle: "namrata" },
+  { number: "ARTIST//015", name: "Anushka Sattiraju", handle: "anushka-sattiraju" },
+  { number: "ARTIST//016", name: "Siddharth / Pablo", handle: "siddharth-pablo" },
+  { number: "ARTIST//017", name: "Armaan", handle: "armaan" },
 ];
 
 export const press = [

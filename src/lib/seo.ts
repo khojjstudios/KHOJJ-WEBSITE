@@ -90,7 +90,8 @@ export function inquirySeo(inquiry: Inquiry): SeoPage {
 
 export function artistSeo(artist: Artist): SeoPage {
   return {
-    path: `/awara/people/${artist.handle}/`, title: artist.name, description: artist.bio,
+    path: `/awara/people/${artist.handle}/`, title: artist.name,
+    description: artist.bio ?? `${artist.name} is part of Awara, the creative collective taking shape through Khojj. Meet the people and explore the practice.`,
     parent: seoPages.awara,
   };
 }

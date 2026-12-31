@@ -133,6 +133,15 @@ Portraits live in `src/lib/collective-portraits.ts`, keyed by existing artist
 handle: `{ src, alt, position, credit }`. Initials stay until real portraits
 are supplied. The hanging cards open individual artist profiles.
 
+The Awara wall now has 17 cards. The additional user-supplied names are Urja
+Srivastava, Aaron Roy, NOT RED INDIA, Siddhi Sawant, Akash, Allen Thomas, Darsh
+Bhat, Joshua, Namrata, Anushka Sattiraju, Siddharth / Pablo (one card), and Armaan.
+These additions have names and internal URL slugs only. Roles, biographies,
+portraits, projects and social links await supplied details. `Artist.instagram`
+is an explicit verified URL; never derive a social account from an internal
+`handle`. Rows are generated in groups of three and repeat the existing colour,
+tilt and hanging-distance patterns, with responsive one/two/three-card layouts.
+
 Artist work lives in `src/lib/artist-work.ts`. Published entries appear in the
 selected artist's gallery. No sample artworks or fake artist portraits exist.
 
