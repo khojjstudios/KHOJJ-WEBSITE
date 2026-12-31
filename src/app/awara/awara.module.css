@@ -58,6 +58,7 @@
 :global(html[data-motion="reduced"]) .inviteArrow { transition: none; }
 .invitation > p { max-width: 420px; color: #b6b8ab; font: 17px/1.7 var(--sans); }
 .footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 35px; padding: 35px 4vw; border-top: 1px solid var(--line); }
+.world:has([data-awara-journey]) .footer { display: none; }
 .footerName { font: 400 42px/1 var(--font-awara-display), sans-serif; }
 .footerName > span { display: block; margin-top: 9px; color: #b6b8ab; font: 10px/1.5 var(--mono); }
 .footer nav { display: flex; flex-wrap: wrap; gap: 25px; font: 12px/1.6 var(--mono); }

@@ -2,13 +2,21 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-type Guest = { name: string | null; introduce: (name: string) => void; startAgain: () => void };
+export type AwaraScene = "welcome" | "what" | "why" | "people";
+type Guest = { name: string | null; scene: AwaraScene; walkTo: (scene: AwaraScene) => void; introduce: (name: string) => void; startAgain: () => void };
 const Context = createContext<Guest | null>(null);
 
 /** Visit-only memory. Names never enter storage, URLs, analytics, or an API. */
 export function AwaraGuest({ children }: { children: ReactNode }) {
   const [name, setName] = useState<string | null>(null);
-  return <Context.Provider value={{ name, introduce: value => setName(Array.from(value.trim().replace(/\s+/g, " ")).slice(0, 40).join("")), startAgain: () => setName(null) }}>{children}</Context.Provider>;
+  const [scene, walkTo] = useState<AwaraScene>("welcome");
+  const introduce = (value: string) => {
+    const clean = Array.from(value.trim().replace(/\s+/g, " ")).slice(0, 40).join("");
+    if (!clean) return;
+    walkTo("welcome");
+    setName(clean);
+  };
+  return <Context.Provider value={{ name, scene, walkTo, introduce, startAgain: () => { setName(null); walkTo("welcome"); } }}>{children}</Context.Provider>;
 }
 
 export function useAwaraGuest() {

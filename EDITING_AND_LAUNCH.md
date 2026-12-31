@@ -63,8 +63,8 @@ composition and concise copy take precedence.
 
 The artist community has its own visual world in `src/app/awara/`. Edit its
 landing page wrapper in `page.tsx`, navigation/footer in `layout.tsx`, and shared
-design in `awara.module.css`. The guided welcome, what/why story and optional name
-are in `src/components/refined/AwaraJourney.tsx`, `AwaraGuest.tsx`, and the matching
-journey stylesheet. Names stay in visit memory and never reach an API or storage. The note page reuses the existing secure postbox. Artist
+design in `awara.module.css`. The required-name doorway is in `AwaraDoorway.tsx`; the personal welcome, eye
+search and what/why/people scenes are in `src/components/refined/AwaraJourney.tsx`,
+`AwaraGuest.tsx`, and the matching stylesheets. Names stay in visit memory and never reach an API or storage. The note page reuses the existing secure postbox. Artist
 facts remain in `src/lib/content.ts`, portraits in `src/lib/collective-portraits.ts`,
 and approved work in `src/lib/artist-work.ts`. Old artist URLs redirect automatically.

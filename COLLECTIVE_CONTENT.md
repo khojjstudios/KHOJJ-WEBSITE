@@ -106,8 +106,9 @@ always available. `SearchMap.tsx` controls the interaction.
 Awara is Khojj’s artist community, presented as its own underground artist-club
 world at `/awara/`, with profiles at `/awara/people/[handle]/`. Its black canvas,
 warm red accents and dedicated navigation stay with visitors throughout Awara.
-An optional first-name welcome leads through what Awara is, why it exists, then
-introduces the artists. Names remain only in visit memory and are never stored
+A required-name doorway reveals a personal welcome and an eye search field.
+What Awara is, why it exists, and the artists appear as transitioning scenes in
+one continuous space. Names remain only in visit memory and are never stored
 or sent. The Broke Meals room has been removed. A quiet link leads back to Khojj.
 Old `/artists/` index/profile URLs permanently redirect to the new destinations.
 Internal style/data filenames may still say `collective` for continuity.
@@ -117,7 +118,8 @@ appearance. Messages still reach Khojj’s verified Gmail; no separate account,
 membership system, inbox, credentials, or email provider was introduced.
 
 The Khojj homepage map and practice heading use the multilingual Awara wordmark.
-Awara’s own entrance now centres the welcome and guided story; final typography
+Awara’s own entrance now centres the required name, personal welcome, eye search,
+and guided story; final typography
 is deferred until the user supplies it. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
 3.2 seconds in one fixed frame. The motion toggle returns it to English;
 off-screen and background-tab instances pause. Screen readers get one stable
