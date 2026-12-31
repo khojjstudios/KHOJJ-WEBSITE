@@ -35,7 +35,7 @@
 .clues > span:nth-child(3) { right: 15%; bottom: 9%; }
 .searchField[data-searching="true"] .destinations { mask-image: radial-gradient(ellipse 190px 135px at var(--look-x) var(--look-y), #000 96%, transparent 100%); opacity: 0; transition: opacity .25s; }
 .searchField[data-searching="true"][data-pointer="true"] .destinations { opacity: 1; }
-.searchField[data-searching="true"]:focus-within .destinations { mask-image: none; opacity: 1; }
+.searchField[data-searching="true"][data-input="keyboard"]:focus-within .destinations { mask-image: none; opacity: 1; }
 .eyeGlyph { display: block; width: 37px; height: 65px; background: #f1ede3; mask: url(/brand/logo/khojj-eye-current.svg) center/contain no-repeat; transform: rotate(-90deg); }
 .restingEye { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: grid; place-items: center; pointer-events: none; }
 .eyeCursor { position: absolute; left: var(--look-x); top: var(--look-y); z-index: 8; display: none; place-items: center; width: 75px; height: 50px; transform: translate(-50%,-50%); pointer-events: none; }
