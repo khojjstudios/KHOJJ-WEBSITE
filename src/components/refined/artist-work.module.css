@@ -218,3 +218,8 @@
 }
 
 .empty h2{font-size:clamp(40px,6vw,90px);font-weight:700;letter-spacing:-.045em;} .empty{border-color:#15161240;} .empty p{font-size:18px;}
+
+.empty { border-color: var(--line); }
+.empty h2, .galleryTop h2 { font-family: var(--font-awara-display), sans-serif; font-weight: 400; }
+.empty .emptyNote, .caption > span { color: #b6b8ab; }
+.dialog { background: #151713; color: #f1f0e8; }

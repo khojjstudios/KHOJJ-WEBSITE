@@ -18,6 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: canonicalUrl(`/labs/${inquiry.slug}/`),
       ...(inquiryCovers[inquiry.slug] ? { images: [absoluteUrl(inquiryCovers[inquiry.slug]!.src)] } : {}),
     })),
-    ...artists.map(artist => ({ url: canonicalUrl(`/artists/${artist.handle}/`) })),
+    ...artists.map(artist => ({ url: canonicalUrl(`/awara/people/${artist.handle}/`) })),
   ];
 }

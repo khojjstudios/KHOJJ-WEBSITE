@@ -8,11 +8,12 @@ import { collectivePortraits } from "@/lib/collective-portraits";
 import s from "./hanging-artists.module.css";
 const drops = [72, 126, 50, 96, 61];
 const tilts = [-3, 2.5, -1.5, 2, -2.5];
-export function HangingArtists() {
+const passColors = ["#dcff48", "#bfc1fa", "#f0bd9f", "#a3c9e0", "#e9e7d9"];
+export function HangingArtists({ club = false }: { club?: boolean }) {
   const mode = useMotionMode();
   return (
     <section
-      className={s.wall}
+      className={`${s.wall}${club ? ` ${s.club}` : ""}`}
       aria-label="Meet the artists"
       data-motion={mode}
     >
@@ -34,12 +35,13 @@ export function HangingArtists() {
                     {
                       "--drop": `${drops[number]}px`,
                       "--tilt": `${tilts[number]}deg`,
+                      "--pass-color": passColors[number],
                     } as CSSProperties
                   }
                 >
                   <span className={s.thread} aria-hidden="true" />
                   <Link
-                    href={`/artists/${artist.handle}`}
+                    href={`/awara/people/${artist.handle}/`}
                     className={s.card}
                     aria-label={`Meet ${artist.name}`}
                   >

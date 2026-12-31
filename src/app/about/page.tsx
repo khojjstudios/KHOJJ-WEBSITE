@@ -94,7 +94,7 @@ export default function AboutKhojj() {
         <Link href="/practice" className={s.textLink}>
           Explore the practice<span aria-hidden="true">↗</span>
         </Link>
-        <Link href="/artists" className={s.textLink}>
+        <Link href="/awara" className={s.textLink}>
           Meet Awara<span aria-hidden="true">↗</span>
         </Link>
         <Link href="/contact" className={s.textLink}>

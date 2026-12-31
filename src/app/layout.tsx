@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { StudioChrome } from "@/components/StudioChrome";
 import { MotionRoot } from "@/components/MotionRoot";
 import { PalettePreview } from "@/components/refined/PalettePreview";
 import { PageTransitions } from "@/components/motion/PageTransitions";
@@ -59,9 +60,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <PageTransitions>
-          <Header />
+          <StudioChrome><Header /></StudioChrome>
           <main id="main">{children}</main>
-          <Footer />
+          <StudioChrome><Footer /></StudioChrome>
           <MotionRoot />
           <PalettePreview />
         </PageTransitions>

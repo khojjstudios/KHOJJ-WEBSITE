@@ -14,7 +14,7 @@ The production site is https://fromkhojj.com/. These improvements help search en
 
 ## Owner setup after publishing
 
-The HTTPS URL-prefix property has been created in the owner’s Search Console and ownership was automatically verified through the domain-name provider. Google has successfully read the submitted sitemap and discovered all 20 listed pages. Bing has not yet been connected.
+The HTTPS URL-prefix property has been created in the owner’s Search Console and ownership was automatically verified through the domain-name provider. Google successfully read the initial submitted sitemap and discovered its 20 pages. The current sitemap has 21 canonical pages after Awara gained its own note page; Google’s next read has not been checked. Bing has not yet been connected.
 
 
 1. Sign in to [Google Search Console](https://search.google.com/search-console/) with the Google account Khojj will retain. Add `https://fromkhojj.com/` as a URL-prefix property, or use a Domain property for all subdomains/protocols.

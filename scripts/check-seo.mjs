@@ -23,7 +23,7 @@ const titles = new Set();
 for (const url of urls) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, origin);
-  assert(!parsed.pathname.startsWith("/research"), `Legacy research URL in sitemap: ${url}`);
+  assert(!/^\/(research|artists)(?:\/|$)/.test(parsed.pathname), `Legacy URL in sitemap: ${url}`);
   assert(parsed.pathname.endsWith("/") && !parsed.search && !parsed.hash, `Unclean canonical: ${url}`);
   const html = await htmlAt(parsed.pathname);
   assert.deepEqual(canonical(html), [url], `Canonical mismatch: ${url}`);
@@ -49,7 +49,7 @@ for (const url of urls) {
   if (parsed.pathname !== "/") assert(nodes.some(node => node["@type"] === "BreadcrumbList"), `Breadcrumb missing: ${url}`);
   assert(/<h1\b/.test(html), `Missing page heading: ${url}`);
   for (const link of tags(html, "a")) {
-    assert(!link.href?.startsWith("/research"), `Outdated research link on ${url}: ${link.href}`);
+    assert(!/^\/(research|artists)(?:\/|$)/.test(link.href ?? ""), `Outdated link on ${url}: ${link.href}`);
   }
 }
 
@@ -75,3 +75,14 @@ for (const suffix of ["", "/pokkali-rice", "/ferments", "/cacao-husk-plastics"])
   }
 }
 console.log("Labs migration checks passed: legacy redirects and current internal links.");
+
+const awara = await htmlAt("/awara/");
+assert(awara.includes("data-awara-world"), "Awara world missing");
+assert(awara.includes('aria-label="Awara navigation"'), "Awara navigation missing");
+assert(!awara.includes("data-site-header"), "Studio header should not appear inside Awara");
+for (const [from, to, status] of redirects.filter(([from]) => from.startsWith("/artists"))) {
+  assert.equal(status, "301", `Permanent Awara redirect missing: ${from}`);
+  assert(to.startsWith("/awara/"));
+  await access(join(directory, to, "index.html"));
+}
+console.log("Awara checks passed: independent shell, current links and legacy redirects.");

@@ -172,3 +172,12 @@
 }
 
 .profile h1 {font-family:var(--sans);font-weight:700;font-size:clamp(45px,6vw,100px);letter-spacing:-.04em;line-height:1.05;} .page{padding-inline:5vw;} .links a,.withKhojj{border-color:#15161240;} @media(max-width:750px){.page{padding-inline:20px;}.profile h1{font-size:12vw;}}
+
+.page { padding-top: 35px; }
+.back { color: var(--red); }
+.profile h1 { font-family: var(--font-awara-display), sans-serif; font-weight: 400; font-size: clamp(55px, 7.2vw, 125px); letter-spacing: -.02em; text-transform: uppercase; }
+.portrait { background: var(--red); color: #11120f; border-color: #e9e7d9; }
+.initials { font-family: var(--font-awara-display), sans-serif; }
+.portraitNote { border-color: #11120f66; }
+.links a, .withKhojj { border-color: var(--line); }
+@media(max-width:750px) { .page { padding-top: 24px; } .profile h1 { font-size: 15vw; } }

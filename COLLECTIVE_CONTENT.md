@@ -103,13 +103,20 @@ always available. `SearchMap.tsx` controls the interaction.
 
 ## Awara
 
-Awara is the public name of Khojj’s artist community. Its index and profiles
-keep the existing `/artists/` URLs; navigation, page headings, artist labels,
-and search metadata use Awara. Internal style/data filenames may still say
-`collective` for continuity.
+Awara is Khojj’s artist community, presented as its own underground artist-club
+world at `/awara/`, with profiles at `/awara/people/[handle]/`. Its black canvas,
+warm red accents, temporary display type, artist passes and dedicated
+navigation stay with visitors throughout Awara. A quiet link leads back to Khojj.
+Old `/artists/` index/profile URLs permanently redirect to the new destinations.
+Internal style/data filenames may still say `collective` for continuity.
 
-The Awara heading has its own multilingual wordmark, shared with its homepage
-map and practice heading. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
+`/awara/note/` uses the existing secure postbox with Awara addressing and its own
+appearance. Messages still reach Khojj’s verified Gmail; no separate account,
+membership system, inbox, credentials, or email provider was introduced.
+
+The Khojj homepage map and practice heading use the multilingual Awara wordmark.
+Awara’s own entrance now centres the recreated room; final typography is deferred
+until the user supplies it. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
 3.2 seconds in one fixed frame. The motion toggle returns it to English;
 off-screen and background-tab instances pause. Screen readers get one stable
 Awara heading. Fonts are self-hosted; the Noto wordmark subsets and their open

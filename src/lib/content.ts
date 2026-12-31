@@ -586,7 +586,7 @@ export const stamps = {
 export const nav = [
   { href: "/chapters", label: "Chapters" },
   { href: "/labs", label: "Labs" },
-  { href: "/artists", label: "Artists" },
+  { href: "/awara", label: "Awara" },
   { href: "/sit-with-us", label: "Sit with us" },
   { href: "/press", label: "Press" },
   { href: "/about", label: "About" },

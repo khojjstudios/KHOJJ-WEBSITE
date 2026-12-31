@@ -1,4 +1,7 @@
 .postbox { display: grid; grid-template-columns: .85fr 1.3fr; gap: 7vw; max-width: 1600px; margin: 0 auto 105px; padding-top: 45px; border-top: 1px solid var(--line); }
+.club .introduction h2 { font-family: var(--font-awara-display), sans-serif; font-weight: 400; letter-spacing: -.02em; text-transform: uppercase; }
+.club .letter { --ink: #151612; --off: #f0efe9; --red: #151612; color: var(--ink); }
+.club .flyingNote { color: #151612; border-color: #151612; }
 .eyebrow { font: 12px/1.6 var(--mono); letter-spacing: .02em; }
 .introduction h2 { font: 400 clamp(40px, 4.9vw, 76px)/1.02 var(--sans); letter-spacing: -.045em; margin: 23px 0; }
 .introduction > p:last-of-type { font: 16px/1.7 var(--sans); max-width: 350px; }

@@ -11,7 +11,8 @@ type Turnstile = {
 };
 const challenge = () => (window as Window & { turnstile?: Turnstile }).turnstile;
 
-export function Postbox({ siteKey }: { siteKey: string }) {
+export function Postbox({ siteKey, edition = "khojj" }: { siteKey: string; edition?: "khojj" | "awara" }) {
+  const addressee = edition === "awara" ? "Awara" : "Khojj";
   const [loaded, setLoaded] = useState(false);
   const [token, setToken] = useState("");
   const [state, setState] = useState<"writing" | "posting" | "sent" | "error">("writing");
@@ -91,19 +92,19 @@ export function Postbox({ siteKey }: { siteKey: string }) {
   }
 
   return (
-    <section className={s.postbox} aria-labelledby="postbox-title" data-state={state}>
+    <section className={`${s.postbox}${edition === "awara" ? ` ${s.club}` : ""}`} aria-labelledby="postbox-title" data-state={state}>
       {siteKey && <Script id="khojj-postbox-check" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setLoaded(true)} onError={() => setSecurityStatus("The security check couldn’t load. Please use our email below.")} />}
       <div className={s.introduction}>
         <p className={s.eyebrow}>NO INBOX REQUIRED</p>
         <h2 id="postbox-title">Leave us<br />a little note.</h2>
         <p>An idea, a question, a very good thought.<br />Or just a hello.</p>
         <div className={s.boxArt} aria-hidden="true">
-          <span className={s.flyingNote}>hello, khojj ↗</span>
+          <span className={s.flyingNote}>hello, {addressee.toLowerCase()} ↗</span>
           <div className={s.mailbox}>
             <div className={s.boxCap} />
-            <span className={s.boxNumber}>K / 001</span>
+            <span className={s.boxNumber}>{edition === "awara" ? "A" : "K"} / 001</span>
             <div className={s.slot} />
-            <div className={s.boxLabel}><span>KHOJJ</span><span>POST</span></div>
+            <div className={s.boxLabel}><span>{addressee.toUpperCase()}</span><span>POST</span></div>
             <svg viewBox="0 0 60 42" fill="none"><path d="M3 3h54v36H3zM3 4l27 22L57 4M3 39l18-17m36 17L39 22" stroke="currentColor" strokeWidth="1.6" /></svg>
             <span className={s.collection}>{state === "sent" ? "ONE MORE CONNECTION MADE" : "ALWAYS OPEN. ALWAYS CURIOUS."}</span>
           </div>
@@ -111,7 +112,7 @@ export function Postbox({ siteKey }: { siteKey: string }) {
         </div>
       </div>
       <div className={s.letter}>
-        <div className={s.letterTop}><span>TO: KHOJJ<br />SOMEWHERE, ALWAYS IN SEARCH.</span><span className={s.stamp} aria-hidden="true">A SMALL<br />HELLO<br />↗</span></div>
+        <div className={s.letterTop}><span>TO: {addressee.toUpperCase()}<br />{edition === "awara" ? "NO FIXED ROUTE." : "SOMEWHERE, ALWAYS IN SEARCH."}</span><span className={s.stamp} aria-hidden="true">A SMALL<br />HELLO<br />↗</span></div>
         {state === "sent" ? (
           <div className={s.receipt}>
             <span className={s.receiptMark} aria-hidden="true">↗</span>
@@ -120,12 +121,12 @@ export function Postbox({ siteKey }: { siteKey: string }) {
             <button type="button" onClick={() => { setState("writing"); setStatus(""); requestAnimationFrame(() => messageField.current?.focus()); }}>WRITE ANOTHER NOTE <span aria-hidden="true">↗</span></button>
           </div>
         ) : (
-          <form ref={form} onSubmit={submit} className={s.form} aria-label="Write a note to Khojj" aria-busy={state === "posting"}>
+          <form ref={form} onSubmit={submit} className={s.form} aria-label={`Write a note to ${addressee}`} aria-busy={state === "posting"}>
             <div className={s.fields}>
               <label htmlFor="postbox-name">YOUR NAME <small>if you like</small><input id="postbox-name" name="name" autoComplete="name" maxLength={100} placeholder="Someone curious" disabled={state === "posting"} /></label>
               <label htmlFor="postbox-email">YOUR EMAIL <small>for a reply</small><input id="postbox-email" name="email" type="email" autoComplete="email" maxLength={254} placeholder="Only if you’d like a reply" disabled={state === "posting"} /></label>
             </div>
-            <label htmlFor="postbox-message">DEAR KHOJJ,<textarea ref={messageField} id="postbox-message" name="message" required minLength={2} maxLength={2000} rows={6} placeholder="I’ve been thinking…" aria-describedby="postbox-note-hint postbox-count" disabled={state === "posting"} onChange={event => setCount(event.target.value.length)} /></label>
+            <label htmlFor="postbox-message">DEAR {addressee.toUpperCase()},<textarea ref={messageField} id="postbox-message" name="message" required minLength={2} maxLength={2000} rows={6} placeholder="I’ve been thinking…" aria-describedby="postbox-note-hint postbox-count" disabled={state === "posting"} onChange={event => setCount(event.target.value.length)} /></label>
             <div className={s.noteDetails}><span id="postbox-note-hint">Leave your email if you’d like us to write back.</span><span id="postbox-count">{count} / 2000</span></div>
             <div className={s.honeypot} aria-hidden="true"><label>Leave this field blank<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <div ref={widget} className={s.challenge} />

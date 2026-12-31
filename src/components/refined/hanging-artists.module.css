@@ -288,3 +288,16 @@
 }
 
 .caption h2 {font-family:var(--sans);font-weight:700;font-size:clamp(25px,2.7vw,43px);line-height:1.05;letter-spacing:-.04em;} .card{box-shadow:0 10px 30px #15161222;border:1px solid #15161220;} .initials{font-weight:700;} @media(max-width:750px){.caption h2{font-size:32px;}}
+
+.club { margin-bottom: 100px; }
+.club .wallNote { color: #b6b8ab; }
+.club .wallNote > span:last-child { color: #b6b8ab; }
+.club .card { background: #e9e7d9; color: #14160f; border: 0; box-shadow: 0 18px 40px #0007; }
+.club .portrait { background: var(--pass-color); color: #14160f; }
+.club .portrait:after { content: ""; position: absolute; top: 14px; right: 14px; width: 45px; height: 23px; background: repeating-linear-gradient(90deg, #14160f 0 1px, transparent 1px 3px); opacity: .6; }
+.club .initials { font-family: var(--font-awara-display), sans-serif; font-weight: 400; letter-spacing: -.025em; }
+.club .portraitLabel { border-color: #14160f66; }
+.club .caption h2 { font-size: clamp(25px, 2.8vw, 42px); }
+.club .caption p { color: #4b4e42; }
+.club .clip { background: #b6b8ab; }
+@media(max-width:650px) { .club { margin-bottom: 65px; } .club .caption h2 { font-size: 32px; } }

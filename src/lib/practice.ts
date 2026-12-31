@@ -67,7 +67,7 @@ export const practiceAreas: PracticeArea[] = [
     description:
       "Awara brings together the artists who work with Khojj. Discover their independent work, collaborations, and ideas across photography, film, design, and other mediums.",
     detail: "ARTISTS / INDEPENDENT WORK / COLLABORATIONS",
-    href: "/artists",
+    href: "/awara",
     link: "MEET AWARA",
     illustration: "asterisk",
     image: null,
