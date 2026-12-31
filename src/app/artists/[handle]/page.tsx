@@ -28,7 +28,7 @@ function ProfileSkeleton() {
         <span className={s.loadingEye} aria-hidden="true" />
       </div>
       <div>
-        <p className={s.role}>THE KHOJJ COLLECTIVE</p>
+        <p className={s.role}>AWARA / KHOJJ</p>
         <p className={s.loadingTitle} role="status">
           Opening artist…
         </p>
@@ -40,7 +40,7 @@ export default function ArtistPage({ params }: PageProps<"/artists/[handle]">) {
   return (
     <div className={s.page}>
       <Link href="/artists" className={s.back}>
-        ← Back to the collective
+        ← Back to Awara
       </Link>
       <Suspense fallback={<ProfileSkeleton />}>
         <ArtistContent params={params} />
@@ -84,7 +84,7 @@ async function ArtistContent({
                   .slice(0, 2)
                   .join("")}
               </span>
-              <span className={s.portraitNote}>IN THE KHOJJ COLLECTIVE</span>
+              <span className={s.portraitNote}>PART OF AWARA</span>
             </>
           )}
         </div>

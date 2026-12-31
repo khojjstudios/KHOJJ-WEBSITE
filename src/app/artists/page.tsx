@@ -6,18 +6,18 @@ import Link from "@/components/motion/TransitionLink";
 import { HangingArtists } from "@/components/refined/HangingArtists";
 import s from "@/components/refined/pages.module.css";
 import c from "./collective.module.css";
-export const metadata: Metadata = pageMetadata(seoPages.collective);
-export default function Collective() {
+export const metadata: Metadata = pageMetadata(seoPages.awara);
+export default function Awara() {
   return (
     <div className={`${s.page} ${c.collective}`}>
-      <PageSchema page={seoPages.collective} items={artists.map(item => ({ path: `/artists/${item.handle}/`, title: item.name }))} />
+      <PageSchema page={seoPages.awara} items={artists.map(item => ({ path: `/artists/${item.handle}/`, title: item.name }))} />
       <header className={`${s.heading} ${c.heading}`}>
-        <p className={s.eyebrow}>04 / THE COLLECTIVE</p>
+        <p className={s.eyebrow}>04 / AWARA</p>
         <h1 data-editorial-reveal="rise">
-          THE <em>COLLECTIVE.</em>
+          <em>AWARA.</em>
         </h1>
         <p>
-          Artists, ideas, and work across mediums.
+          Our community of artists, makers, and curious minds.
           <br />
           Choose a card to meet the person behind the practice.
         </p>

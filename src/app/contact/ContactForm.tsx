@@ -81,7 +81,7 @@ export function ContactForm() {
         What would you like to discuss?
         <select id="contact-purpose" name="purpose" defaultValue="collab">
           <option value="collab">A project or collaboration</option>
-          <option value="artist">Joining the collective</option>
+          <option value="artist">Joining Awara</option>
           <option value="seats">A gathering or event</option>
           <option value="press">A press enquiry</option>
           <option value="hi">A general enquiry</option>

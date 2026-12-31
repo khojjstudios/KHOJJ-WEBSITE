@@ -41,7 +41,7 @@ export function ArtistWorkGallery({
         className={s.empty}
         aria-label={artistName ? `Work by ${artistName}` : "Artists’ work"}
       >
-        <span>THE COLLECTIVE / WORK INDEX</span>
+        <span>AWARA / WORK INDEX</span>
         <h2>
           {artistName ? (
             "THE WORK."
@@ -56,13 +56,13 @@ export function ArtistWorkGallery({
         <p>
           {artistName
             ? `Work by ${artistName} will be published here.`
-            : "A space for independent work and collaborations by the collective. Photography, film, design, research, and work across mediums."}
+            : "A space for independent work and collaborations by the artists of Awara. Photography, film, design, research, and work across mediums."}
         </p>
         <span className={s.emptyNote}>THE GALLERY IS BEING BUILT.</span>
       </section>
     );
   return (
-    <section className={s.gallery} aria-label="Work from the collective">
+    <section className={s.gallery} aria-label="Work from Awara">
       <div className={s.galleryTop}>
         <h2>Artists’ work</h2>
         {options.length > 2 && (
@@ -141,7 +141,7 @@ export function ArtistWorkGallery({
           <>
             <div className={s.dialogTop}>
               <span>
-                {active.medium} / {active.year ?? "KHOJJ COLLECTIVE"}
+                {active.medium} / {active.year ?? "AWARA"}
               </span>
               <button type="button" autoFocus onClick={() => setSelected(null)}>
                 Close ×

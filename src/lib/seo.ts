@@ -36,11 +36,11 @@ export function canonicalUrl(path: string) {
 export const seoPages = {
   home: { path: "/", title: "KHOJJ: an independent cultural studio", description: "Khojj is an independent cultural studio rooted in India, exploring food, art, space and storytelling through research, original projects and shared experiences." },
   about: { path: "/about/", title: "About Khojj", description: "What Khojj does and why: an independent cultural studio rooted in India, turning research into experiences through food, art, space and storytelling.", type: "AboutPage" },
-  practice: { path: "/practice/", title: "Our practice", description: "Explore Khojj’s cultural practice: research, independent projects, brand dinners, gatherings and an artist collective." },
+  practice: { path: "/practice/", title: "Our practice", description: "Explore Khojj’s cultural practice: research, independent projects, brand dinners, gatherings and Awara, our artist community." },
   labs: { path: "/labs/", title: "Labs", description: "Khojj Labs: ongoing cultural research into food, land, communities and materials, including Pokkali rice and the Kerala wetlands.", type: "CollectionPage" },
   originals: { path: "/chapters/", title: "Originals", description: "Independent cultural projects by Khojj: Tideline, Broke Meals and Francis Itty Cora, tasted. Food, art, space and stories becoming shared experiences.", type: "CollectionPage" },
   gatherings: { path: "/gatherings/", title: "Gatherings", description: "Brand dinners and cultural gatherings by Khojj. Explore the work and collaborate on experiences shaped through food, art, space and conversation.", type: "CollectionPage" },
-  collective: { path: "/artists/", title: "Collective", description: "Meet the artists in the Khojj collective and discover their work, practices and collaborations across photography, film, art and design.", type: "CollectionPage" },
+  awara: { path: "/artists/", title: "Awara", description: "Meet Awara, Khojj’s community of artists, makers and curious minds. Explore their work, practices and collaborations across photography, film, art and design.", type: "CollectionPage" },
   contact: { path: "/contact/", title: "Say hello", description: "Contact Khojj about a project, collaboration or cultural gathering. Email fromkhojj@gmail.com or find @fromkhojj on Instagram.", type: "ContactPage" },
   collaborate: { path: "/sit-with-us/", title: "Collaborate", description: "Work with Khojj on cultural research, creative collaborations, brand dinners, gatherings and production." },
   press: { path: "/press/", title: "Press", description: "Selected coverage of Khojj, Tideline and What the Land Knows, and conversations about the ideas behind the practice.", type: "CollectionPage" },
@@ -90,7 +90,7 @@ export function inquirySeo(inquiry: Inquiry): SeoPage {
 export function artistSeo(artist: Artist): SeoPage {
   return {
     path: `/artists/${artist.handle}/`, title: artist.name, description: artist.bio,
-    parent: seoPages.collective,
+    parent: seoPages.awara,
   };
 }
 

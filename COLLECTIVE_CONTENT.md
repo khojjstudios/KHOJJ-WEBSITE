@@ -101,7 +101,12 @@ only under the moving eye; they do not remain revealed. Keyboard, touch, and
 reduced-motion visitors have direct destinations, and normal navigation is
 always available. `SearchMap.tsx` controls the interaction.
 
-## Collective
+## Awara
+
+Awara is the public name of Khojj’s artist community. Its index and profiles
+keep the existing `/artists/` URLs; navigation, page headings, artist labels,
+and search metadata use Awara. Internal style/data filenames may still say
+`collective` for continuity.
 
 Portraits live in `src/lib/collective-portraits.ts`, keyed by existing artist
 handle: `{ src, alt, position, credit }`. Initials stay until real portraits

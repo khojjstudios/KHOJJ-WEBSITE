@@ -17,7 +17,7 @@ export function HangingArtists() {
       data-motion={mode}
     >
       <div className={s.wallNote}>
-        <span>THE KHOJJ COLLECTIVE</span>
+        <span>AWARA / KHOJJ</span>
         <span>CHOOSE AN ARTIST TO LOOK CLOSER ↘</span>
       </div>
       <div className={s.rows}>
@@ -66,7 +66,7 @@ export function HangingArtists() {
                               .join("")}
                           </span>
                           <span className={s.portraitLabel}>
-                            KHOJJ COLLECTIVE
+                            AWARA
                           </span>
                         </>
                       )}

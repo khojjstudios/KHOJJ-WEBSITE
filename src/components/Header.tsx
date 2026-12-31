@@ -9,7 +9,7 @@ const links = [
   { href: "/labs", label: "Labs" },
   { href: "/chapters", label: "Originals" },
   { href: "/gatherings", label: "Gatherings" },
-  { href: "/artists", label: "Collective" },
+  { href: "/artists", label: "Awara" },
   { href: "/about", label: "About Khojj" },
   { href: "/practice", label: "Practice" },
   { href: "/press", label: "Press" },

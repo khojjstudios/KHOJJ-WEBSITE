@@ -13,16 +13,7 @@ const scenes = practiceAreas.map((area) => ({
   ...area,
   theme: area.id,
   art: area.illustration,
-  title:
-    area.name === "Collective" ? (
-      <>
-        The
-        <br />
-        Collective.
-      </>
-    ) : (
-      <>{area.name}.</>
-    ),
+  title: <>{area.name}.</>,
   copy: area.description,
 }));
 

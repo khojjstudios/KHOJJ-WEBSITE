@@ -38,7 +38,7 @@ const sections = [
     paragraphs: [
       "We begin with a question, a place, a story, or a material. Research and conversation help us understand its context; experimentation helps us find a form for it. Food, visual language, objects, and the setting work together to carry the idea.",
       "Tideline explored movement, labour, trade, waiting, and time through a shared meal. With Francis Itty Cora, tasted, we translated the world of a book into a living experience through food, space, and conversation. Each project asks for its own approach.",
-      "The practice grows through collaboration across disciplines. Our original projects, cultural gatherings, research, and artist collective are connected ways of exploring the same curiosity. We bring that approach to independent work and projects made with partners.",
+      "The practice grows through collaboration across disciplines. Our labs, original projects, cultural gatherings, and artist community, Awara, are connected ways of exploring the same curiosity. We bring that approach to independent work and projects made with partners.",
     ],
   },
   {
@@ -95,7 +95,7 @@ export default function AboutKhojj() {
           Explore the practice<span aria-hidden="true">↗</span>
         </Link>
         <Link href="/artists" className={s.textLink}>
-          Meet the collective<span aria-hidden="true">↗</span>
+          Meet Awara<span aria-hidden="true">↗</span>
         </Link>
         <Link href="/contact" className={s.textLink}>
           Say hello<span aria-hidden="true">↗</span>

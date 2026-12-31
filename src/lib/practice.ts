@@ -62,13 +62,13 @@ export const practiceAreas: PracticeArea[] = [
   {
     id: "collective",
     number: "04",
-    name: "Collective",
+    name: "Awara",
     definition: "Artists, practices, and their work.",
     description:
-      "A platform for the artists who work with Khojj. Discover their independent work, collaborations, and ideas across photography, film, design, and other mediums.",
+      "Awara brings together the artists who work with Khojj. Discover their independent work, collaborations, and ideas across photography, film, design, and other mediums.",
     detail: "ARTISTS / INDEPENDENT WORK / COLLABORATIONS",
     href: "/artists",
-    link: "EXPLORE THE COLLECTIVE",
+    link: "MEET AWARA",
     illustration: "asterisk",
     image: null,
   },

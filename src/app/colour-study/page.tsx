@@ -52,7 +52,7 @@ export default function ColourStudy() {
                 <span>
                   RESEARCH / ORIGINALS
                   <br />
-                  GATHERINGS / COLLECTIVE
+                  GATHERINGS / AWARA
                 </span>
                 <span className={s.eye} />
               </div>
