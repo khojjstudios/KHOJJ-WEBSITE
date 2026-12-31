@@ -4,6 +4,7 @@ import { practiceAreas } from "@/lib/practice";
 import type { Metadata } from "next";
 import Link from "@/components/motion/TransitionLink";
 import s from "@/components/refined/pages.module.css";
+import { AwaraWordmark } from "@/components/refined/AwaraWordmark";
 export const metadata: Metadata = pageMetadata(seoPages.practice);
 export default function Practice() {
   return (
@@ -26,7 +27,7 @@ export default function Practice() {
         {practiceAreas.map((item, index) => (
           <article key={item.name}>
             <span className={s.listNumber}>0{index + 1}</span>
-            <h2>{item.name}</h2>
+            <h2>{item.id === "collective" ? <AwaraWordmark compact /> : item.name}</h2>
             <div>
               <p>{item.description}</p>
               <Link href={item.href} className={s.textLink}>

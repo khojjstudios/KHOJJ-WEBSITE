@@ -4,6 +4,8 @@ import Link from "@/components/motion/TransitionLink";
 import { useMotionMode } from "@/components/motion/preferences";
 import { practiceAreas } from "@/lib/practice";
 import { AtlasDrawing } from "./AtlasDrawing";
+import { AwaraWordmark } from "./AwaraWordmark";
+import w from "./awara-wordmark.module.css";
 
 const query = "(hover: hover) and (pointer: fine) and (min-width: 551px)";
 function subscribe(update: () => void) {
@@ -75,7 +77,9 @@ export function SearchMap() {
           {practiceAreas.map((area) => (
             <Link key={area.id} href={area.href} className={`ed-map-node ed-${area.id}`} onPointerEnter={() => setActive(area.id)} onPointerLeave={() => setActive(null)} onFocus={() => setActive(area.id)} onBlur={() => setActive(null)}>
               <span className="ed-label">{area.number} / {area.detail.split(" / ")[0]}</span>
-              <strong>{area.name.toUpperCase()} ↗</strong>
+              <strong className={area.id === "collective" ? w.mapTitle : undefined}>
+                {area.id === "collective" ? <><AwaraWordmark compact /><span aria-hidden="true">↗</span></> : <>{area.name.toUpperCase()} ↗</>}
+              </strong>
               <span>{area.definition}</span>
             </Link>
           ))}

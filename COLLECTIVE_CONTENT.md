@@ -108,6 +108,13 @@ keep the existing `/artists/` URLs; navigation, page headings, artist labels,
 and search metadata use Awara. Internal style/data filenames may still say
 `collective` for continuity.
 
+The Awara heading has its own multilingual wordmark, shared with its homepage
+map and practice heading. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
+3.2 seconds in one fixed frame. The motion toggle returns it to English;
+off-screen and background-tab instances pause. Screen readers get one stable
+Awara heading. Fonts are self-hosted; the Noto wordmark subsets and their open
+licenses are in `src/app/fonts/awara/`.
+
 Portraits live in `src/lib/collective-portraits.ts`, keyed by existing artist
 handle: `{ src, alt, position, credit }`. Initials stay until real portraits
 are supplied. The hanging cards open individual artist profiles.

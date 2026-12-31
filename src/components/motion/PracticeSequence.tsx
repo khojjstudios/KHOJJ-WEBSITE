@@ -8,12 +8,13 @@ import { useMotionMode } from "./preferences";
 import { observeScrollScene, clamp } from "./scroll-scene";
 import { scrollToY } from "@/components/MotionRoot";
 import s from "./practice-sequence.module.css";
+import { AwaraWordmark } from "@/components/refined/AwaraWordmark";
 
 const scenes = practiceAreas.map((area) => ({
   ...area,
   theme: area.id,
   art: area.illustration,
-  title: <>{area.name}.</>,
+  title: area.id === "collective" ? <AwaraWordmark /> : <>{area.name}.</>,
   copy: area.description,
 }));
 
