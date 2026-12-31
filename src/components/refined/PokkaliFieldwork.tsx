@@ -49,7 +49,7 @@ export function StudioFieldwork() {
     <figcaption>
       <span className="ed-label">FROM THE FIELD / POKKALI RICE</span>
       <p>People, place, and the knowledge around our food.</p>
-      <Link href="/research/pokkali-rice" className="ed-back">FOLLOW THE INQUIRY <span aria-hidden="true">↗</span></Link>
+      <Link href="/labs/pokkali-rice" className="ed-back">FOLLOW THE INQUIRY <span aria-hidden="true">↗</span></Link>
     </figcaption>
   </figure>;
 }

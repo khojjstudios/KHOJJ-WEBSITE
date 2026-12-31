@@ -9,7 +9,7 @@ The production site is https://fromkhojj.com/. These improvements help search en
 - [robots.txt](https://fromkhojj.com/robots.txt) allows public pages and rendering assets to be crawled. This includes search and AI search crawlers covered by the wildcard. Existing Cloudflare security controls remain unchanged. No separate training policy was selected or changed in this work.
 - Organization and WebSite JSON-LD, plus page information, breadcrumbs, project/research CreativeWorks, collection indexes and artist Persons. Facts come from the visible site. There is no invented business address, review/rating, ticket offer, event schedule or research finding.
 - A direct, visible explanation of what Khojj is on the homepage, with the detailed explanation on About. Text and structured data are present in the static HTML; crawlers do not need to operate the animation or interactive map to read them.
-- Ferments and cacao husk plastics remain accessible to visitors and linked from Research, but use `noindex, follow` until their documentation is ready. Their `searchIndexable` flag is in `src/lib/inquiries.ts`.
+- Ferments and cacao husk plastics remain accessible to visitors and linked from Labs, but use `noindex, follow` until their documentation is ready. Their `searchIndexable` flag is in `src/lib/inquiries.ts`.
 - The production build checks the generated package with `scripts/check-seo.mjs`, so missing canonicals, duplicate titles, broken share assets and accidental indexing blocks fail before publishing.
 
 ## Owner setup after publishing
@@ -29,7 +29,7 @@ The site-side setup is complete independently of these owner-account actions. Se
 
 - Static page search copy: `src/lib/seo.ts` (`seoPages`). Keep claims consistent with what visitors can read.
 - Projects and artists: continue editing `src/lib/content.ts`; metadata and sitemap entries follow those records.
-- Research: edit `src/lib/inquiries.ts`; set `searchIndexable: true` once a holding page has substantive, accurate documentation.
+- Labs: edit `src/lib/inquiries.ts`; set `searchIndexable: true` once a holding page has substantive, accurate documentation.
 - Project/research sharing images: `src/lib/approved-media.ts`. Use only approved images with truthful descriptions.
 - Domain changes: update `siteOrigin` in `src/lib/seo.ts`, the production domain/redirect configuration and the check script's expected origin together.
 - Run `pnpm build:site` before publishing. `pnpm check:seo` can recheck an existing `dist` package.

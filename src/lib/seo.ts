@@ -37,7 +37,7 @@ export const seoPages = {
   home: { path: "/", title: "KHOJJ: an independent cultural studio", description: "Khojj is an independent cultural studio rooted in India, exploring food, art, space and storytelling through research, original projects and shared experiences." },
   about: { path: "/about/", title: "About Khojj", description: "What Khojj does and why: an independent cultural studio rooted in India, turning research into experiences through food, art, space and storytelling.", type: "AboutPage" },
   practice: { path: "/practice/", title: "Our practice", description: "Explore Khojj’s cultural practice: research, independent projects, brand dinners, gatherings and an artist collective." },
-  research: { path: "/research/", title: "Research", description: "Khojj’s ongoing cultural research into food, land, communities and materials, including Pokkali rice and the Kerala wetlands.", type: "CollectionPage" },
+  labs: { path: "/labs/", title: "Labs", description: "Khojj Labs: ongoing cultural research into food, land, communities and materials, including Pokkali rice and the Kerala wetlands.", type: "CollectionPage" },
   originals: { path: "/chapters/", title: "Originals", description: "Independent cultural projects by Khojj: Tideline, Broke Meals and Francis Itty Cora, tasted. Food, art, space and stories becoming shared experiences.", type: "CollectionPage" },
   gatherings: { path: "/gatherings/", title: "Gatherings", description: "Brand dinners and cultural gatherings by Khojj. Explore the work and collaborate on experiences shaped through food, art, space and conversation.", type: "CollectionPage" },
   collective: { path: "/artists/", title: "Collective", description: "Meet the artists in the Khojj collective and discover their work, practices and collaborations across photography, film, art and design.", type: "CollectionPage" },
@@ -81,8 +81,8 @@ export function projectSeo(project: Chapter): SeoPage {
 export function inquirySeo(inquiry: Inquiry): SeoPage {
   const image = inquiryCovers[inquiry.slug];
   return {
-    path: `/research/${inquiry.slug}/`, title: inquiry.title, description: inquiry.summary,
-    index: inquiry.searchIndexable !== false, parent: seoPages.research,
+    path: `/labs/${inquiry.slug}/`, title: inquiry.title, description: inquiry.summary,
+    index: inquiry.searchIndexable !== false, parent: seoPages.labs,
     image: image?.src, imageAlt: image?.alt,
   };
 }

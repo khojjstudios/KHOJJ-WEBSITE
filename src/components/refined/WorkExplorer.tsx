@@ -25,7 +25,7 @@ export function WorkExplorer({ projects }: { projects: Chapter[] }) {
         </div>
         <span className={s.previewLabel}>
           {project.city} /{" "}
-          {project.kind === "Inquiry" ? "RESEARCH" : project.kind.toUpperCase()}
+          {project.kind === "Inquiry" ? "LABS" : project.kind.toUpperCase()}
           <span>VIEW PROJECT ↗</span>
         </span>
       </Link>
@@ -43,7 +43,7 @@ export function WorkExplorer({ projects }: { projects: Chapter[] }) {
               <h3>{item.name}</h3>
               <p>
                 {item.kind === "Inquiry"
-                  ? "Research"
+                  ? "Labs"
                   : item.kind === "Gathering"
                     ? "Gathering"
                     : "Original"}{" "}

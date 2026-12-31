@@ -1,2 +1,11 @@
-/chapters/what-the-land-knows /research/pokkali-rice 301
+/chapters/what-the-land-knows /labs/pokkali-rice/ 301
+/chapters/what-the-land-knows/ /labs/pokkali-rice/ 301
 /chapters/elsewhere /gatherings/elsewhere 301
+/research /labs/ 301
+/research/ /labs/ 301
+/research/pokkali-rice /labs/pokkali-rice/ 301
+/research/pokkali-rice/ /labs/pokkali-rice/ 301
+/research/ferments /labs/ferments/ 301
+/research/ferments/ /labs/ferments/ 301
+/research/cacao-husk-plastics /labs/cacao-husk-plastics/ 301
+/research/cacao-husk-plastics/ /labs/cacao-husk-plastics/ 301

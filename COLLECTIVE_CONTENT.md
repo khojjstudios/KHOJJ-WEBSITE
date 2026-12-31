@@ -5,14 +5,14 @@ Plex Mono. All public indexes, reading pages, the homepage narrative, and
 Gatherings share that system. Fonts were supplied through the user's local
 font collection; web-use licensing must be checked before public deployment.
 
-## Research
+## Labs
 
 `src/lib/inquiries.ts` is the ongoing inquiry index. Each record generates its
-own `/research/[slug]` page and accepts field notes as the work develops.
+own `/labs/[slug]` page and accepts field notes as the work develops.
 The initial subjects are Pokkali rice, Ferments, and Cacao husk plastics.
 Do not add unprovided findings, scientific claims, dates, or collaborators.
 What the Land Knows is documentation within the Pokkali inquiry, rather than
-the entire Research section. The old project URL redirects there.
+the entire Labs section. The old project URL redirects there.
 
 ## Originals and Gatherings
 

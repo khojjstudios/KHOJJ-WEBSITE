@@ -32,7 +32,7 @@ export function ProjectArticle({slug}:{slug:string}) {
           ← Back to the index
         </Link>
         <p className={s.eyebrow}>
-          {project.kind === "Inquiry" ? "RESEARCH" : "CULTURAL EXPERIENCE"} /{" "}
+          {project.kind === "Inquiry" ? "LABS" : "CULTURAL EXPERIENCE"} /{" "}
           {project.city.toUpperCase()}
         </p>
         <h1 data-editorial-reveal="rise">{project.name}</h1>

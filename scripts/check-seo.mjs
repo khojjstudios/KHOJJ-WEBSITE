@@ -23,6 +23,7 @@ const titles = new Set();
 for (const url of urls) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, origin);
+  assert(!parsed.pathname.startsWith("/research"), `Legacy research URL in sitemap: ${url}`);
   assert(parsed.pathname.endsWith("/") && !parsed.search && !parsed.hash, `Unclean canonical: ${url}`);
   const html = await htmlAt(parsed.pathname);
   assert.deepEqual(canonical(html), [url], `Canonical mismatch: ${url}`);
@@ -47,9 +48,12 @@ for (const url of urls) {
   assert(nodes.some(node => node["@id"] === `${url}#page`), `Page entity missing: ${url}`);
   if (parsed.pathname !== "/") assert(nodes.some(node => node["@type"] === "BreadcrumbList"), `Breadcrumb missing: ${url}`);
   assert(/<h1\b/.test(html), `Missing page heading: ${url}`);
+  for (const link of tags(html, "a")) {
+    assert(!link.href?.startsWith("/research"), `Outdated research link on ${url}: ${link.href}`);
+  }
 }
 
-for (const path of ["/research/ferments/", "/research/cacao-husk-plastics/"]) {
+for (const path of ["/labs/ferments/", "/labs/cacao-husk-plastics/"]) {
   assert(!urls.includes(`${origin}${path}`));
   assert(meta(await htmlAt(path), "robots")?.includes("noindex"), `Holding page should be noindex: ${path}`);
 }
@@ -62,3 +66,12 @@ assert(/User-Agent: \*/i.test(robots) && /Allow: \/(?:\s|$)/i.test(robots));
 assert(!/Disallow: \/(?:\s|$)/i.test(robots), "Public crawling accidentally blocked");
 assert((await htmlAt("/")).includes("Khojj is an independent cultural studio rooted in India."), "Studio answer missing from static HTML");
 console.log(`SEO checks passed: ${urls.length} canonical pages, unique metadata, share images, structured data, sitemap and robots.`);
+
+const redirects = (await readFile(join(directory, "_redirects"), "utf8"))
+  .trim().split(/\n/).map(line => line.trim().split(/\s+/));
+for (const suffix of ["", "/pokkali-rice", "/ferments", "/cacao-husk-plastics"]) {
+  for (const source of [`/research${suffix}`, `/research${suffix}/`]) {
+    assert(redirects.some(([from, to, status]) => from === source && to === `/labs${suffix}/` && status === "301"), `Labs redirect missing: ${source}`);
+  }
+}
+console.log("Labs migration checks passed: legacy redirects and current internal links.");

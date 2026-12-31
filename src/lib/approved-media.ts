@@ -73,7 +73,7 @@ export const homepagePhotos: (ApprovedPhoto & {
 })[] = [{
   ...pokkaliPhotos.fields,
   position: "center 58%",
-  href: "/research/pokkali-rice",
+  href: "/labs/pokkali-rice",
   caption: "POKKALI RICE / FROM THE FIELD",
   linkLabel: "EXPLORE THE INQUIRY",
 }];

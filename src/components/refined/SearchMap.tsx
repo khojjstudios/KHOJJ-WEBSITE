@@ -63,7 +63,7 @@ export function SearchMap() {
         <span className="ed-label">04 / FOLLOW YOUR CURIOSITY</span>
         <h2 id="explore-title">ALWAYS<br />IN SEARCH.</h2><span className="ed-search-emblem" aria-hidden="true" />
         <p>{searching ? "Move the eye through the open space. Each glimpse reveals a different part of Khojj." : "Choose a direction to explore the practice."}</p>
-        <p className="ed-map-preview">{selected?.description ?? "Research. Original ideas. Shared experiences. Different ways into the same practice."}</p>
+        <p className="ed-map-preview">{selected?.description ?? "Labs. Original ideas. Shared experiences. Different ways into the same practice."}</p>
       </div>
       <div ref={field} className="ed-search-field" data-view="search" data-searching={searching} data-pointer="false" aria-label="Explore the Khojj map" onPointerMove={move} onPointerLeave={() => {
         pointer.current = null;

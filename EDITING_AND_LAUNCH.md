@@ -24,7 +24,7 @@ the GitHub deployment checks.
 | Intro eye and timing | `src/components/refined/EyeEntrance.tsx` |
 | About Khojj | `src/app/about/page.tsx` |
 | Say hello / postbox | `src/app/contact/page.tsx` |
-| Research entries | `src/lib/inquiries.ts` |
+| Labs entries | `src/lib/inquiries.ts` |
 | Artist works / portraits | `src/lib/artist-work.ts`, `src/lib/collective-portraits.ts` |
 
 Add optimized photographs to `public/images/` and films to `public/videos/`.

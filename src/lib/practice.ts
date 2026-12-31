@@ -23,13 +23,13 @@ export const practiceAreas: PracticeArea[] = [
   {
     id: "research",
     number: "01",
-    name: "Research",
+    name: "Labs",
     definition: "Culture, communities, and knowledge.",
     description:
       "We study cultural practices, local knowledge, and the people who carry them. The research becomes films, publications, archives, and new questions.",
     detail: "KNOWLEDGE / PEOPLE / PLACE",
-    href: "/research",
-    link: "EXPLORE THE RESEARCH",
+    href: "/labs",
+    link: "EXPLORE THE LABS",
     illustration: "pokkali-rice",
     image: null,
   },

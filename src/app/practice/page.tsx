@@ -17,7 +17,7 @@ export default function Practice() {
           <em>PRACTICE.</em>
         </h1>
         <p>
-          Research. Originals. Gatherings. Collective.
+          Labs. Originals. Gatherings. Collective.
           <br />
           The question determines the form.
         </p>

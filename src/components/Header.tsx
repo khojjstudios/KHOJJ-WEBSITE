@@ -6,7 +6,7 @@ import { site } from "@/lib/content";
 import s from "./refined/header.module.css";
 
 const links = [
-  { href: "/research", label: "Research" },
+  { href: "/labs", label: "Labs" },
   { href: "/chapters", label: "Originals" },
   { href: "/gatherings", label: "Gatherings" },
   { href: "/artists", label: "Collective" },

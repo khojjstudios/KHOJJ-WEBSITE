@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(projectCovers[project.slug] ? { images: [absoluteUrl(projectCovers[project.slug]!.src)] } : {}),
     })),
     ...inquiries.filter(inquiry => inquiry.searchIndexable !== false).map(inquiry => ({
-      url: canonicalUrl(`/research/${inquiry.slug}/`),
+      url: canonicalUrl(`/labs/${inquiry.slug}/`),
       ...(inquiryCovers[inquiry.slug] ? { images: [absoluteUrl(inquiryCovers[inquiry.slug]!.src)] } : {}),
     })),
     ...artists.map(artist => ({ url: canonicalUrl(`/artists/${artist.handle}/`) })),
