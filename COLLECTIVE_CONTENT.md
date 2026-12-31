@@ -124,7 +124,7 @@ membership system, inbox, credentials, or email provider was introduced.
 The Khojj homepage map and practice heading use the multilingual Awara wordmark,
 now carried through Awara’s doorway, header, welcome, story headings, artist cards,
 postbox heading and footer. English, Hindi, Malayalam, Bengali, and Tamil crossfade every
-3.2 seconds in one fixed frame. The motion toggle returns it to English;
+2.2 seconds in one fixed frame. The motion toggle returns it to English;
 off-screen and background-tab instances pause. Screen readers get one stable
 Awara heading. Fonts are self-hosted; the Noto wordmark subsets and their open
 licenses are in `src/app/fonts/awara/`.

@@ -32,7 +32,7 @@ export function AwaraWordmark({ compact = false, className = "" }: { compact?: b
     let timer: ReturnType<typeof setInterval> | undefined;
     const sync = () => {
       if (inView && document.visibilityState === "visible") {
-        timer ??= setInterval(() => setActive(index => (index + 1) % scripts.length), 3200);
+        timer ??= setInterval(() => setActive(index => (index + 1) % scripts.length), 2200);
       } else {
         clearInterval(timer);
         timer = undefined;
