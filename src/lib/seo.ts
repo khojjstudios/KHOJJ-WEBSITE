@@ -40,9 +40,9 @@ export const seoPages = {
   labs: { path: "/labs/", title: "Labs", description: "Khojj Labs: ongoing cultural research into food, land, communities and materials, including Pokkali rice and the Kerala wetlands.", type: "CollectionPage" },
   originals: { path: "/chapters/", title: "Originals", description: "Independent cultural projects by Khojj: Tideline, Broke Meals and Francis Itty Cora, tasted. Food, art, space and stories becoming shared experiences.", type: "CollectionPage" },
   gatherings: { path: "/gatherings/", title: "Gatherings", description: "Brand dinners and cultural gatherings by Khojj. Explore the work and collaborate on experiences shaped through food, art, space and conversation.", type: "CollectionPage" },
-  awara: { path: "/awara/", title: "Awara", description: "Awara is a creative collective taking shape through Khojj, rethinking how artists work together and how culture is experienced. Meet the people and find your place.", type: "CollectionPage" },
+  awara: { path: "/awara/", title: "Awara", description: "Awara brings people together through cultural gatherings and project collaborations. Come along, explore open calls, and meet the people who have worked with Khojj.", type: "CollectionPage" },
   awaraNote: { path: "/awara/note/", title: "Leave Awara a note", description: "Write to Awara, Khojj’s artist community. Share a project, a collaboration, an unfinished idea or just a hello through our postbox.", type: "ContactPage", parent: { path: "/awara/", title: "Awara" } },
-  awaraApply: { path: "/awara/apply/", title: "Be an Awara", description: "Apply to Awara, the creative collective taking shape through Khojj. Share your practice, what you have tried, and what you would like to build together. Applications are private.", type: "ContactPage", parent: { path: "/awara/", title: "Awara" } },
+  awaraApply: { path: "/awara/apply/", title: "Be an Awara", description: "Open calls for Awara projects and gatherings through Khojj. Find the brief, roles, time commitment and application when a project needs people. Submissions are private.", type: "ContactPage", parent: { path: "/awara/", title: "Awara" } },
   contact: { path: "/contact/", title: "Say hello", description: "Contact Khojj about a project, collaboration or cultural gathering. Email fromkhojj@gmail.com or find @fromkhojj on Instagram.", type: "ContactPage" },
   collaborate: { path: "/sit-with-us/", title: "Collaborate", description: "Work with Khojj on cultural research, creative collaborations, brand dinners, gatherings and production." },
   press: { path: "/press/", title: "Press", description: "Selected coverage of Khojj, Tideline and What the Land Knows, and conversations about the ideas behind the practice.", type: "CollectionPage" },
@@ -92,7 +92,7 @@ export function inquirySeo(inquiry: Inquiry): SeoPage {
 export function artistSeo(artist: Artist): SeoPage {
   return {
     path: `/awara/people/${artist.handle}/`, title: artist.name,
-    description: artist.bio ?? `${artist.name} is part of Awara, the creative collective taking shape through Khojj. Meet the people and explore the practice.`,
+    description: artist.bio ?? `${artist.name} has worked with Khojj. Explore the people and practices behind the shared work in Awara’s collaboration archive.`,
     parent: seoPages.awara,
   };
 }

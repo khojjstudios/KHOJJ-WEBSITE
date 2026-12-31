@@ -113,8 +113,11 @@ until a visitor explicitly submits a note or application. The Broke Meals room h
 Old `/artists/` index/profile URLs permanently redirect to the new destinations.
 The intention is to change how the creative industry works and how culture is
 experienced, beginning with shared opportunities, different voices, and artists
-helping shape the work. `/awara/apply/` now accepts private applications through
-the existing Cloudflare-to-Gmail service. Native nested scrolling keeps the
+helping shape the work. The two entry paths are Come along (gatherings) and
+Make with us (specific project calls); participation can move between them.
+No WhatsApp has been created, per the user’s latest instruction. `/awara/apply/`
+is closed between real calls; when active, it delivers privately through the
+existing Cloudflare-to-Gmail service. Native nested scrolling keeps the
 whole artist list accessible. See `AWARA_APPLICATIONS.md` for review and privacy.
 Internal style/data filenames may still say `collective` for continuity.
 
@@ -142,6 +145,8 @@ portraits, projects and social links await supplied details. `Artist.instagram`
 is an explicit verified URL; never derive a social account from an internal
 `handle`. Rows are generated in groups of three and repeat the existing colour,
 tilt and hanging-distance patterns, with responsive one/two/three-card layouts.
+The user confirmed that all 17 have worked with Khojj. The section is now
+Made together, a collaboration archive rather than a community membership list.
 
 Artist work lives in `src/lib/artist-work.ts`. Published entries appear in the
 selected artist's gallery. No sample artworks or fake artist portraits exist.

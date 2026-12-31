@@ -1,9 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { handleAwaraApplication } from "./index.ts";
-import { awaraAvailability, awaraQuestions } from "../src/lib/awara-application.mjs";
+import worker, { handleAwaraApplication as handleApplication } from "./index.ts";
+import { awaraAvailability, awaraQuestions, awaraOpenCall, isAwaraCallOpen } from "../src/lib/awara-application.mjs";
+
+const testCall = { id: "synthetic-call-only", title: "Synthetic project brief", summary: "Synthetic test brief, not a public opportunity.", roles: ["Test collaborator"], when: "Synthetic test dates", where: "Synthetic location", support: "Synthetic terms for tests only", closesAt: "2099-12-31T23:59:00Z" };
+const handleAwaraApplication = (request, env) => handleApplication(request, env, testCall);
 
 const applicant = {
+  callId: testCall.id,
   name: "Example Applicant", email: "applicant@example.com", practice: "Photography and small publications",
   workLink: "https://example.com/work", availability: awaraAvailability[0], consent: true,
   made: "I made a small publication with a friend. I photographed the market, edited the sequence, and printed ten copies.",
@@ -40,7 +44,7 @@ function verification(t, value = { success: true, hostname: "fromkhojj.com", act
 test("applications are delivered privately to the fixed Gmail with all questions and a safe reply address", async t => {
   const fetch = verification(t);
   const { env, sent } = environment();
-  const response = await worker.fetch(request(), env);
+  const response = await handleAwaraApplication(request(), env);
   assert.equal(response.status, 202);
   const receipt = await response.json();
   assert.equal(receipt.ok, true);
@@ -48,7 +52,9 @@ test("applications are delivered privately to the fixed Gmail with all questions
   assert.equal(sent[0].to, "fromkhojj@gmail.com");
   assert.equal(sent[0].replyTo, applicant.email);
   assert.equal(sent[0].from.email, "postbox@letters.fromkhojj.com");
-  assert.equal(sent[0].subject, "Be an Awara — new application");
+  assert.match(sent[0].subject, /^Awara application — Synthetic project brief \[[0-9A-F]{8}\]$/);
+  assert(sent[0].text.includes(`Open call: ${testCall.title}`));
+  assert(sent[0].text.includes(`Call reference: ${testCall.id}`));
   for (const question of awaraQuestions) {
     assert(sent[0].text.includes(question.title));
     assert(sent[0].text.includes(applicant[question.id]));
@@ -153,4 +159,37 @@ test("mail failures never claim delivery or log the applicant’s information", 
   assert(!logged.includes(applicant.email));
   assert(!logged.includes(applicant.name));
   assert(!logged.includes(applicant.made));
+});
+
+test("no active project means the deployed application endpoint refuses submissions before processing answers", async t => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw new Error("closed calls must not verify"); });
+  const { env, sent } = environment();
+  const response = await handleApplication(request(), env, null);
+  assert.equal(response.status, 410);
+  assert.equal((await response.json()).ok, false);
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(sent.length, 0);
+  const stale = await worker.fetch(request({ ...applicant, callId: `${awaraOpenCall?.id ?? "none"}--stale-test` }), env);
+  assert.equal(stale.status, isAwaraCallOpen(awaraOpenCall) ? 409 : 410);
+});
+
+test("closed, expired or incomplete briefs fail closed; stale form IDs cannot apply to a different project", async t => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => { throw new Error("must not verify a closed or stale call"); });
+  const { env, sent } = environment();
+  for (const call of [null, { ...testCall, closesAt: "2000-01-01T00:00:00Z" }, { ...testCall, roles: [] }, { ...testCall, support: "" }, { ...testCall, closesAt: "2099-12-31T23:59:00" }]) {
+    assert.equal((await handleApplication(request(), env, call)).status, 410);
+  }
+  assert.equal(isAwaraCallOpen(testCall, Date.parse(testCall.closesAt)), false);
+  assert.equal((await handleApplication(request({ ...applicant, callId: "old-call" }), env, testCall)).status, 409);
+  assert.equal((await handleApplication(request({ ...applicant, callId: undefined }), env, testCall)).status, 409);
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(sent.length, 0);
+});
+
+test("separate applications get distinct email subjects to prevent mixing applicants into one thread", async t => {
+  verification(t);
+  const { env, sent } = environment();
+  assert.equal((await handleAwaraApplication(request(), env)).status, 202);
+  assert.equal((await handleAwaraApplication(request(), env)).status, 202);
+  assert.notEqual(sent[0].subject, sent[1].subject);
 });

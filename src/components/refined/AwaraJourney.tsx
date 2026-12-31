@@ -12,8 +12,8 @@ const stops: { id: AwaraScene; label: string; question: string }[] = [
   { id: "welcome", label: "Welcome", question: "Your welcome" },
   { id: "what", label: "Awara", question: "What is Awara?" },
   { id: "why", label: "Why", question: "Why does Awara exist?" },
-  { id: "join", label: "Join us", question: "Be an Awara" },
-  { id: "people", label: "The people", question: "Who’s part of Awara?" },
+  { id: "join", label: "Find your way", question: "Be an Awara" },
+  { id: "people", label: "Made together", question: "Who’s worked with Khojj?" },
 ];
 const query = "(hover: hover) and (pointer: fine) and (min-width: 801px)";
 function subscribe(update: () => void) { const media = matchMedia(query); media.addEventListener("change", update); return () => media.removeEventListener("change", update); }
@@ -75,8 +75,8 @@ export function AwaraJourney({ children }: { children: ReactNode }) {
           <h2 id="awara-idea-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}><AwaraWordmark className={s.sceneWordmark} /><span>A COLLECTIVE<br />IN THE MAKING.</span></h2>
           <div className={s.storyCopy}>
             <p className={s.aside}>Let’s start here, {name}.</p>
-            <p>We’re building a collective of artists, makers, and curious minds through Khojj.</p>
-            <p>Different practices, shared possibilities. A place to find your people, make things together, and have a voice in what we build next.</p>
+            <p>Awara brings together people who want to experience culture and people who want to help make it.</p>
+            <p>Come for a gathering, stay in the conversation, or bring your practice into a shared project. Curiosity is a good place to begin.</p>
             <button type="button" className={s.nextText} onClick={() => walkTo("why")}>LET US TELL YOU WHY <span aria-hidden="true">↗</span></button>
           </div>
         </div>
@@ -90,8 +90,8 @@ export function AwaraJourney({ children }: { children: ReactNode }) {
           <div className={s.storyCopy}>
             <p className={s.aside}>Here’s what matters to us, {name}.</p>
             <p>We want to change how the creative industry works, and how culture is experienced.</p>
-            <p>That starts with how we work together: sharing opportunities, making space for different voices, and bringing artists into the conversation from the beginning.</p>
-            <p>From a meal to a film to a gathering, we want culture to be something people can step into, question, and help shape.</p>
+            <p>That starts with making room for different voices—in the room, around an idea, and in the decisions behind the work.</p>
+            <p>We want people to bring ideas as well as join them. Project collaborations begin with a clear brief and an agreement about roles, credit, payment or expenses, and how the work will be used.</p>
             <button type="button" className={s.nextText} onClick={() => walkTo("join")}>THERE’S A PLACE FOR YOU, TOO <span aria-hidden="true">↗</span></button>
           </div>
         </div>
@@ -99,27 +99,30 @@ export function AwaraJourney({ children }: { children: ReactNode }) {
 
       <section id="be-an-awara" className={`${s.panel} ${s.story}`} data-lenis-prevent data-scene="join" data-active={scene === "join"} aria-hidden={scene !== "join"} inert={scene !== "join"} aria-labelledby="awara-join-title">
         <div className={s.chapterLabel}><span>03 / AN OPEN INVITATION</span><span className={s.smallEye} aria-hidden="true" /></div>
-        <div className={s.storyGrid}>
+        <div className={s.joinIntro}>
           <h2 id="awara-join-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>BE AN<br /><AwaraWordmark className={s.joinWordmark} /></h2>
           <div className={s.storyCopy}>
-            <p className={s.aside}>Maybe this is your kind of company, {name}.</p>
-            <p>Bring your practice, your questions, and the things you haven’t figured out yet.</p>
-            <p>We’re building Awara with people who want to make things together and help shape what comes next. If that sounds like you, we’d love for you to be part of it.</p>
-            <div className={s.applicationNotice}><Link href="/awara/apply/">APPLY TO AWARA <span aria-hidden="true">↗</span></Link><small>A FEW HONEST ANSWERS. PRIVATELY TO KHOJJ.</small></div>
-            <button type="button" className={s.nextText} onClick={() => walkTo("people")}>COME MEET EVERYONE <span aria-hidden="true">↗</span></button>
+            <p className={s.aside}>Find your way in, {name}.</p>
+            <p>Come for what moves you. Bring what you’re curious about. There’s more than one way to be part of this.</p>
           </div>
         </div>
+        <div className={s.ways}>
+          <article><span className={s.eyebrow}>FOR THE SHARED EXPERIENCE.</span><h3>COME ALONG.</h3><p>Gatherings, food, art, and the conversations around them. You don’t need a portfolio or a promise to work to be here.</p><Link href="/gatherings/">EXPLORE GATHERINGS <span aria-hidden="true">↗</span></Link></article>
+          <article><span className={s.eyebrow}>FOR SOMETHING WE COULD MAKE.</span><h3>MAKE WITH US.</h3><p>Join a small team around a real project. Open calls share the brief, roles, commitment, and payment or expenses before you apply.</p><Link href="/awara/apply/">SEE OPEN CALLS <span aria-hidden="true">↗</span></Link></article>
+        </div>
+        <p className={s.sharedPath}>Choose what feels right now. You can move between both.</p>
+        <button type="button" className={s.nextText} onClick={() => walkTo("people")}>COME MEET THE PEOPLE BEHIND THE WORK <span aria-hidden="true">↗</span></button>
       </section>
 
       <section id="people" className={`${s.panel} ${s.people}`} data-lenis-prevent data-scene="people" data-active={scene === "people"} aria-hidden={scene !== "people"} inert={scene !== "people"} aria-labelledby="awara-people-title">
-        <div className={s.chapterLabel}><span>04 / WHO’S PART OF AWARA?</span><span className={s.smallEye} aria-hidden="true" /></div>
+        <div className={s.chapterLabel}><span>04 / THE COLLABORATION ARCHIVE</span><span className={s.smallEye} aria-hidden="true" /></div>
         <div className={s.peopleIntro}>
-          <h2 id="awara-people-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>COME MEET<br /><span>EVERYONE.</span></h2>
-          <div><p className={s.aside}>Now for the introductions, {name}.</p><p>Choose someone who catches your curiosity. Meet the person, follow their practice, and see what they’re working on.</p></div>
+          <h2 id="awara-people-title" data-awara-focus tabIndex={-1} className={s.sceneTitle}>MADE<br /><span>TOGETHER.</span></h2>
+          <div><p className={s.aside}>The people behind the work, {name}.</p><p>People who have worked with Khojj, and the practices they bring. Meet the collaborators and explore the work we’ve shared.</p></div>
         </div>
         <p className={s.peopleScroll}>SCROLL TO MEET THE PEOPLE <span aria-hidden="true">↓</span></p>
         {children}
-        <button type="button" className={s.returnInvite} onClick={() => walkTo("join")}>YOUR PLACE IN AWARA <span aria-hidden="true">↗</span></button>
+        <button type="button" className={s.returnInvite} onClick={() => walkTo("join")}>FIND YOUR WAY INTO AWARA <span aria-hidden="true">↗</span></button>
       </section>
     </div>
 

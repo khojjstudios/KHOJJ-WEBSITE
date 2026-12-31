@@ -5,12 +5,33 @@ Its public questions are shared between the interface and server in
 `src/lib/awara-application.mjs`. Edit those questions and limits together there.
 The page uses the existing name doorway and multilingual wordmark.
 
+## Open only around a real project
+
+There is no standing work or membership intake. `awaraOpenCall` is currently
+`null`, so the page shows “between open calls” and the server rejects all
+application attempts with 410 before reading the body, verifying a bot token,
+or sending email. Changing or caching the browser page cannot reopen it.
+
+To open a call, supply the approved real project’s id, title, brief, roles,
+dates/commitment, location, payment/expenses arrangement, and an ISO deadline
+with timezone in `src/lib/awara-application.mjs`, then deploy. Empty/incomplete
+briefs and past deadlines remain closed. The server enforces the deadline on
+every request. The client also disables sending at expiry and preserves any
+draft answers for copying. Redeploy with `null` to close a call early and show
+the closed page immediately. After a deadline, redeploy to update static copy;
+the server already blocks expired calls without waiting for that deployment.
+
+Each form submits the active call id. A stale form cannot accidentally apply
+to the next project. Tests supply synthetic briefs internally; requests cannot
+override the call, its details, or deadline.
+
 ## What applicants share
 
 - Name, reply email, a short description of their practice, and realistic availability.
 - Four short answers: something they made and their role; a difficult moment
-  and their response; what they would give and receive; a small shared idea
-  and a realistic first step.
+  and their response; fit/support needs for the actual project; and what they
+  would clarify before beginning. There is no request to produce speculative
+  work or a finished pitch for the application.
 - An optional work link. A polished portfolio, CV, attachments and social
   following are not required. The server never fetches submitted links.
 - An unchecked, required acknowledgement allowing Khojj to read the application
@@ -19,7 +40,9 @@ The page uses the existing name doorway and multilingual wordmark.
 ## Privacy and delivery
 
 `POST /api/awara-apply` sends plain text only to **fromkhojj@gmail.com**, with the
-fixed subject **Be an Awara — new application**. The verified sender remains
+subject **Awara application — [project title] [unique reference]** so different
+applicants are not merged into one Gmail thread. Call details come from trusted
+site configuration, not the request. The verified sender remains
 `postbox@letters.fromkhojj.com`; the validated applicant email is Reply-To.
 The existing Cloudflare email binding, secret and rate limits are reused.
 There is no new account, service, database or applicant directory.
@@ -41,6 +64,8 @@ Applicants can ask for deletion by emailing Khojj. Handle those requests in
 Gmail, and do not copy application content into the public repository, issues,
 or artist pages. Publishing an artist profile remains a separate conversation.
 There is no automatic approval, public profile creation or marketing signup.
+The general note postbox remains a separate contact form, not an application
+or a promise of membership. No WhatsApp integration has been created.
 
 ## Review as people
 
@@ -67,3 +92,7 @@ tokens are not valid here. Failures do not send an email or expose the answers.
 Use clearly marked synthetic data for a live check, never real applicants’
 answers in test fixtures or screenshots. Never save Turnstile tokens or private
 credentials into the repository.
+
+The initial live synthetic application was accepted by the Cloudflare email
+binding and found in the Gmail mailbox addressed to fromkhojj@gmail.com before
+the event-only policy was enabled. No real applicant’s information was used.

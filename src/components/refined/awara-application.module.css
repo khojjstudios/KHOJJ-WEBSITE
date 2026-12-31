@@ -41,6 +41,17 @@
 .receipt h2 { outline: none; margin: 20px 0 30px; font: 400 clamp(42px,6vw,80px)/1.1 var(--font-awara-display),var(--sans); }
 .receipt p { max-width: 600px; margin: 20px 0; color: #c9c8bc; font: 17px/1.8 var(--sans); }
 .receipt a { margin-top: 15px; }
+.closed, .callBrief { max-width: 850px; margin: 50px auto 0; padding: 30px 0; }
+.closed h2 { font: 400 clamp(40px,5vw,70px)/1.1 var(--font-awara-display),var(--sans); margin: 20px 0; }
+.closed p, .callBrief > p { color: #c9c8bc; font: 17px/1.8 var(--sans); max-width: 600px; }
+.closed a { display: inline-flex; align-items: center; gap: 35px; min-height: 55px; color: #efaa9d; font: 11px/1.7 var(--mono); margin-top: 25px; border-bottom: 1px solid #efaa9d; }
+.closed a > span { font: 25px/1 var(--sans); }
+.callBrief { border-bottom: 1px solid #f1ede333; }
+.callBrief h2 { font: 400 clamp(38px,5vw,65px)/1.15 var(--font-awara-display),var(--sans); margin: 20px 0; }
+.callBrief dl { margin: 30px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.callBrief dt { color: #efaa9d; font: 9px/1.8 var(--mono); margin-bottom: 8px; }
+.callBrief dd { color: #f1ede3; font: 16px/1.8 var(--sans); }
+.callBrief > .callNote { font-size: 13px; color: #aaa99a; }
 @media(max-width:750px) {
   .page { padding: 25px 20px 55px; }
   .back { margin-bottom: 25px; }
@@ -57,4 +68,5 @@
   .sendRow p { font-size: 10px; }
   .sendRow button { width: 100%; }
   .form label .count { font-size: 8px; }
+  .callBrief dl { grid-template-columns: 1fr; }
 }

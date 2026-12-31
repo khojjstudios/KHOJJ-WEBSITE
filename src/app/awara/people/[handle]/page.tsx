@@ -85,12 +85,12 @@ async function ArtistContent({
                   .slice(0, 2)
                   .join("")}
               </span>
-              <span className={s.portraitNote}>PART OF AWARA</span>
+              <span className={s.portraitNote}>WORKED WITH KHOJJ</span>
             </>
           )}
         </div>
         <div>
-          <p className={s.role}>{artist.role ?? "Part of Awara"}</p>
+          <p className={s.role}>{artist.role ?? "Worked with Khojj"}</p>
           <h1 data-editorial-reveal="rise">{artist.name}</h1>
           {artist.bio && <p className={s.bio}>{artist.bio}</p>}
           <div className={s.links}>

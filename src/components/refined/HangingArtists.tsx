@@ -82,7 +82,7 @@ export function HangingArtists({ club = false }: { club?: boolean }) {
                       </span>
                       <h2>{artist.name}</h2>
                       <div>
-                        <p>{artist.role ?? "Part of Awara"}</p>
+                        <p>{artist.role ?? "Worked with Khojj"}</p>
                         <span className={s.arrow} aria-hidden="true">
                           ↗
                         </span>

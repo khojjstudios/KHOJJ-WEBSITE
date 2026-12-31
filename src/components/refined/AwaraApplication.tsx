@@ -2,27 +2,35 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "@/components/motion/TransitionLink";
-import { awaraAvailability, awaraQuestions } from "@/lib/awara-application.mjs";
+import { awaraAvailability, awaraQuestions, awaraOpenCall, isAwaraCallOpen } from "@/lib/awara-application.mjs";
 import { useAwaraGuest } from "./AwaraGuest";
 import { ApplicationSecurity } from "./ApplicationSecurity";
 import s from "./awara-application.module.css";
 
-export function AwaraApplication({ siteKey }: { siteKey: string }) {
+export function AwaraApplication({ siteKey, call }: { siteKey: string; call: NonNullable<typeof awaraOpenCall> }) {
   const { name, walkTo } = useAwaraGuest();
   const [token, setToken] = useState("");
   const [resetKey, setResetKey] = useState(0);
   const [state, setState] = useState<"writing" | "sending" | "sent" | "error">("writing");
   const [status, setStatus] = useState("");
   const [securityStatus, setSecurityStatus] = useState("");
+  const [closed, setClosed] = useState(false);
   const [counts, setCounts] = useState<Record<string, number>>({});
   const posting = useRef(false);
   const form = useRef<HTMLFormElement>(null);
   const receipt = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (state === "sent") receipt.current?.focus(); }, [state]);
+  useEffect(() => {
+    const check = () => setClosed(!isAwaraCallOpen(call));
+    check();
+    const timer = setInterval(check, 15_000);
+    return () => clearInterval(timer);
+  }, [call]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (posting.current) return;
+    if (!isAwaraCallOpen(call)) { setClosed(true); return; }
     if (!token) { setStatus("Please let the security check finish, then send your application."); return; }
     const data = new FormData(event.currentTarget);
     const values = Object.fromEntries(["name", "email", "practice", "workLink", "availability", "website", ...awaraQuestions.map(question => question.id)].map(id => [id, data.get(id)]));
@@ -31,7 +39,7 @@ export function AwaraApplication({ siteKey }: { siteKey: string }) {
     try {
       const result = await fetch("/api/awara-apply", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, consent: data.get("consent") === "on", token }),
+        body: JSON.stringify({ ...values, callId: call.id, consent: data.get("consent") === "on", token }),
         signal: AbortSignal.timeout(20_000),
       });
       const received = await result.json().catch(() => null) as { ok?: boolean; message?: string } | null;
@@ -50,7 +58,7 @@ export function AwaraApplication({ siteKey }: { siteKey: string }) {
   if (state === "sent") return <section className={s.receipt} aria-labelledby="application-receipt">
     <span className={s.eyebrow}>A BEGINNING, PERHAPS.</span>
     <h2 id="application-receipt" ref={receipt} tabIndex={-1}>THANK YOU FOR<br />LETTING US IN.</h2>
-    <p>{status}</p><p>We’ll read it as people, and write to the email you shared if we’d like to continue the conversation. Applying doesn’t automatically make you a member.</p>
+    <p>{status}</p><p>We’ll review it for {call.title} and write to the email you shared if we’d like to continue the conversation. Applying doesn’t guarantee a place on the project or paid work.</p>
     <Link href="/awara/" onClick={() => walkTo("people")}>COME MEET THE PEOPLE <span aria-hidden="true">↗</span></Link>
   </section>;
 
@@ -87,8 +95,8 @@ export function AwaraApplication({ siteKey }: { siteKey: string }) {
     <label className={s.consent}><input type="checkbox" name="consent" required disabled={state === "sending"} aria-describedby="awara-application-privacy" /><span>I’m happy for Khojj to read this application and contact me about Awara. I understand this won’t be published as my artist profile.</span></label>
     <div className={s.honeypot} aria-hidden="true"><label>Leave this field blank<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <ApplicationSecurity siteKey={siteKey} resetKey={resetKey} onToken={setToken} onStatus={setSecurityStatus} />
-    <div className={s.sendRow}><p>A real person reads this.<br />A conversation comes next.</p><button type="submit" disabled={state === "sending" || !token || !siteKey}>{state === "sending" ? "SENDING…" : "SEND MY APPLICATION"}<span aria-hidden="true">↗</span></button></div>
-    <p className={s.status} role="status" aria-live="polite">{status || securityStatus || (!siteKey ? "Applications are temporarily resting. Please email us instead." : "")}</p>
+    <div className={s.sendRow}><p>Reviewed for this project.<br />We’ll write if there’s a fit.</p><button type="submit" disabled={closed || state === "sending" || !token || !siteKey}>{closed ? "THIS CALL HAS CLOSED" : state === "sending" ? "SENDING…" : "SEND MY APPLICATION"}<span aria-hidden="true">↗</span></button></div>
+    <p className={s.status} role="status" aria-live="polite">{closed ? "This call has closed. Your answers haven’t been sent; you can still copy them from the form." : status || securityStatus || (!siteKey ? "Applications are temporarily resting. Please email us instead." : "")}</p>
     <noscript><p className={s.status}>Please enable JavaScript to send this form, or write to fromkhojj@gmail.com.</p></noscript>
   </form>;
 }

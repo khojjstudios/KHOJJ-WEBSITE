@@ -1,4 +1,6 @@
-import { awaraAvailability, awaraQuestions } from "../src/lib/awara-application.mjs";
+import { awaraAvailability, awaraQuestions, awaraOpenCall, isAwaraCallOpen } from "../src/lib/awara-application.mjs";
+
+type AwaraCall = NonNullable<typeof awaraOpenCall>;
 
 type RateLimiter = { limit(input: { key: string }): Promise<{ success: boolean }> };
 type OutgoingNote = {
@@ -52,12 +54,13 @@ async function readBoundedJson(request: Request, limit = maxBytes): Promise<unkn
   return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
 }
 
-async function handleSubmission(request: Request, env: PostboxEnv, application: boolean): Promise<Response> {
+async function handleSubmission(request: Request, env: PostboxEnv, application: boolean, call: AwaraCall | null = null): Promise<Response> {
   if (request.method !== "POST") return reply(405, "Please use the form to send a message.", false, { Allow: "POST" });
   if (request.headers.get("origin") !== origin) return reply(403, "Please use the postbox on fromkhojj.com.");
   const fetchSite = request.headers.get("sec-fetch-site");
   if (fetchSite && fetchSite !== "same-origin") return reply(403, "Please use the postbox on fromkhojj.com.");
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") ?? "")) return reply(415, "Please use the note form.");
+  if (application && !isAwaraCallOpen(call)) return reply(410, "Awara applications open around specific projects. There isn’t an open call right now, so nothing has been sent.");
   if (!env.POSTBOX_EMAIL || !env.TURNSTILE_SECRET || !env.POSTBOX_IP_LIMIT || !env.POSTBOX_SITE_LIMIT) {
     return reply(503, "The postbox is resting. Please email fromkhojj@gmail.com for now.");
   }
@@ -87,8 +90,9 @@ async function handleSubmission(request: Request, env: PostboxEnv, application: 
   if (senderEmail && !validReplyAddress(senderEmail)) return reply(400, "Please check your email address.");
   const invalidText = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
   if (application) {
-    const allowed = new Set(["name", "email", "practice", "workLink", "availability", "consent", "website", "token", ...awaraQuestions.map(question => question.id)]);
+    const allowed = new Set(["callId", "name", "email", "practice", "workLink", "availability", "consent", "website", "token", ...awaraQuestions.map(question => question.id)]);
     if (Object.keys(fields).some(key => !allowed.has(key))) return reply(400, "Please use the Awara application form.");
+    if (!call || fields.callId !== call.id) return reply(409, "This application belongs to a different call. Please open the current Awara brief before applying.");
     if (!senderName || !senderEmail) return reply(400, "Please share your name and a reply email.");
     if (fields.consent !== true) return reply(400, "Please confirm that Khojj can read your application and write back.");
     const { practice, availability, workLink = "" } = fields;
@@ -107,7 +111,7 @@ async function handleSubmission(request: Request, env: PostboxEnv, application: 
       if (typeof answer !== "string" || answer.trim().length < question.minLength || answer.trim().length > question.maxLength || invalidText.test(answer)) return reply(400, `Question ${question.number}: please write between ${question.minLength} and ${question.maxLength} characters.`);
       answers.push(`${question.number}. ${question.title}\n${answer.trim()}`);
     }
-    note = `BE AN AWARA — PRIVATE APPLICATION\n\nName: ${senderName}\nReply email: ${senderEmail}\nPractice: ${practice.trim()}\nTime available: ${availability}\nWork link: ${workLink.trim() || "Not supplied"}\n\n${answers.join("\n\n")}\n\nPermission: The applicant agreed to Khojj reviewing this application and contacting them about Awara. This is not permission to publish a profile.\n\n—\nSubmitted privately at https://fromkhojj.com/awara/apply/.\nReply directly to this email to continue the conversation. Review manually; submission does not grant membership.`;
+    note = `BE AN AWARA — PRIVATE APPLICATION\n\nOpen call: ${call.title}\nCall reference: ${call.id}\n\nName: ${senderName}\nReply email: ${senderEmail}\nPractice: ${practice.trim()}\nTime available: ${availability}\nWork link: ${workLink.trim() || "Not supplied"}\n\n${answers.join("\n\n")}\n\nPermission: The applicant agreed to Khojj reviewing this application and contacting them about Awara. This is not permission to publish a profile.\n\n—\nSubmitted privately at https://fromkhojj.com/awara/apply/.\nReply directly to this email to continue the conversation. Review manually; submission does not guarantee a place on the project or paid work.`;
   } else if (note.length < 2 || note.length > 2_000 || invalidText.test(note)) return reply(400, "Write a note between 2 and 2,000 characters.");
   if (!proof || proof.length > 2_048) return reply(400, "Please complete the security check and try again.");
 
@@ -125,7 +129,7 @@ async function handleSubmission(request: Request, env: PostboxEnv, application: 
   try {
     const result = await env.POSTBOX_EMAIL.send({
       from: { email: "postbox@letters.fromkhojj.com", name: application ? "Awara Applications" : "Khojj Postbox" },
-      to: recipient, subject: application ? "Be an Awara — new application" : "A new note in the Khojj postbox",
+      to: recipient, subject: application ? `Awara application — ${call!.title} [${crypto.randomUUID().slice(0, 8).toUpperCase()}]` : "A new note in the Khojj postbox",
       ...(senderEmail ? { replyTo: senderEmail } : {}),
       text: application ? note : `A note from fromkhojj.com\n\nFrom: ${senderName || "Someone curious"}\nReply email: ${senderEmail || "Not supplied — this note is anonymous"}\n\n${note}\n\n—\nSent through the Khojj postbox at https://fromkhojj.com/contact/.`,
     });
@@ -139,7 +143,7 @@ async function handleSubmission(request: Request, env: PostboxEnv, application: 
 }
 
 export const handlePostbox = (request: Request, env: PostboxEnv) => handleSubmission(request, env, false);
-export const handleAwaraApplication = (request: Request, env: PostboxEnv) => handleSubmission(request, env, true);
+export const handleAwaraApplication = (request: Request, env: PostboxEnv, call: AwaraCall | null = awaraOpenCall) => handleSubmission(request, env, true, call);
 
 const worker = {
   async fetch(request: Request, env: PostboxEnv) {

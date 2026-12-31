@@ -9,17 +9,21 @@ doorway. The welcome then uses the actual visitor-entered name.
 - Enter a non-empty name. There is no anonymous bypass.
 - The name form fades into “Welcome to Awara, [visitor’s name].”
 - An eye-search field surrounds the welcome with What is Awara?, Why does Awara
-  exist?, Be an Awara, and Who’s part of Awara? Keyboard, touch and reduced-motion visitors
+  exist?, Be an Awara, and Who’s worked with Khojj? Keyboard, touch and reduced-motion visitors
   have direct question buttons. Come with us starts the guided order.
 - Answers crossfade within one continuous scene; the background and guide stay
   in place. Back/next, topic controls and a motion toggle remain available.
 - The story introduces a collective taking shape through Khojj, with the intention
   to change how creatives work together and how culture is experienced.
-- Be an Awara comes before the people. Its application link opens `/awara/apply/`.
-  Four short answers, contact/practice details and realistic availability go
-  privately to Khojj’s Gmail after explicit submission and consent. See
-  `AWARA_APPLICATIONS.md`. The separate note postbox stays available.
-- The people appear in the final scene, with existing approved profiles and work.
+- Be an Awara offers two equally weighted ways in: Come along links to existing
+  gatherings; Make with us links to project-specific open calls. There is no
+  WhatsApp setup or community application form at present.
+- `/awara/apply/` is closed between actual projects. When a complete brief opens,
+  four short answers, contact/practice details and availability go privately to
+  Khojj’s Gmail after explicit submission and consent. See `AWARA_APPLICATIONS.md`.
+- Made together is the collaboration archive in the final scene. The user has
+  confirmed all 17 listed people have worked with Khojj. Names are not an open
+  WhatsApp/community member directory; unspecified roles and credits stay blank.
 - Each scene keeps native nested scrolling (`data-lenis-prevent`) so the site’s
   page-level Lenis instance cannot swallow wheel, trackpad or touch scrolling.
 - Change name returns to the doorway. The Broke Meals table remains retired.

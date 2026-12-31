@@ -68,3 +68,11 @@ search and what/why/join/people scenes are in `src/components/refined/AwaraJourn
 `AwaraGuest.tsx`, and the matching stylesheets. Welcome names stay in visit memory; only an explicit note/application submission sends form data. The note page reuses the existing secure postbox. `/awara/apply/` uses `AwaraApplication.tsx`; questions and limits are in `src/lib/awara-application.mjs`. See `AWARA_APPLICATIONS.md`. Artist
 facts remain in `src/lib/content.ts`, portraits in `src/lib/collective-portraits.ts`,
 and approved work in `src/lib/artist-work.ts`. Old artist URLs redirect automatically.
+
+The two paths are Come along (existing gatherings) and Make with us (real project
+calls). Made together is the archive of all 17 owner-confirmed collaborators.
+WhatsApp is deferred. Applications are currently closed: `awaraOpenCall` is
+`null` in `src/lib/awara-application.mjs`. Opening requires a real brief, roles,
+dates/commitment, location, payment/expenses, and a deadline; the API also enforces
+closure. See `AWARA_MODEL.md` for the operating model and `AWARA_APPLICATIONS.md`
+for the private Gmail delivery and call lifecycle.
