@@ -75,7 +75,6 @@
   .header nav { order: 3; width: 100%; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 6px; }
   .backToKhojj { margin-left: auto; font-size: 10px; }
   .header nav a { font-size: 10px; min-height: 36px; }
-  .heroBottom h2 { font-size: clamp(41px, 9.4vw, 70px); }
   .people { padding: 35px 20px 0; }
   .sectionLine { font-size: 9px; }
   .sectionLine > span:last-child { max-width: 150px; text-align: right; }
@@ -95,4 +94,3 @@
   .noteHeading h1 { font-size: 17vw; }
   .noteHeading p, .directNote { font-size: 16px; }
 }
-@media(max-width:370px) { .stamp { display: none; } }

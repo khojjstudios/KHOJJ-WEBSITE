@@ -3,7 +3,7 @@ import { PageSchema } from "@/components/Seo";
 import { pageMetadata, seoPages } from "@/lib/seo";
 import { artists } from "@/lib/content";
 import Link from "@/components/motion/TransitionLink";
-import { BrokeMealsRoom } from "@/components/refined/BrokeMealsRoom";
+import { AwaraJourney } from "@/components/refined/AwaraJourney";
 import { HangingArtists } from "@/components/refined/HangingArtists";
 import s from "./awara.module.css";
 
@@ -13,15 +13,8 @@ export default function Awara() {
   return (
     <>
       <PageSchema page={seoPages.awara} items={artists.map(artist => ({ path: `/awara/people/${artist.handle}/`, title: artist.name }))} />
-      <BrokeMealsRoom people={artists.map(({ name, handle, role, bio }) => ({ name, handle, role, bio }))} />
-      <section id="people" className={s.people} aria-labelledby="people-title">
-        <div className={s.sectionLine}><span>01 / THE PEOPLE</span><span>FOLLOW A PRACTICE. FIND A PERSON.</span></div>
-        <div className={s.peopleHeading}>
-          <h2 id="people-title">WHO’S<br /><span>AROUND.</span></h2>
-          <p>Meet the artists, explore their practices, and follow the things they make.</p>
-        </div>
+      <AwaraJourney>
         <HangingArtists club />
-      </section>
       <section className={s.invitation} aria-labelledby="invitation-title">
         <span className={s.smallLabel}>THERE’S ROOM FOR ANOTHER POINT OF VIEW.</span>
         <div>
@@ -30,6 +23,7 @@ export default function Awara() {
         </div>
         <p>A project, an unfinished thought, or a practice you’d like us to see. Leave us a note.</p>
       </section>
+      </AwaraJourney>
     </>
   );
 }

@@ -80,6 +80,11 @@ const awara = await htmlAt("/awara/");
 assert(awara.includes("data-awara-world"), "Awara world missing");
 assert(awara.includes('aria-label="Awara navigation"'), "Awara navigation missing");
 assert(!awara.includes("data-site-header"), "Studio header should not appear inside Awara");
+assert(awara.includes("data-awara-journey"), "Awara welcome journey missing");
+assert(!awara.includes("TAKE A SEAT") && !awara.includes("Broke Meals terrace"), "Retired room still present");
+const firstName = tags(awara, "input").find(input => input.id === "awara-first-name");
+assert(firstName && !firstName.name, "Greeting name must not be included in native URL submissions");
+assert(awara.indexOf('id="what-is-awara"') < awara.indexOf('id="why-awara"') && awara.indexOf('id="why-awara"') < awara.indexOf('id="people"'), "Awara story order changed");
 for (const [from, to, status] of redirects.filter(([from]) => from.startsWith("/artists"))) {
   assert.equal(status, "301", `Permanent Awara redirect missing: ${from}`);
   assert(to.startsWith("/awara/"));
